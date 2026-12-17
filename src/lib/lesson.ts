@@ -354,5 +354,6 @@ export const allAudioOf = (u: Unit): string[] => uniq([
 export const storyAudio = () => course.stories.flatMap((s) => s.lines.map((l) => l.pt));
 export const packAudio = () => packs.flatMap((k) => k.words.flatMap((w) => [w.pt[0], w.ex!.pt]));
 export const talkAudio = () => course.talks.flatMap((t) => [...t.points, ...t.useful].map((x) => x.pt));
+export const tripAudio = () => course.trip.flatMap((s) => [s.name, s.pt]);
 export const soundAudio = () => uniq(course.sounds.flatMap((g) => g.pairs.flatMap((p) => [p[0], p[2]])));
 export const plain = (s: string) => stripAccents(normalize(s));

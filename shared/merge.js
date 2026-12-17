@@ -13,7 +13,9 @@ export function emptyState() {
     ach: {},
     own: {},
     hearts: { n: 5, t: 0 },
-    settings: { t: 0, goalMin: 15, hearts: true, speak: true, altVoice: true, sounds: true, theme: 'auto', onboarded: false },
+    ledger: {},
+    quest: { day: '', ids: [] },
+    settings: { t: 0, goalMin: 15, hearts: true, speak: true, altVoice: true, sounds: true, theme: 'auto', onboarded: false, color: 'rosa', wear: {}, quick: false },
   };
 }
 
@@ -52,6 +54,9 @@ export function mergeState(a, b) {
     // Удалённое слово остаётся пометкой, иначе оно вернулось бы с другого устройства.
     own: mergeMap(a.own, b.own, (x, y) => later(x, y, 't')),
     hearts: later(a.hearts, b.hearts, 't'),
+    ledger: mergeMap(a.ledger, b.ledger, Math.max),
+    // Задания дня: берём более поздний день, а при споре устройств любой, но всегда один и тот же список.
+    quest: [a.quest, b.quest].filter(Boolean).sort((x, y) => (JSON.stringify([x.day, x.ids]) < JSON.stringify([y.day, y.ids]) ? 1 : -1))[0] ?? { day: '', ids: [] },
     settings: later(a.settings, b.settings, 't'),
   };
 }
@@ -68,6 +73,9 @@ export function validState(s) {
     && Object.values(s.lessons).every((l) => isObj(l) && num(l.n) && num(l.best) && num(l.t))
     && Object.entries(s.days).every(([d, v]) => /^\d{4}-\d\d-\d\d$/.test(d) && isObj(v) && Object.values(v).every((x) => isObj(x) && Object.values(x).every(num)))
     && num(s.hearts.n) && num(s.hearts.t)
+    // Этих полей нет в состояниях, сохранённых до появления зёрен и заданий.
+    && (s.ledger === undefined || (isObj(s.ledger) && Object.entries(s.ledger).every(([k, v]) => k.length <= 60 && num(v))))
+    && (s.quest === undefined || (isObj(s.quest) && text(s.quest.day, 10) && Array.isArray(s.quest.ids) && s.quest.ids.length <= 5 && s.quest.ids.every((x) => text(x, 20))))
     // Поля own нет в состояниях, сохранённых до появления «Моих слов».
     && (s.own === undefined || (isObj(s.own) && Object.values(s.own).every((o) => isObj(o) && num(o.t) && text(o.pt, 120) && text(o.ru, 200) && (o.ctx === undefined || text(o.ctx, 400)))));
 }

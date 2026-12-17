@@ -42,22 +42,18 @@ export function VerbList({ q }: { q: string }) {
 export function VerbTrainer({ start, onExit }: { start: (s: Session) => void; onExit: () => void }) {
   const { p } = useStore();
   const open = openTenses(p), verbs = openVerbs(p);
-  const [off, setOff] = useState<Tense[]>([]);
-  const on = open.filter((t) => !off.includes(t.id));
-  const next = TENSES.find((t) => !open.includes(t));
-  return <div class="page"><button type="button" class="back" onClick={onExit}><Icon name="back" /> Практика</button>
+  const [pick, setPick] = useState<Tense[]>(open.length ? open.map((t) => t.id) : [TENSES[0].id]);
+  const on = TENSES.filter((t) => pick.includes(t.id));
+  return <div class="page"><button type="button" class="back" onClick={onExit}><Icon name="back" /> Назад</button>
     <h1>Глаголы</h1>
-    <p class="muted">12 форм вперемешку из пройденных времён. Сначала выбираешь, потом пишешь по памяти. Эти формы потом придут и в общее повторение.</p>
-    {open.length > 0 && verbs.length > 0 ? <>
-      <div class="tenses">{open.map((t) => {
+    <p class="muted">12 форм вперемешку из выбранных времён. Сначала выбираешь, потом пишешь по памяти. Эти формы потом придут и в общее повторение.</p>
+      <div class="tenses">{TENSES.map((t) => {
         const done = verbs.filter((v) => p.cards[verbCard(v.inf, t.id)]).length, sel = on.includes(t);
-        return <button type="button" key={t.id} class={`tense ${sel ? 'sel' : ''}`} aria-pressed={sel} onClick={() => setOff(sel ? [...off, t.id] : off.filter((x) => x !== t.id))}>
-          <span class="box">{sel && <Icon name="check" size={16} />}</span><span class="t"><b lang="pt-PT">{t.pt}</b><small>{t.ru}</small></span><small>{done} из {verbs.length}</small></button>;
+        return <button type="button" key={t.id} class={`tense ${sel ? 'sel' : ''}`} aria-pressed={sel} onClick={() => setPick(sel ? pick.filter((x) => x !== t.id) : [...pick, t.id])}>
+          <span class="box">{sel && <Icon name="check" size={16} />}</span><span class="t"><b lang="pt-PT">{t.pt}</b><small>{t.ru}{open.includes(t) ? '' : `. Объясняется в теме «${unitById.get(t.unit)!.ru}»`}</small></span><small>{done} из {verbs.length}</small></button>;
       })}</div>
-      {on.length === 1 && open.length > 1 && <p class="muted">Одно время проще, но несколько вперемешку запоминаются лучше.</p>}
+      {on.length === 1 && <p class="muted">Одно время проще, но несколько вперемешку запоминаются лучше.</p>}
       <button type="button" class="btn primary wide" disabled={!on.length} onClick={() => start({ mode: 'verbs', tenses: on.map((t) => t.id) })}>Начать</button>
-    </> : <p>Тренажёр откроется после грамматики темы «{unitById.get('u10')!.ru}»: к ней пройдено настоящее время.</p>}
-    {next && open.length > 0 && <p class="muted">Следующее время, <span lang="pt-PT">{next.pt}</span>, откроется после темы «{unitById.get(next.unit)!.ru}».</p>}
   </div>;
 }
 export const verbTitle = (inf: string) => `${inf}: ${verbByInf.get(inf)!.ru}`;

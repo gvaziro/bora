@@ -1,7 +1,7 @@
 import data from '../generated/course.json';
-import type { Pack, SoundSet, Stage, Story, Talk, Unit, Word } from './types';
+import type { Pack, SoundSet, Stage, Stop, Story, Talk, Unit, Word } from './types';
 
-export const course = data as unknown as { stages: Stage[]; packs: Pack[]; talks: Talk[]; proper: string[]; properRu: string[]; sounds: SoundSet[]; stories: Story[] };
+export const course = data as unknown as { stages: Stage[]; packs: Pack[]; talks: Talk[]; trip: Stop[]; proper: string[]; properRu: string[]; sounds: SoundSet[]; stories: Story[] };
 export const units: Unit[] = course.stages.flatMap((s) => s.units);
 export const packs: Pack[] = course.packs;
 export const unitIndex = new Map(units.map((u, i) => [u.id, i]));

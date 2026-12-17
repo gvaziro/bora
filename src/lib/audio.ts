@@ -1,10 +1,10 @@
-import { audioKey } from '../../shared/hash.js';
+import { audioKey, VOICE } from '../../shared/hash.js';
 import { units } from './course';
-import { allAudioOf, packAudio, soundAudio, storyAudio, talkAudio } from './lesson';
+import { allAudioOf, packAudio, soundAudio, storyAudio, talkAudio, tripAudio } from './lesson';
 import { verbAudio } from './verbs';
 
 const url = (text: string) => `/a/${audioKey(text)}.mp3`;
-const CACHE = 'bora-audio-v1';
+const CACHE = `bora-audio-v${VOICE}`, VER = `?v=${VOICE}`;
 
 // Один элемент на всё приложение: iOS разрешает звук только тому, который запустили касанием.
 const el = new Audio();
@@ -14,7 +14,7 @@ let finish: (() => void) | null = null;
 
 // Записи есть для всего курса, но не для слов, которые ученик добавил сам.
 let all: Set<string> | null = null;
-const recorded = () => (all ??= new Set([...units.flatMap(allAudioOf), ...soundAudio(), ...storyAudio(), ...verbAudio(), ...packAudio(), ...talkAudio()].map((t) => t.trim())));
+const recorded = () => (all ??= new Set([...units.flatMap(allAudioOf), ...soundAudio(), ...storyAudio(), ...tripAudio(), ...verbAudio(), ...packAudio(), ...talkAudio()].map((t) => t.trim())));
 export const canSay = (text: string) => !!text && (recorded().has(text.trim()) || !!deviceVoice());
 
 const blobs = new Map<string, Promise<string>>();
@@ -22,7 +22,7 @@ function load(text: string): Promise<string> {
   const u = url(text);
   let b = blobs.get(u);
   if (!b) {
-    b = fetch(u).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.blob(); }).then((x) => URL.createObjectURL(x));
+    b = fetch(u + VER).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.blob(); }).then((x) => URL.createObjectURL(x));
     b.catch(() => blobs.delete(u));
     blobs.set(u, b);
     if (blobs.size > 80) { const [k, v] = blobs.entries().next().value!; blobs.delete(k); v.then(URL.revokeObjectURL, () => {}); }
@@ -66,7 +66,16 @@ function speakDevice(text: string, slow: boolean): Promise<void> {
 }
 
 /** Проигрывает фразу и ждёт конца. Возвращает false, если звука нет совсем. */
-export async function play(text: string, opt: { slow?: boolean; alt?: boolean } = {}): Promise<boolean> {
+export function play(text: string, opt: { slow?: boolean; alt?: boolean } = {}): Promise<boolean> {
+  return (current = start(text, opt));
+}
+let current: Promise<unknown> = Promise.resolve();
+/** Ждёт, пока договорит текущая фраза, даже если за это время её включили ещё раз. */
+export async function silence() {
+  let p;
+  do { p = current; await p; } while (p !== current);
+}
+async function start(text: string, opt: { slow?: boolean; alt?: boolean }): Promise<boolean> {
   stopAudio();
   if (!text) return false;
   const mine = ++token;
@@ -109,7 +118,9 @@ function tone(notes: [number, number, number][], type: OscillatorType = 'sine', 
   } catch { /* без звука тоже можно */ }
 }
 export const fx = {
-  right: () => tone([[660, 0, 0.12], [988, 0.09, 0.22]]),
+  /** combo: чем длиннее цепочка верных ответов, тем выше звук. */
+  right: (combo = 0) => { const k = 2 ** (Math.min(combo, 12) / 12); tone([[660 * k, 0, 0.12], [988 * k, 0.09, 0.22]]); },
+  coin: () => tone([[1319, 0, 0.08], [1760, 0.07, 0.25]], 'sine', 0.09),
   wrong: () => tone([[220, 0, 0.18], [175, 0.12, 0.25]], 'triangle'),
   done: () => tone([[523, 0, 0.18], [659, 0.12, 0.18], [784, 0.24, 0.18], [1047, 0.36, 0.4]]),
 };
@@ -131,7 +142,7 @@ export async function downloadAudio(onProgress: (have: number, all: number) => v
   onProgress(have, all.length);
   const worker = async () => {
     for (let u = todo.shift(); u && !signal.aborted; u = todo.shift()) {
-      const r = await fetch(u, { signal });
+      const r = await fetch(u + VER, { signal });
       if (!r.ok) throw new Error('Не удалось скачать звук');
       await c.put(u, r);
       onProgress(++have, all.length);

@@ -304,6 +304,20 @@ const talks = [];
   for (const x of talks) if (x.points.length < 3 || x.points.length > 5 || x.useful.length < 4) fail(x.title, 'нужно 3–5 вопросов и хотя бы 4 полезные фразы');
 }
 
+// ——— дорога петуха домой: километры те же, что очки за занятия ———
+const trip = [];
+readFileSync('content/viagem.txt', 'utf8').split(/\r?\n/).forEach((raw, i) => {
+  const line = raw.trim(), at = `viagem.txt:${i + 1}`;
+  if (!line) return;
+  if (line.startsWith('### ')) {
+    const [id, name, ru, km, scene] = line.slice(4).split(' | ');
+    if (!scene || !(Number(km) >= 0) || (trip.length && Number(km) <= trip.at(-1).km)) fail(at, 'нужны имя, перевод, растущие километры и картинка');
+    trip.push({ id, name, ru, km: Number(km), scene });
+  } else if (line.startsWith('> ')) trip.at(-1).fact = line.slice(2);
+  else { const eq = line.lastIndexOf(' = '); if (eq < 0) return fail(at, 'нет « = »'); Object.assign(trip.at(-1), { pt: line.slice(0, eq), tr: line.slice(eq + 3) }); say(line.slice(0, eq)); say(trip.at(-1).name); }
+});
+for (const s of trip) if (!s.pt || !s.fact) fail(s.id, 'нужны фраза с переводом и факт');
+
 // ——— глаголы ———
 for (const v of VERBS) {
   if (!unitIds.has(v.unit)) fail(v.inf, `нет темы ${v.unit}`);
@@ -324,7 +338,7 @@ const examples = packs.flatMap((k) => k.words.map((w) => w.ex));
 const proper = names([...every((p) => p.pt, (l) => l.pt), ...examples.map((x) => x.pt)]), properRu = names([...every((p) => [p.ru], (l) => l.ru), ...examples.map((x) => x.ru)]);
 
 mkdirSync('src/generated', { recursive: true });
-writeFileSync('src/generated/course.json', JSON.stringify({ stages, packs, talks, proper, properRu, sounds: pairs, stories }));
+writeFileSync('src/generated/course.json', JSON.stringify({ stages, packs, talks, trip, proper, properRu, sounds: pairs, stories }));
 writeFileSync('scripts/audio-list.json', JSON.stringify([...audio].map(([key, text]) => ({ key, text, ...(vowels.has(key) ? { v: vowels.get(key) } : {}) })), null, 0));
 const n = (f) => stages.reduce((a, s) => a + s.units.reduce((b, u) => b + f(u), 0), 0);
-console.log(`этапов ${stages.length}, тем ${unitNo}, слов ${n((u) => u.words.length)}, фраз ${n((u) => u.phrases.length)}, упражнений ${n((u) => u.drills.length)}, реплик ${n((u) => u.dialogue.lines.length)}, наборов ${packs.length} (слов ${packs.reduce((a, k) => a + k.words.length, 0)}), историй ${stories.length}, тем для рассказа ${talks.length}, глаголов ${VERBS.length}, аудио ${audio.size}`);
+console.log(`этапов ${stages.length}, тем ${unitNo}, слов ${n((u) => u.words.length)}, фраз ${n((u) => u.phrases.length)}, упражнений ${n((u) => u.drills.length)}, реплик ${n((u) => u.dialogue.lines.length)}, наборов ${packs.length} (слов ${packs.reduce((a, k) => a + k.words.length, 0)}), историй ${stories.length}, тем для рассказа ${talks.length}, остановок ${trip.length}, глаголов ${VERBS.length}, аудио ${audio.size}`);

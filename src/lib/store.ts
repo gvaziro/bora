@@ -2,10 +2,10 @@ import { get, set, del } from 'idb-keyval';
 import { useEffect, useState } from 'preact/hooks';
 import { emptyState, mergeState, validState } from '../../shared/merge.js';
 import { dueCards, isLearned, rate, startOfDay } from './srs';
-import { course, packs, unitById, units } from './course';
+import { course, packs, unitById, unitIndex, units } from './course';
 import { normalize } from './text';
 import { KINDS, lessonId, partId, PARTS, storyId } from './lesson';
-import type { DayStats, LessonKind, Own, Pack, Progress, Settings, Story, Talk, Unit } from './types';
+import type { DayStats, LessonKind, Own, Pack, Palette, Progress, Settings, Story, Talk, Unit } from './types';
 
 export type Account = { id: string; name: string };
 export type SyncStatus = 'off' | 'ok' | 'busy' | 'offline' | 'login';
@@ -63,26 +63,40 @@ export function setSettings(s: Partial<Settings>) {
   update({ settings: { ...progress.settings, ...s, t: Date.now() } });
   applyTheme();
 }
+/** Цвет фона каждой темы: им же красим полосу браузера и системную строку телефона. */
+export const PALETTES: { id: Palette; title: string; bg: [string, string] }[] = [
+  { id: 'rosa', title: 'Роза', bg: ['#fff3f7', '#24131c'] },
+  { id: 'azul', title: 'Азулежу', bg: ['#f3f6fb', '#0d1830'] },
+  { id: 'lavanda', title: 'Лаванда', bg: ['#f7f4fd', '#181329'] },
+  { id: 'menta', title: 'Мята', bg: ['#f0faf5', '#0f211a'] },
+  { id: 'pessego', title: 'Персик', bg: ['#fff6ef', '#25170f'] },
+];
 export function applyTheme() {
-  const t = progress.settings.theme;
+  const { theme: t, color } = progress.settings;
   const dark = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  const pal = PALETTES.find((x) => x.id === color) ?? PALETTES[0];
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#0d1830' : '#f3f6fb');
+  document.documentElement.dataset.color = pal.id;
+  // Отсюда цвет берёт index.html: иначе при каждом запуске мелькала бы чужая тема.
+  try { localStorage.look = JSON.stringify([pal.id, t]); } catch { /* хранилище закрыто */ }
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', pal.bg[dark ? 1 : 0]);
 }
 
 // ——— дни, очки, серия ———
 export const dayKey = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-const ZERO: DayStats = { xp: 0, ms: 0, lessons: 0, reviews: 0, speak: 0, perfect: 0 };
+const ZERO: DayStats = { xp: 0, ms: 0, lessons: 0, reviews: 0, speak: 0, perfect: 0, grains: 0, combo: 0, read: 0, verbs: 0, words: 0 };
+/** Всё складывается, кроме цепочки ответов: у неё важна самая длинная. */
+const join = (k: keyof DayStats, a: number, b: number) => (k === 'combo' ? Math.max(a, b) : a + b);
 export function dayStats(p: Progress, day: string): DayStats {
   const out = { ...ZERO };
-  for (const d of Object.values(p.days[day] ?? {})) for (const k of Object.keys(out) as (keyof DayStats)[]) out[k] += d[k] || 0;
+  for (const d of Object.values(p.days[day] ?? {})) for (const k of Object.keys(out) as (keyof DayStats)[]) out[k] = join(k, out[k], d[k] || 0);
   return out;
 }
 export function addDay(add: Partial<DayStats>) {
   const k = dayKey();
   const today = progress.days[k] ?? {};
   const mine = { ...today[device] };
-  for (const f of Object.keys(add) as (keyof DayStats)[]) mine[f] = (mine[f] || 0) + (add[f] || 0);
+  for (const f of Object.keys(add) as (keyof DayStats)[]) mine[f] = join(f, mine[f] || 0, add[f] || 0);
   update({ days: { ...progress.days, [k]: { ...today, [device]: mine } } });
 }
 const active = (p: Progress, day: string) => { const s = dayStats(p, day); return s.lessons + s.reviews > 0; };
@@ -90,51 +104,55 @@ const active = (p: Progress, day: string) => { const s = dayStats(p, day); retur
 /**
  * Серия считается заново по истории дней, поэтому совпадает на всех устройствах.
  * Одна «заморозка» есть сразу, ещё по одной за каждые 7 дней занятий, максимум две.
+ * Если заморозок нет и пропущен один день, серию возвращают два урока на следующий. Так можно раз в неделю.
  */
+export const HEAL_LESSONS = 2;
 export function streak(p: Progress, now = Date.now()) {
   const days = Object.keys(p.days).filter((d) => active(p, d)).sort();
   const frozen = new Set<string>();
-  let run = 0, best = 0, hold = 1, count = 0;
-  if (!days.length) return { run, best, hold, frozen, today: false };
+  let run = 0, best = 0, hold = 1, count = 0, healed = -7;
+  let rescue: { run: number; left: number } | null = null; // серия, которую ещё можно вернуть сегодня
+  if (!days.length) return { run, best, hold, frozen, today: false, rescue };
   const today = dayKey(now);
   const cur = new Date(`${days[0]}T12:00:00`);
   for (let k = dayKey(+cur); k <= today; cur.setDate(cur.getDate() + 1), k = dayKey(+cur)) {
     if (active(p, k)) { run++; count++; if (count % 7 === 0) hold = Math.min(2, hold + 1); }
     else if (k === today) break; // день ещё не кончился
     else if (run > 0 && hold > 0) { hold--; frozen.add(k); }
-    else run = 0;
+    else {
+      const after = new Date(cur); after.setDate(after.getDate() + 1);
+      const next = dayKey(+after), did = dayStats(p, next).lessons;
+      if (run > 0 && count - healed >= 7) {
+        if (did >= HEAL_LESSONS) { healed = count; frozen.add(k); continue; }
+        if (next === today) rescue = { run, left: HEAL_LESSONS - did };
+      }
+      run = 0;
+    }
     best = Math.max(best, run);
   }
-  return { run, best, hold, frozen, today: active(p, today) };
+  return { run, best, hold, frozen, today: active(p, today), rescue };
 }
-export const totals = (p: Progress) => Object.keys(p.days).reduce((a, d) => { const s = dayStats(p, d); for (const k of Object.keys(a) as (keyof DayStats)[]) a[k] += s[k]; return a; }, { ...ZERO });
-
-// ——— сердечки ———
-export const MAX_HEARTS = 5;
-const REGEN = 30 * 60000;
-export function hearts(p = progress, now = Date.now()) {
-  if (p.hearts.n >= MAX_HEARTS) return { n: MAX_HEARTS, next: 0 };
-  const gained = Math.floor((now - p.hearts.t) / REGEN);
-  const n = Math.min(MAX_HEARTS, p.hearts.n + gained);
-  return { n, next: n >= MAX_HEARTS ? 0 : REGEN - ((now - p.hearts.t) % REGEN) };
-}
-export function changeHearts(delta: number) {
-  const now = Date.now(), h = hearts(progress, now);
-  const n = Math.max(0, Math.min(MAX_HEARTS, h.n + delta));
-  // Время до следующего сердечка не сбрасывается при ошибке.
-  update({ hearts: { n, t: h.next ? now - (REGEN - h.next) : now } });
-}
+export const totals = (p: Progress) => Object.keys(p.days).reduce((a, d) => { const s = dayStats(p, d); for (const k of Object.keys(a) as (keyof DayStats)[]) a[k] = join(k, a[k], s[k]); return a; }, { ...ZERO });
 
 // ——— прогресс по курсу ———
 export const isDone = (p: Progress, u: Unit, k: LessonKind) => !!p.skipped[u.id] || !!p.lessons[lessonId(u, k)];
 export const unitDone = (p: Progress, u: Unit) => !!p.skipped[u.id] || KINDS.every((k) => p.lessons[lessonId(u, k.kind)]);
-export function nextLesson(p: Progress): { unit: Unit; kind: LessonKind } | null {
-  for (const u of units) if (!p.skipped[u.id]) for (const k of KINDS) if (!p.lessons[lessonId(u, k.kind)]) return { unit: u, kind: k.kind };
+/**
+ * Что дальше. Уроки открыты все, поэтому идём за учеником: сначала остаток темы, где он занимался последним,
+ * потом следующие темы, а пропущенное в начале предлагаем в самом конце.
+ */
+export function nextLesson(p: Progress, from?: { unit: Unit; kind: LessonKind }): { unit: Unit; kind: LessonKind } | null {
+  let at = from ? unitIndex.get(from.unit.id)! : 0, t = 0;
+  if (!from) units.forEach((u, i) => { for (const k of KINDS) { const l = p.lessons[lessonId(u, k.kind)]; if (l && l.t >= t) { t = l.t; at = i; } } });
+  for (const u of [...units.slice(at), ...units.slice(0, at)]) {
+    if (p.skipped[u.id]) continue;
+    const k = from?.unit === u ? KINDS.findIndex((x) => x.kind === from.kind) + 1 : 0;
+    for (const x of [...KINDS.slice(k), ...KINDS.slice(0, k)]) if (!p.lessons[lessonId(u, x.kind)]) return { unit: u, kind: x.kind };
+  }
   return null;
 }
 export const learnedCount = (p: Progress) => Object.entries(p.cards).filter(([id, c]) => id.startsWith('w:') && isLearned(c)).length;
 export const metCount = (p: Progress) => Object.keys(p.cards).filter((id) => id.startsWith('w:')).length;
-export const storyOpen = (p: Progress, s: Story) => unitDone(p, unitById.get(s.after)!) || !!p.lessons[storyId(s)];
 export const storyRead = (p: Progress, s: Story) => !!p.lessons[storyId(s)];
 /** Сколько частей набора пройдено, из трёх. */
 export const packDone = (p: Progress, k: Pack) => PARTS.filter((i) => p.lessons[partId(k, i)]).length;
@@ -275,7 +293,7 @@ export const hasServer = () => api<{ ok: boolean }>('health').then((x) => x.ok, 
 
 export function resetProgress() {
   const e = emptyState();
-  update({ ...e, epoch: progress.epoch + 1, settings: { ...progress.settings, t: Date.now() }, hearts: { n: MAX_HEARTS, t: Date.now() } });
+  update({ ...e, epoch: progress.epoch + 1, settings: { ...progress.settings, t: Date.now() } });
 }
 export function exportFile() {
   const url = URL.createObjectURL(new Blob([JSON.stringify(progress)], { type: 'application/json' }));

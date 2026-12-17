@@ -38,7 +38,8 @@ export function parseForm(form: string): Parse[] {
 export const verbCard = (inf: string, tense: Tense) => `v:${inf}:${tense}`;
 const reached = (p: Progress, unit: string, kind: string) => !!p.skipped[unit] || !!p.lessons[`${unit}:${kind}`];
 export const openTenses = (p: Progress) => TENSES.filter((t) => reached(p, t.unit, 'grammar'));
-export const openVerbs = (p: Progress) => VERBS.filter((v) => reached(p, v.unit, 'words2'));
+/** Глаголы из пройденных тем. Пока их мало, добавляем первые по курсу: тренажёр открыт всегда. */
+export const openVerbs = (p: Progress) => { const met = VERBS.filter((v) => reached(p, v.unit, 'words2')); return met.length >= 6 ? met : [...new Set([...met, ...VERBS.slice(0, 12)])]; };
 
 const mix = <X,>(a: readonly X[]) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
 const bare = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '');

@@ -1,174 +1,189 @@
-import { Fragment } from 'preact';
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { audioReady, deviceVoice, downloadAudio, play, fx } from '../lib/audio';
-import { course, packs, stageOf, unitIndex, units, wordById } from '../lib/course';
+import { useEffect, useMemo, useState } from 'preact/hooks';
+import { play, fx } from '../lib/audio';
+import { course, packById, packs, stageOf, unitById, unitIndex, units, wordById } from '../lib/course';
+import { CHEST_GIFT, fixQuests, grains, quests } from '../lib/game';
 import { KINDS, lessonId, plain, ruOf, shuffle } from '../lib/lesson';
-import { Packs, PackWord } from './packs';
-import { Talks } from './talk';
+import { canRecognize } from '../lib/speech';
 import { dueCards, strength, weakCards } from '../lib/srs';
-import {
-  ACHIEVEMENTS, ApiError, changeHearts, dayKey, dayStats, dueCount, exportFile, hasServer, hearts, importFile, isDone, learnedCount, metCount,
-  nextLesson, nextPart, ownWords, packDone, packsNow, resetProgress, setSettings, signIn, signOut, storyOpen, storyRead, streak, syncNow, totals, unitDone, useStore,
-} from '../lib/store';
-import { canRecognize, isIOS, standalone } from '../lib/speech';
+import { dayKey, dayStats, dueCount, isDone, metCount, nextLesson, nextPart, ownWords, packDone, packsNow, setSettings, storyRead, streak, talkDone, unitDone, useStore } from '../lib/store';
 import type { LessonKind, Pack, Progress, SoundSet, Stage, Story, Unit } from '../lib/types';
-import { Flame, Galo, Heart, Icon, Ring, Tile } from './art';
-import { days, Dialog, plural, Say, Strength, TipBody, toast, wordsN } from './common';
+import { Flame, Galo, Grain, Icon, Ring, Tile } from './art';
+import { days, Dialog, plural, Say, Strength, TipBody, wordsN } from './common';
 import { DialoguePlayer } from './exercises';
+import { grainsN, Rooster, StreakDialog, TripStrip } from './game';
+import { Auth, Swatches } from './me';
 import { OwnWords } from './own';
+import { Packs, PackView, PackWord } from './packs';
+import { Talks } from './talk';
 import { VerbList, VerbTrainer } from './verbs';
 import type { Session } from './player';
 
-type Start = (s: Session) => void;
+export type Start = (s: Session) => void;
+/** sub: что открыто внутри раздела. Оно лежит в истории браузера, поэтому работает и кнопка «назад» на телефоне. */
+export type Go = (tab: string, sub?: string) => void;
 const REVIEW_SIZE = 20;
 const reviewSession = (p: Progress): Session => ({ mode: 'review', ids: dueCards(p).slice(0, REVIEW_SIZE) });
 
+/** Что запустить, если нажать на задание дня. */
+function questSession(p: Progress, id: string): Session | null {
+  const nx = nextLesson(p), set = packsNow(p, 1)[0];
+  if (id === 'reviews20') return dueCount(p) >= 5 ? reviewSession(p) : { mode: 'review', ids: weakCards(p, REVIEW_SIZE) };
+  if (id === 'speak5') return { mode: 'speaking' };
+  if (id === 'read1') return { mode: 'story', story: course.stories.find((s) => !storyRead(p, s) && unitDone(p, unitById.get(s.after)!)) ?? course.stories.find((s) => !storyRead(p, s)) ?? course.stories[0] };
+  if (id === 'words8' && set && nx && nx.kind !== 'words1' && nx.kind !== 'words2') return { mode: 'pack', pack: set, part: nextPart(p, set)! };
+  return nx ? { mode: 'lesson', ...nx } : set ? { mode: 'pack', pack: set, part: nextPart(p, set)! } : null;
+}
+
 // ——— Путь ———
-export function Home({ start, go, openPack }: { start: Start; go: (tab: string) => void; openPack: (k: Pack) => void }) {
+let seen: { stage: number; open: string | null } | null = null; // этап и тема, на которых остановились: после урока возвращаемся к ним
+export function Home({ start, go }: { start: Start; go: Go }) {
   const { p } = useStore();
   const nx = nextLesson(p);
-  const [open, setOpen] = useState<string | null>(null);
-  const [pick, setPick] = useState<{ unit: Unit; kind: LessonKind } | null>(null);
+  const [view, setView] = useState(() => seen ?? { stage: nx ? course.stages.indexOf(stageOf(nx.unit)) : 0, open: nx?.unit.id ?? null });
   const [test, setTest] = useState<Stage | null>(null);
-  const [empty, setEmpty] = useState(false);
-  const due = dueCount(p), today = dayStats(p, dayKey()), h = hearts(p);
+  const [flame, setFlame] = useState(false);
+  const due = dueCount(p), today = dayStats(p, dayKey()), tasks = quests(p);
   const set = nx ? undefined : packsNow(p, 1)[0], part = set && nextPart(p, set);
-  const goalMet = today.ms >= p.settings.goalMin * 60000;
-
-  const lesson = (unit: Unit, kind: LessonKind) => {
-    if (p.settings.hearts && h.n === 0) return setEmpty(true);
-    start({ mode: 'lesson', unit, kind });
-  };
-  useEffect(() => { if (nx) document.getElementById(nx.unit.id)?.scrollIntoView({ block: 'center' }); }, []);
+  const saved = streak(p).rescue, goalMet = today.ms >= p.settings.goalMin * 60000;
+  useEffect(() => fixQuests(), []);
+  const show = (v: typeof view) => { seen = v; setView(v); };
+  const lesson = (unit: Unit, kind: LessonKind) => { seen = { stage: course.stages.indexOf(stageOf(unit)), open: unit.id }; start({ mode: 'lesson', unit, kind }); };
+  const s = course.stages[view.stage], whole = s.units.every((u) => unitDone(p, u));
+  const goOn = nx ? () => lesson(nx.unit, nx.kind) : set && part !== undefined ? () => start({ mode: 'pack', pack: set, part }) : () => go('practice');
+  const runQuest = (id: string) => { const x = questSession(p, id); if (id === 'verbs1') go('practice', 'verbs'); else if (x) start(x); };
 
   return <div class="page home">
-    <TopBar p={p} go={go} />
+    <TopBar p={p} onFlame={() => setFlame(true)} go={go} />
     <section class="today" aria-label="План на сегодня">
       <div class="today-text">
-        <h1>{goalMet ? 'Цель на сегодня есть!' : due >= 5 ? 'Сначала повторим' : nx ? 'Следующий урок' : 'Курс пройден!'}</h1>
-        <ol class="plan">
-          <li class={due === 0 && today.reviews > 0 ? 'done' : ''}>{due > 0 ? `Повторить ${due} ${plural(due, 'карточку', 'карточки', 'карточек')}` : today.reviews > 0 ? 'Повторение на сегодня сделано' : 'Повторять пока нечего'}</li>
-          {today.lessons > 0 && <li class="done">{`Пройдено сегодня: ${today.lessons} ${plural(today.lessons, 'урок', 'урока', 'уроков')}`}</li>}
-          <li>{nx ? <>{today.lessons > 0 ? 'Дальше:' : 'Урок:'} <span lang="pt-PT">{nx.unit.title}</span>, {KINDS.find((k) => k.kind === nx.kind)!.title.toLowerCase()}</> : set ? <>Набор слов: {set.ru.toLowerCase()}</> : 'Новых уроков нет'}</li>
-        </ol>
+        <p class="kicker">{saved ? `${saved.left === 2 ? 'Два урока' : 'Ещё один урок'}, и серия ${days(saved.run)} вернётся` : goalMet ? 'Цель на сегодня есть!' : today.lessons > 0 ? `Сегодня: ${today.lessons} ${plural(today.lessons, 'урок', 'урока', 'уроков')}` : nx ? 'Следующий урок' : 'Курс пройден!'}</p>
+        <h1>{nx ? <><span lang="pt-PT">{nx.unit.title}</span><small>{KINDS.find((k) => k.kind === nx.kind)!.title}. {nx.unit.ru}</small></> : set ? <>{set.ru}<small>Набор слов, часть {(part ?? 0) + 1}</small></> : 'Всё выучено'}</h1>
         <div class="row wrap">
-          {due >= 5 ? <><button type="button" class="btn sun" onClick={() => start(reviewSession(p))}>Повторить</button>{nx && <button type="button" class="btn onblue" onClick={() => lesson(nx.unit, nx.kind)}>Сразу к уроку</button>}</>
-            : nx ? <button type="button" class="btn sun" onClick={() => lesson(nx.unit, nx.kind)}>Начать урок</button>
-              : set && part !== undefined ? <button type="button" class="btn sun" onClick={() => start({ mode: 'pack', pack: set, part })}>Учить набор</button>
-                : <button type="button" class="btn sun" onClick={() => go('practice')}>К практике</button>}
+          <button type="button" class="btn cta" onClick={goOn}>{today.lessons > 0 ? 'Продолжить' : 'Начать'}</button>
+          {due > 0 && <button type="button" class="btn onhero" onClick={() => start(reviewSession(p))}>Повторить {due}</button>}
         </div>
       </div>
-      <Galo size={116} mood={today.lessons + today.reviews > 0 ? 'happy' : 'ok'} />
+      <button type="button" class="rooster" aria-label="Гардероб петуха" onClick={() => go('me', 'wardrobe')}><Rooster size={118} mood={today.lessons + today.reviews > 0 ? 'happy' : 'ok'} /></button>
     </section>
 
-    {course.stages.map((s, si) => {
-      const reached = s.units.some((u) => isOpen(p, u));
-      const done = s.units.every((u) => unitDone(p, u));
-      return <section class="stage" key={s.id} aria-label={s.title}>
-        <header class="stage-head"><div><p class="level">Этап {si + 1}, {s.level}</p><h2>{s.title}</h2><p class="muted">{s.goal}</p></div>
-          {!done && <button type="button" class="btn ghost small" onClick={() => setTest(s)}>Уже знаю</button>}</header>
-        {s.units.map((u) => {
-          const opened = isOpen(p, u), finished = unitDone(p, u), current = nx?.unit === u;
-          const wide = current || open === u.id;
-          const tale = course.stories.find((x) => !x.packs && x.after === u.id);
-          const extra = finished ? packs.filter((k) => k.after === u.id) : [];
-          return <Fragment key={u.id}><article id={u.id} class={`unit ${wide ? 'wide' : ''} ${opened ? '' : 'locked'} ${current ? 'current' : ''}`}>
-            <button type="button" class="unit-head" aria-expanded={wide} onClick={() => setOpen(open === u.id ? null : u.id)}>
-              <span class="unit-icon" aria-hidden="true">{u.icon}</span>
-              <span class="unit-name"><b lang="pt-PT">{u.title}</b><span>{wide ? u.goal : u.ru}</span></span>
-              {finished && <span class="badge" aria-label="Пройдено"><Icon name="check" size={16} /></span>}
-              {!opened && <Icon name="lock" size={18} />}
-            </button>
-            <div class="panel">{KINDS.map((k) => {
-              const ok = isDone(p, u, k.kind), here = current && nx!.kind === k.kind, can = ok || here;
-              return <button type="button" key={k.kind} class={`tile ${ok ? 'done' : ''} ${here ? 'here' : ''}`} aria-label={`${k.title}${ok ? ', пройдено' : can ? '' : ', пока закрыто'}`}
-                onClick={() => (can ? setPick({ unit: u, kind: k.kind }) : toast(reached && opened ? 'Сначала пройди предыдущий урок' : 'Эта тема откроется позже'))}>
-                {ok ? <Tile stage={si} n={unitIndex.get(u.id)!} /> : <span class="tile-in"><Icon name={k.kind} />{wide && <small>{k.title}</small>}</span>}
-              </button>;
-            })}</div>
-          </article>
-          {extra.length > 0 && <div class="pack-chips" role="group" aria-label={`Наборы слов к теме «${u.ru}»`}>{extra.map((k) => <button type="button" key={k.id} class={packDone(p, k) === 3 ? 'done' : ''} onClick={() => openPack(k)}><span aria-hidden="true">{packDone(p, k) === 3 ? '✓' : k.icon}</span> {k.ru}</button>)}</div>}
-          {tale && <StoryRow story={tale} p={p} start={start} card />}</Fragment>;
-        })}
-      </section>;
-    })}
+    <section class="block tasks" aria-label="Задания дня">
+      <div class="row between wide"><h2>Задания дня</h2><span class="chest">{tasks.every((q) => q.done) ? <><Icon name="check" size={18} /> Все готовы</> : <>+{CHEST_GIFT} <Grain size={16} /> за все</>}</span></div>
+      <div class="task-row">{tasks.map((q) => <button type="button" key={q.id} class={q.done ? 'done' : ''} aria-label={`${q.title}: ${q.have} из ${q.goal}`} onClick={() => runQuest(q.id)}>
+        <span class="task-ring"><Ring value={q.have / q.goal} size={54} width={5} /><Icon name={q.done ? 'check' : q.icon} size={22} /></span><b>{q.title}</b><small>{q.have} из {q.goal}</small></button>)}</div>
+    </section>
+    <TripStrip onOpen={() => go('me', 'trip')} />
 
-    {pick && <Dialog label="Урок" onClose={() => setPick(null)}><p class="task" lang="pt-PT">{pick.unit.title}</p><h2>{KINDS.find((k) => k.kind === pick.kind)!.title}</h2>
-      <p>{KINDS.find((k) => k.kind === pick.kind)!.about}.{p.lessons[lessonId(pick.unit, pick.kind)] ? ` Лучший результат: ${p.lessons[lessonId(pick.unit, pick.kind)].best}%.` : ''}</p>
-      <button type="button" class="btn primary wide" onClick={() => lesson(pick.unit, pick.kind)}>{isDone(p, pick.unit, pick.kind) ? 'Пройти ещё раз' : 'Начать'}</button></Dialog>}
+    <div class="stages" role="tablist" aria-label="Этапы">{course.stages.map((x, i) => {
+      const n = x.units.filter((u) => unitDone(p, u)).length;
+      return <button type="button" key={x.id} role="tab" aria-label={`Этап ${i + 1}: ${x.title}`} aria-selected={i === view.stage} onClick={() => show({ stage: i, open: nx && x.units.includes(nx.unit) ? nx.unit.id : null })}><b>Этап {i + 1}</b><small>{x.level}{n > 0 ? ` · ${n === x.units.length ? '✓' : `${n}/${x.units.length}`}` : ''}</small></button>;
+    })}</div>
+    <section class="stage" aria-label={s.title}>
+      <header class="stage-head"><div><h2>{s.title}</h2><p class="muted">{s.goal}</p></div>
+        {!whole && <button type="button" class="btn ghost small" onClick={() => setTest(s)}>Уже знаю</button>}</header>
+      {s.units.map((u) => <UnitCard key={u.id} u={u} p={p} si={view.stage} here={nx?.unit === u ? nx.kind : undefined} open={view.open === u.id} toggle={() => show({ ...view, open: view.open === u.id ? null : u.id })} lesson={lesson} start={start} go={go} />)}
+    </section>
+
     {test && <Dialog label="Проверка" onClose={() => setTest(null)}><h2>Проверка: {test.title.toLowerCase()}</h2>
-      <p>{test.units.length * 3} заданий по всему этапу, можно ошибиться 4 раза. Если получится, откроется следующий этап{course.stages.indexOf(test) > 0 ? ', а всё, что до него, будет засчитано' : ''}.</p>
+      <p>{test.units.length * 3} заданий по всему этапу, можно ошибиться 4 раза. Получится, и этап{course.stages.indexOf(test) > 0 ? ' вместе со всем, что до него,' : ''} будет засчитан.</p>
       <button type="button" class="btn primary wide" onClick={() => start({ mode: 'test', stage: test })}>Проверить себя</button></Dialog>}
-    {empty && <Dialog label="Нет сердечек" onClose={() => setEmpty(false)}><Galo mood="sad" size={96} /><h2>Сердечек нет</h2>
-      <p>Повторение вернёт 2 сердечка, а слова станут прочнее. Или подожди {Math.ceil(h.next / 60000)} мин.</p>
-      {Object.keys(p.cards).length > 0 ? <button type="button" class="btn primary wide" onClick={() => start(due ? reviewSession(p) : { mode: 'review', ids: weakCards(p, 12) })}>Повторить</button>
-        : <button type="button" class="btn primary wide" onClick={() => { changeHearts(2); setEmpty(false); }}>Взять 2 сердечка</button>}</Dialog>}
+    {flame && <StreakDialog onClose={() => setFlame(false)} />}
   </div>;
 }
-/** Глава истории: в «Пути» она стоит после своей темы, в «Практике» собрана в список. */
-function StoryRow({ story, p, start, card }: { story: Story; p: Progress; start: Start; card?: boolean }) {
-  const open = storyOpen(p, story), read = storyRead(p, story), n = course.stories.indexOf(story) + 1, what = story.packs ? 'Рассказ' : 'Глава';
-  const after = units.find((u) => u.id === story.after)!;
-  return <button type="button" class={`story-row ${card ? 'card' : ''} ${open ? '' : 'locked'}`} onClick={() => (open ? start({ mode: 'story', story }) : toast(`${what} откроется после темы «${after.ru}»`))}>
+
+type CardProps = { u: Unit; p: Progress; si: number; here?: LessonKind; open: boolean; toggle: () => void; lesson: (u: Unit, k: LessonKind) => void; start: Start; go: Go };
+function UnitCard({ u, p, si, here, open, toggle, lesson, start, go }: CardProps) {
+  const n = KINDS.filter((k) => isDone(p, u, k.kind)).length, art = <Tile stage={si} n={unitIndex.get(u.id)!} />;
+  const tale = course.stories.find((x) => !x.packs && x.after === u.id), sets = packs.filter((k) => k.after === u.id);
+  return <article id={u.id} class={`unit ${open ? 'wide' : ''} ${here ? 'current' : ''}`}>
+    <button type="button" class="unit-head" aria-expanded={open} onClick={toggle}>
+      <span class="unit-icon" aria-hidden="true">{u.icon}</span>
+      <span class="unit-name"><b lang="pt-PT">{u.title}</b><span>{open ? u.goal : u.ru}</span></span>
+      {n === 6 ? <span class="badge" aria-label="Пройдено"><Icon name="check" size={16} /></span> : n > 0 ? <span class="muted small nowrap">{n} из 6</span> : null}
+      <span class={`turn ${open ? 'up' : ''}`}><Icon name="back" size={18} /></span>
+    </button>
+    {open ? <><div class="panel">{KINDS.map((k) => {
+      const ok = isDone(p, u, k.kind), best = p.lessons[lessonId(u, k.kind)]?.best;
+      return <button type="button" key={k.kind} class={`tile ${ok ? 'done' : ''} ${here === k.kind ? 'here' : ''}`} aria-label={`${k.title}${ok ? ', пройдено' : ''}`} onClick={() => lesson(u, k.kind)}>
+        {ok ? <>{art}<small class="cap">{k.title}{best ? ` ${best}%` : ''}</small></> : <span class="tile-in"><Icon name={k.kind} /><small>{k.title}</small></span>}</button>;
+    })}</div>
+      {tale && <StoryRow story={tale} p={p} start={start} here />}
+      {sets.length > 0 && <div class="pack-chips" role="group" aria-label={`Наборы слов к теме «${u.ru}»`}>{sets.map((k) => <button type="button" key={k.id} class={packDone(p, k) === 3 ? 'done' : ''} onClick={() => go('practice', k.id)}><span aria-hidden="true">{packDone(p, k) === 3 ? '✓' : k.icon}</span> {k.ru}</button>)}</div>}</>
+      : n > 0 && <div class="panel strip" aria-hidden="true">{KINDS.map((k) => <span key={k.kind} class="tile">{isDone(p, u, k.kind) && art}</span>)}</div>}
+  </article>;
+}
+
+/** Глава или рассказ: открыты все, а подсказка говорит, после какой темы будет легче. */
+function StoryRow({ story, p, start, here }: { story: Story; p: Progress; start: Start; here?: boolean }) {
+  const read = storyRead(p, story), n = course.stories.indexOf(story) + 1, after = unitById.get(story.after)!;
+  return <button type="button" class="story-row" onClick={() => start({ mode: 'story', story })}>
     <span class="unit-icon" aria-hidden="true">{story.icon}</span>
-    <span class="unit-name"><b lang="pt-PT">{story.title}</b><span>{story.packs ? story.ru : `История, глава ${n}. ${story.ru}`}</span></span>
-    {read ? <span class="badge" aria-label="Прочитано"><Icon name="check" size={16} /></span> : open ? <Icon name="book" size={20} /> : <Icon name="lock" size={18} />}
+    <span class="unit-name"><b lang="pt-PT">{story.title}</b><span>{story.packs ? story.ru : `История, глава ${n}. ${story.ru}`}{read || here || unitDone(p, after) ? '' : `. Легче после темы «${after.ru}»`}</span></span>
+    {read ? <span class="badge" aria-label="Прочитано"><Icon name="check" size={16} /></span> : <Icon name="book" size={20} />}
   </button>;
 }
 
-const isOpen = (p: Progress, u: Unit) => { const i = unitIndex.get(u.id)!; return i === 0 || unitDone(p, u) || unitDone(p, units[i - 1]); };
-
-function TopBar({ p, go }: { p: Progress; go: (tab: string) => void }) {
-  const [, tick] = useState(0);
-  useEffect(() => { const t = setInterval(() => tick((n) => n + 1), 30000); return () => clearInterval(t); }, []);
-  const s = streak(p), h = hearts(p), t = dayStats(p, dayKey()), min = Math.floor(t.ms / 60000);
+function TopBar({ p, go, onFlame }: { p: Progress; go: Go; onFlame: () => void }) {
+  const s = streak(p), t = dayStats(p, dayKey()), min = Math.floor(t.ms / 60000), have = grains(p);
   return <div class="topbar">
-    <button type="button" onClick={() => go('me')} aria-label={`Серия: ${days(s.run)}`}><Flame on={s.today} /><b>{s.run}</b></button>
+    <button type="button" onClick={onFlame} aria-label={`Серия: ${days(s.run)}`}><Flame on={s.today} /><b>{s.run}</b>{s.rescue && <span class="hintdot" />}</button>
     <button type="button" onClick={() => go('me')} aria-label={`Сегодня ${min} минут из ${p.settings.goalMin}`}><Ring value={t.ms / 60000 / p.settings.goalMin} /><b>{min}/{p.settings.goalMin} мин</b></button>
-    {p.settings.hearts && <button type="button" onClick={() => toast(h.n < 5 ? `Следующее сердечко через ${Math.ceil(h.next / 60000)} мин. Повторение вернёт 2 сразу.` : 'Все сердечки на месте')} aria-label={`Сердечек: ${h.n}`}><Heart full={h.n > 0} /><b>{h.n}</b></button>}
+    <button type="button" onClick={() => go('me', 'wardrobe')} aria-label={`В запасе ${grainsN(have)}`}><Grain /><b>{have}</b></button>
   </div>;
 }
 
 // ——— Практика ———
-export function Practice({ start, pack, setPack }: { start: Start; pack: Pack | null; setPack: (k: Pack | null) => void }) {
+export function Practice({ start, sub, go, back }: { start: Start; sub: string; go: Go; back: () => void }) {
   const { p } = useStore();
-  const [sounds, setSounds] = useState<SoundSet | null>(null);
-  const [talk, setTalk] = useState<Unit | null>(null);
-  const [view, setView] = useState<'verbs' | 'own' | 'packs' | 'talks' | null>(pack ? 'packs' : null);
-  useEffect(() => scrollTo(0, 0), [view, talk, sounds]);
-  const due = dueCount(p), met = metCount(p), own = ownWords(p).length;
-  const heard = units.filter((u) => isDone(p, u, 'dialogue'));
-  const none = met === 0;
-  if (sounds) return <SoundGame set={sounds} onExit={() => setSounds(null)} />;
-  if (view === 'verbs') return <VerbTrainer start={start} onExit={() => setView(null)} />;
-  if (view === 'packs') return <Packs start={start} pack={pack} setPack={setPack} onExit={() => setView(null)} />;
-  if (view === 'talks') return <Talks start={start} onExit={() => setView(null)} />;
-  if (view === 'own') return <OwnWords start={start} onExit={() => setView(null)} />;
-  if (talk) return <div class="page"><button type="button" class="back" onClick={() => setTalk(null)}><Icon name="back" /> Практика</button><h1>{talk.dialogue.title}</h1>
+  const open = (s: string) => go('practice', s);
+  const due = dueCount(p), met = metCount(p), own = ownWords(p).length, none = met === 0;
+  const chapters = course.stories.filter((s) => !s.packs), tales = course.stories.filter((s) => s.packs);
+  const pack = packById.get(sub), sounds = course.sounds.find((g) => sub === `snd:${g.id}`), talk = sub.startsWith('dlg:') ? unitById.get(sub.slice(4)) : undefined;
+  const top = <button type="button" class="back" onClick={back}><Icon name="back" /> Назад</button>;
+  const rows = (list: Story[]) => <div class="list">{list.map((s) => <StoryRow key={s.id} story={s} p={p} start={start} />)}</div>;
+  if (pack) return <PackView pack={pack} start={start} onExit={back} />;
+  if (sounds) return <SoundGame key={sub} set={sounds} onExit={back} />;
+  if (sub === 'verbs') return <VerbTrainer start={start} onExit={back} />;
+  if (sub === 'packs') return <Packs open={(k) => open(k.id)} onExit={back} />;
+  if (sub === 'talks') return <Talks start={start} onExit={back} />;
+  if (sub === 'own') return <OwnWords start={start} onExit={back} />;
+  if (sub === 'chapters') return <div class="page">{top}<h1>История про петуха</h1><p class="muted">Нина приехала в Лиссабон, а в её доме живёт петух. Десять коротких глав, каждая чуть сложнее.</p>{rows(chapters)}</div>;
+  if (sub === 'tales') return <div class="page">{top}<h1>Короткие рассказы</h1><p class="muted">Слова из наборов встречаются здесь снова, уже в живом тексте.</p>{rows(tales)}</div>;
+  if (sub === 'sounds') return <div class="page">{top}<h1>Звуки</h1><p class="muted">Слушай и выбирай, какое слово прозвучало. Это тренирует ухо на звуки, которых нет в русском.</p>
+    <div class="list">{course.sounds.map((g) => <button type="button" key={g.id} onClick={() => open(`snd:${g.id}`)}><b>{g.title}</b><span lang="pt-PT">{g.pairs.slice(0, 2).map((x) => `${x[0]}, ${x[2]}`).join('; ')}</span></button>)}</div></div>;
+  if (sub === 'dialogues') return <div class="page">{top}<h1>Диалоги</h1><p class="muted">Послушай разговор или сыграй одну из ролей.</p>
+    {course.stages.map((s) => <section key={s.id} class="pack-group"><h2>{s.title}</h2><div class="list">{s.units.map((u) => <button type="button" key={u.id} class="story-row" onClick={() => open(`dlg:${u.id}`)}><span class="unit-icon" aria-hidden="true">{u.icon}</span><span class="unit-name"><b>{u.dialogue.title}</b><span lang="pt-PT">{u.title}</span></span>{isDone(p, u, 'dialogue') && <span class="badge" aria-label="Пройдено"><Icon name="check" size={16} /></span>}</button>)}</div></section>)}</div>;
+  if (talk) return <div class="page">{top}<h1>{talk.dialogue.title}</h1>
     <section class="block"><h3>Сыграть роль</h3><p>Три круга с тем же диалогом, и с каждым подсказок меньше. За кого говоришь?</p>
       <div class="row wrap">{[...new Set(talk.dialogue.lines.map((l) => l.who))].map((who) => <button type="button" class="btn small" key={who} onClick={() => start({ mode: 'role', unit: talk, who })}>{who}</button>)}</div></section>
     <DialoguePlayer lines={talk.dialogue.lines} /></div>;
-  const cards: { title: string; text: string; icon: string; off?: boolean; run: () => void }[] = [
-    { title: 'Повторение', text: due ? `Ждут ${due} ${plural(due, 'карточка', 'карточки', 'карточек')}` : 'Всё повторено. Новые карточки появятся позже', icon: 'practice', off: !due, run: () => start(reviewSession(p)) },
-    { title: 'Слабые слова', text: '12 карточек, которые держатся хуже всего', icon: 'star', off: none, run: () => start({ mode: 'review', ids: weakCards(p, 12) }) },
-    { title: 'Слова по темам', text: `Встречались ${met} из ${wordById.size}`, icon: 'words1', run: () => setView('packs') },
-    { title: 'Глаголы', text: 'Спряжения в разных временах вперемешку', icon: 'grammar', run: () => setView('verbs') },
-    { title: 'Мои слова', text: own ? `${wordsN(own)} из твоей жизни` : 'Запиши то, что встретилось на улице', icon: 'words2', run: () => setView('own') },
-    { title: 'Речь', text: canRecognize() ? '10 фраз вслух, приложение слушает' : '10 фраз вслух, сравниваешь себя с образцом', icon: 'mic', run: () => start({ mode: 'speaking' }) },
-    { title: 'Рассказ на время', text: 'Одна тема, три круга, каждый короче', icon: 'dialogue', run: () => setView('talks') },
-    { title: 'На скорость', text: 'Сколько слов узнаешь за минуту', icon: 'final', off: none, run: () => start({ mode: 'speed' }) },
+
+  const of = (n: number, all: number) => `${n} из ${all}`;
+  type Item = { title: string; text: string; icon: string; off?: boolean; hot?: boolean; run: () => void };
+  const groups: [string, Item[]][] = [
+    ['Вспомнить', [
+      { title: 'Повторение', text: due ? `Ждут ${due} ${plural(due, 'карточка', 'карточки', 'карточек')}` : none ? 'После первого урока' : 'Всё повторено', icon: 'practice', off: !due, hot: due > 0, run: () => start(reviewSession(p)) },
+      { title: 'Слабые слова', text: none ? 'После первого урока' : '12 самых непрочных', icon: 'star', off: none, run: () => start({ mode: 'review', ids: weakCards(p, 12) }) },
+      { title: 'На скорость', text: none ? 'После первого урока' : 'Узнать слова за минуту', icon: 'final', off: none, run: () => start({ mode: 'speed' }) },
+      { title: 'Мои слова', text: own ? wordsN(own) : 'Слова с улицы', icon: 'words2', run: () => open('own') },
+    ]],
+    ['Узнать новое', [
+      { title: 'Слова по темам', text: `Встречались ${of(met, wordById.size)}`, icon: 'words1', run: () => open('packs') },
+      { title: 'Глаголы', text: 'Все времена вперемешку', icon: 'grammar', run: () => open('verbs') },
+    ]],
+    ['Читать и слушать', [
+      { title: 'История про петуха', text: `Главы: ${of(chapters.filter((s) => storyRead(p, s)).length, chapters.length)}`, icon: 'book', run: () => open('chapters') },
+      { title: 'Короткие рассказы', text: `Прочитано ${of(tales.filter((s) => storyRead(p, s)).length, tales.length)}`, icon: 'book', run: () => open('tales') },
+      { title: 'Диалоги', text: 'Слушать и играть роль', icon: 'dialogue', run: () => open('dialogues') },
+      { title: 'Звуки', text: 'Похожие слова на слух', icon: 'sound', run: () => open('sounds') },
+    ]],
+    ['Говорить', [
+      { title: 'Фразы вслух', text: canRecognize() ? '10 фраз, приложение слушает' : '10 фраз, сравнить с образцом', icon: 'mic', run: () => start({ mode: 'speaking' }) },
+      { title: 'Рассказ на время', text: `Темы: ${of(course.talks.filter((t) => talkDone(p, t)).length, course.talks.length)}`, icon: 'phrases', run: () => open('talks') },
+    ]],
   ];
   return <div class="page"><h1>Практика</h1>
-    <div class="cards">{cards.map((c) => <button type="button" key={c.title} class="card-btn" disabled={c.off} onClick={c.run}><Icon name={c.icon} size={26} /><b>{c.title}</b><span>{c.text}</span></button>)}</div>
-    <h2>История про петуха</h2><p class="muted">Нина приехала в Лиссабон, а в её доме живёт петух. Десять коротких глав, каждая чуть сложнее.</p>
-    <div class="list">{course.stories.filter((s) => !s.packs).map((s) => <StoryRow key={s.id} story={s} p={p} start={start} />)}</div>
-    <h2>Короткие рассказы</h2><p class="muted">Слова из наборов встречаются здесь снова, уже в живом тексте.</p>
-    <div class="list">{course.stories.filter((s) => s.packs).map((s) => <StoryRow key={s.id} story={s} p={p} start={start} />)}</div>
-    <h2>Диалоги</h2>
-    {heard.length ? <><p class="muted">Переслушай или сыграй одну из ролей.</p><div class="list">{heard.map((u) => <button type="button" key={u.id} onClick={() => setTalk(u)}><b>{u.dialogue.title}</b><span lang="pt-PT">{u.title}</span></button>)}</div></>
-      : <p class="muted">Здесь появятся пройденные диалоги. В них можно сыграть одну из ролей.</p>}
-    <h2>Звуки</h2><p class="muted">Слушай и выбирай, какое слово прозвучало. Это тренирует ухо на звуки, которых нет в русском.</p>
-    <div class="list">{course.sounds.map((g) => <button type="button" key={g.id} onClick={() => setSounds(g)}><b>{g.title}</b><span lang="pt-PT">{g.pairs.slice(0, 2).map((x) => `${x[0]}, ${x[2]}`).join('; ')}</span></button>)}</div>
+    {groups.map(([title, cards]) => <section key={title} class="pack-group"><h2>{title}</h2>
+      <div class="cards">{cards.map((c) => <button type="button" key={c.title} class={`card-btn ${c.hot ? 'hot' : ''}`} disabled={c.off} onClick={c.run}><Icon name={c.icon} size={24} /><b>{c.title}</b><span>{c.text}</span></button>)}</div></section>)}
   </div>;
 }
 
@@ -189,8 +204,8 @@ function SoundGame({ set, onExit }: { set: SoundSet; onExit: () => void }) {
     (ok ? fx.right : fx.wrong)();
     if (!ok) setTimeout(() => void play(r.p[r.right]), 400);
   };
-  if (!r) return <div class="page center"><Galo mood={score >= 8 ? 'happy' : 'ok'} /><h1>{score} из {ROUNDS}</h1><p>{score >= 8 ? 'Ухо уже различает эти звуки.' : 'Нормально для начала. Вернись к этой паре завтра.'}</p><button type="button" class="btn primary" onClick={onExit}>К практике</button></div>;
-  return <div class="page"><button type="button" class="back" onClick={onExit}><Icon name="back" /> Практика</button>
+  if (!r) return <div class="page center"><Galo mood={score >= 8 ? 'happy' : 'ok'} /><h1>{score} из {ROUNDS}</h1><p>{score >= 8 ? 'Ухо уже различает эти звуки.' : 'Нормально для начала. Вернись к этой паре завтра.'}</p><button type="button" class="btn primary" onClick={onExit}>Готово</button></div>;
+  return <div class="page"><button type="button" class="back" onClick={onExit}><Icon name="back" /> Назад</button>
     <h1>{set.title}</h1><p class="muted">{set.hint}</p>
     <div class="bar"><i style={{ width: `${(i / ROUNDS) * 100}%` }} /></div>
     <div class="prompt"><div class="row"><Say text={r.p[r.right]} big /><Say text={r.p[r.right]} slow /></div></div>
@@ -254,124 +269,13 @@ function Method() {
     <p>Пол Нейшн советует делить время поровну: понимать, говорить и писать, разбирать язык, тренировать беглость. Отсюда шесть уроков темы: два на слова, потом грамматика, фразы, диалог и беглость. <A href="https://core.ac.uk/download/357330216.pdf">The Four Strands</A></p>
     <h3>Порядок грамматики</h3>
     <p>Он следует справочнику Института Камоэнса для европейского португальского: настоящее время и «estar a» на A1, прошедшие времена и местоимения на A2, конъюнктив на B1. <A href="https://www.instituto-camoes.pt/activity/centro-virtual/referencial-camoes-ple">Referencial Camões PLE</A></p>
+    <h3>Зачем здесь игра</h3>
+    <p>Чтобы хотелось вернуться завтра. Для серии хватает одного урока: когда Duolingo отделил серию от дневной цели, через две недели с ним оставалось на 3,3% больше людей. <A href="https://blog.duolingo.com/improving-the-streak">Опыт Duolingo</A></p>
+    <p>Пропуск прощается. В опыте с недельной целью люди с парой запасных дней справлялись чаще, чем люди со строгим планом. <A href="https://marketing.wharton.upenn.edu/wp-content/uploads/2016/10/Designing-More-Effective-Goals-by-Using-Emergency-Reserves-A-Field-Experiment.pdf">Исследование о запасных днях</A></p>
+    <p>Ошибки ничего не отнимают: сердечки, которые остались к концу урока, превращаются в зёрна. Чудес от игры не жди, по метаанализу она помогает учиться немного. Дело делают занятия, а не зёрна. <A href="https://opus.bibliothek.uni-augsburg.de/opus4/files/109056/109056.pdf">Sailer, Homner, 2020</A></p>
     <h3>Честно о границах</h3>
     <p>Приложения хорошо дают слова и грамматику, а живую речь хуже. Курс доводит до уверенного A2 с основами B1. Чтобы заговорить свободно, с первых недель говори с людьми и слушай португальское радио. Звук здесь синтезированный, не запись носителя.</p>
-    <p>Сердечки в курсе мягкие. Исследователи отмечают, что наказание за ошибки может мешать учиться, поэтому урок из-за них не теряется. Их можно отключить в профиле. <A href="https://arxiv.org/pdf/2203.16175">Исследование о геймификации</A></p>
   </div>;
-}
-
-// ——— Профиль ———
-export function Me() {
-  const { p, account, sync } = useStore();
-  const s = streak(p), t = totals(p);
-  const [auth, setAuth] = useState(false);
-  const [reset, setReset] = useState(false);
-  const [server, setServer] = useState<boolean | null>(null);
-  const file = useRef<HTMLInputElement>(null);
-  useEffect(() => { void hasServer().then(setServer); }, []);
-  const set = p.settings;
-  const status = { ok: 'Прогресс сохранён на сервере', busy: 'Сохраняю…', offline: 'Нет связи. Сохраню, когда появится', login: 'Нужно войти заново', off: '' }[sync];
-  return <div class="page"><h1>{account ? account.name : 'Профиль'}</h1>
-    <section class="block">
-      {account ? <><p>{status}</p><div class="row wrap"><button type="button" class="btn small" onClick={() => void syncNow()}>Сохранить сейчас</button>{sync === 'login' && <button type="button" class="btn small" onClick={() => setAuth(true)}>Войти</button>}<button type="button" class="btn ghost small" onClick={() => void signOut()}>Выйти</button></div></>
-        : server === false ? <p>Прогресс хранится только на этом устройстве. Войти в профиль можно, когда приложение открыто со своего сервера.</p>
-          : <><p>Войди в профиль, чтобы заниматься и на телефоне, и на компьютере. У каждого в семье свой.</p><button type="button" class="btn primary" onClick={() => setAuth(true)}>Войти или создать профиль</button></>}
-    </section>
-
-    <dl class="stats four">
-      <div><dt>Серия</dt><dd>{days(s.run)}</dd></div>
-      <div><dt>Знаю прочно</dt><dd>{wordsN(learnedCount(p))}</dd></div>
-      <div><dt>Встречались</dt><dd>{wordsN(metCount(p))}</dd></div>
-      <div><dt>Время</dt><dd>{t.ms < 3600000 ? `${Math.round(t.ms / 60000)} мин` : `${(t.ms / 3600000).toFixed(1).replace('.', ',')} ч`}</dd></div>
-    </dl>
-    <h2>Последние 12 недель</h2>
-    <Calendar p={p} />
-    <p class="muted">Заморозок в запасе: {s.hold}. Одна спасает серию, если пропустить день. Новая даётся за каждые 7 дней занятий.</p>
-
-    <h2>Достижения</h2>
-    <ul class="awards">{ACHIEVEMENTS.map((a) => <li key={a.id} class={p.ach[a.id] ? 'got' : ''}><span aria-hidden="true">{a.icon}</span><div><b lang="pt-PT">{a.title}</b><small>{a.about}</small></div></li>)}</ul>
-
-    <h2>Настройки</h2>
-    <section class="block settings">
-      <label>Цель на день<select value={set.goalMin} onChange={(e) => setSettings({ goalMin: Number((e.target as HTMLSelectElement).value) })}>{[5, 10, 15, 20, 30, 45].map((m) => <option key={m} value={m}>{m} минут</option>)}</select></label>
-      <label>Тема<select value={set.theme} onChange={(e) => setSettings({ theme: (e.target as HTMLSelectElement).value as 'auto' })}><option value="auto">Как в системе</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label>
-      <Toggle on={set.hearts} set={(hearts) => setSettings({ hearts })} title="Сердечки" />
-      <Toggle on={set.speak} set={(speak) => setSettings({ speak })} title="Задания вслух" about={canRecognize() ? 'Речь распознаёт браузер, запись может уходить его разработчику' : 'Запись остаётся на устройстве'} />
-      <Toggle on={set.altVoice} set={(altVoice) => setSettings({ altVoice })} title="Второй голос" about={deviceVoice() ? `Голос устройства: ${deviceVoice()!.name}` : 'На этом устройстве нет голоса для европейского португальского'} />
-      <Toggle on={set.sounds} set={(sounds) => setSettings({ sounds })} title="Звуковые сигналы" />
-    </section>
-    <Offline />
-    {!standalone() && <section class="block"><h3>На экран телефона</h3><p>{isIOS ? 'В Safari нажми «Поделиться», затем «На экран „Домой“».' : 'Открой меню браузера и выбери «Установить приложение».'}</p><InstallButton /></section>}
-    <section class="block"><h3>Копия прогресса</h3><div class="row wrap"><button type="button" class="btn small" onClick={exportFile}>Скачать файл</button><button type="button" class="btn small" onClick={() => file.current?.click()}>Загрузить файл</button><button type="button" class="btn ghost small danger" onClick={() => setReset(true)}>Начать сначала</button></div>
-      <input ref={file} type="file" accept="application/json" hidden onChange={async (e) => { const i = e.target as HTMLInputElement, f = i.files?.[0]; i.value = ''; if (f) await importFile(f).then(() => toast('Прогресс загружен'), (x: Error) => toast(x.message)); }} /></section>
-
-    {auth && <Auth onClose={() => setAuth(false)} />}
-    {reset && <Dialog label="Сброс" onClose={() => setReset(false)}><h2>Стереть прогресс?</h2><p>Уроки, слова и серия обнулятся{account ? ' на всех твоих устройствах' : ''}. Вернуть их можно только из скачанного файла.</p>
-      <div class="col"><form method="dialog"><button class="btn primary wide">Оставить</button></form><button type="button" class="btn ghost wide danger" onClick={() => { resetProgress(); setReset(false); toast('Начинаем с чистого листа'); }}>Стереть</button></div></Dialog>}
-  </div>;
-}
-
-const Toggle = ({ on, set, title, about }: { on: boolean; set: (v: boolean) => void; title: string; about?: string }) => (
-  <label class="toggle"><span>{title}{about && <small>{about}</small>}</span><input type="checkbox" role="switch" checked={on} onChange={(e) => set((e.target as HTMLInputElement).checked)} /></label>
-);
-
-function Calendar({ p }: { p: Progress }) {
-  const s = streak(p), goal = p.settings.goalMin * 60000;
-  const end = new Date(); end.setHours(12, 0, 0, 0);
-  const shift = (end.getDay() + 6) % 7; // неделя начинается с понедельника
-  const cells = Array.from({ length: 11 * 7 + shift + 1 }, (_, i) => { const d = new Date(end); d.setDate(d.getDate() - (11 * 7 + shift - i)); const k = dayKey(+d), m = dayStats(p, k).ms; return { k, m, l: s.frozen.has(k) ? 'ice' : m <= 0 ? '' : m < goal / 2 ? 'l1' : m < goal ? 'l2' : 'l3' }; });
-  return <div class="cal" role="img" aria-label="Занятия за 12 недель">{cells.map((c) => <i key={c.k} class={c.l} title={`${c.k.split('-').reverse().join('.')}: ${c.l === 'ice' ? 'заморозка' : `${Math.round(c.m / 60000)} мин`}`} />)}</div>;
-}
-
-function Offline() {
-  const [st, setSt] = useState<{ have: number; all: number } | null>(null);
-  const [busy, setBusy] = useState<AbortController | null>(null);
-  useEffect(() => { void audioReady().then(setSt); }, []);
-  if (!st || !('caches' in window)) return null;
-  const run = async () => {
-    const c = new AbortController();
-    setBusy(c);
-    try { await downloadAudio((have, all) => setSt({ have, all }), c.signal); } catch { if (!c.signal.aborted) toast('Не всё скачалось. Проверь связь и нажми ещё раз.'); }
-    setBusy(null);
-  };
-  const full = st.have >= st.all;
-  return <section class="block"><h3>Занятия без интернета</h3>
-    <p>{full ? 'Весь звук уже на устройстве.' : 'Уроки работают и без сети, а звук лучше скачать заранее: около 68 МБ. Сначала скачается курс, потом наборы слов. Остановить можно в любой момент.'}</p>
-    {!full && <><div class="bar"><i style={{ width: `${(st.have / st.all) * 100}%` }} /></div><button type="button" class="btn small" onClick={() => (busy ? busy.abort() : void run())}>{busy ? `Остановить (${Math.round((st.have / st.all) * 100)}%)` : <><Icon name="down" size={18} /> Скачать звук</>}</button></>}
-  </section>;
-}
-
-let installEvent: any = null;
-addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvent = e; dispatchEvent(new Event('can-install')); });
-function InstallButton() {
-  const [can, setCan] = useState(!!installEvent);
-  useEffect(() => { const f = () => setCan(true); addEventListener('can-install', f); return () => removeEventListener('can-install', f); }, []);
-  return can ? <button type="button" class="btn primary" onClick={async () => { await installEvent.prompt(); installEvent = null; setCan(false); }}>Установить</button> : null;
-}
-
-function Auth({ onClose }: { onClose: () => void }) {
-  const { p, account } = useStore();
-  const [mode, setMode] = useState<'login' | 'register'>(account ? 'login' : 'register');
-  const [err, setErr] = useState('');
-  const [busy, setBusy] = useState(false);
-  const has = !account && Object.keys(p.lessons).length + Object.keys(p.skipped).length > 0;
-  const submit = async (e: Event) => {
-    e.preventDefault();
-    const f = new FormData(e.target as HTMLFormElement), v = (k: string) => String(f.get(k) ?? '').trim();
-    setBusy(true); setErr('');
-    try { await signIn(mode, { name: v('name'), password: String(f.get('password') ?? ''), invite: v('invite') }, has && f.get('carry') === 'on'); onClose(); } catch (x) { setErr(x instanceof ApiError ? x.message : 'Не получилось войти'); }
-    setBusy(false);
-  };
-  return <Dialog label="Профиль" onClose={onClose}>
-    <div class="seg"><button type="button" aria-selected={mode === 'register'} onClick={() => setMode('register')}>Новый</button><button type="button" aria-selected={mode === 'login'} onClick={() => setMode('login')}>Уже есть</button></div>
-    <form class="form" onSubmit={submit} key={mode}>
-      <label>Имя<input name="name" required minLength={2} maxLength={30} autocomplete="username" defaultValue={account?.name} /></label>
-      <label>Пароль<input name="password" type="password" required minLength={mode === 'register' ? 8 : 1} autocomplete={mode === 'register' ? 'new-password' : 'current-password'} />{mode === 'register' && <small>Не меньше 8 символов</small>}</label>
-      {mode === 'register' && <label>Код приглашения<input name="invite" required autocomplete="off" /><small>Его знает тот, кто запустил сервер</small></label>}
-      {has && <label class="toggle"><span>Перенести прогресс с этого устройства</span><input name="carry" type="checkbox" defaultChecked={mode === 'register'} /></label>}
-      {err && <p class="err" role="alert">{err}</p>}
-      <button class="btn primary wide" disabled={busy}>{busy ? 'Секунду…' : mode === 'register' ? 'Создать профиль' : 'Войти'}</button>
-    </form></Dialog>;
 }
 
 // ——— Первый запуск ———
@@ -381,7 +285,7 @@ export function Welcome({ start }: { start: Start }) {
   const [auth, setAuth] = useState(false);
   const done = () => setSettings({ goalMin: min, onboarded: true });
   return <div class="session welcome"><div class="scroll"><div class="body center"><Galo size={150} mood="happy" />
-    {step === 0 ? <><h1 lang="pt-PT">Bora falar português!</h1><p>Европейский португальский с нуля: для жизни, друзей и работы в Португалии.</p></>
+    {step === 0 ? <><h1 lang="pt-PT">Bora falar português!</h1><p>Европейский португальский с нуля: для жизни, друзей и работы в Португалии.</p><Swatches /></>
       : <><h1>Сколько минут в день?</h1><p>Лучше понемногу, но каждый день. Поменять можно в любой момент.</p><div class="options mins">{[10, 15, 20, 30].map((m) => <button type="button" key={m} class={`option ${min === m ? 'picked' : ''}`} aria-pressed={min === m} onClick={() => setMin(m)}>{m} минут</button>)}</div></>}
   </div></div>
     <div class="foot col">{step === 0 ? <><button type="button" class="btn primary wide" onClick={() => setStep(1)}>Начать</button><button type="button" class="btn ghost wide" onClick={() => setAuth(true)}>У меня есть профиль</button></>

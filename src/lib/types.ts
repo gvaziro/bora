@@ -4,6 +4,8 @@ export type Word = { id: string; pt: string[]; ru: string[]; note?: string; ex?:
 export type Pack = { id: string; group: string; title: string; ru: string; icon: string; after: string; words: Word[] };
 /** Рассказ на время: secs это длина трёх кругов. */
 export type Talk = { id: string; title: string; ru: string; icon: string; after: string; secs: number[]; points: { pt: string; ru: string }[]; useful: { pt: string; ru: string }[] };
+/** Остановка на дороге петуха домой. km: сколько очков нужно, чтобы до неё дойти. */
+export type Stop = { id: string; name: string; ru: string; km: number; scene: string; pt: string; tr: string; fact: string };
 export type Phrase = { id: string; pt: string[]; ru: string };
 export type Drill = { id: string; text: string; options: string[]; ru: string; hint?: string };
 export type Line = { who: string; pt: string; ru: string };
@@ -21,10 +23,15 @@ export type SoundSet = { id: string; title: string; hint: string; pairs: [string
 
 /** Карточка интервального повторения (FSRS), поля сокращены ради размера синхронизации. */
 export type Card = { due: number; s: number; d: number; r: number; l: number; st: number; lr: number };
-export type DayStats = { xp: number; ms: number; lessons: number; reviews: number; speak: number; perfect: number };
+/** xp: километры пути. grains: зёрна за занятия. combo: самая длинная цепочка верных ответов. read, verbs, words: прочитанные тексты, тренировки глаголов, новые слова. */
+export type DayStats = { xp: number; ms: number; lessons: number; reviews: number; speak: number; perfect: number; grains: number; combo: number; read: number; verbs: number; words: number };
+export type Palette = 'rosa' | 'azul' | 'lavanda' | 'menta' | 'pessego';
+export type Slot = 'head' | 'eyes' | 'neck' | 'wing';
 export type Settings = {
   t: number; goalMin: number; hearts: boolean; speak: boolean; altVoice: boolean;
   sounds: boolean; theme: 'auto' | 'light' | 'dark'; onboarded: boolean;
+  color: Palette; wear: Partial<Record<Slot, string>>;
+  quick: boolean; // после верного ответа сразу дальше
 };
 /** Слово, которое ученик записал сам. ctx: предложение, из которого оно взято. */
 export type Own = { pt: string; ru: string; ctx?: string; t: number; del?: boolean };
@@ -36,7 +43,10 @@ export type Progress = {
   skipped: Record<string, number>;
   ach: Record<string, number>;
   own: Record<string, Own>;
-  hearts: { n: number; t: number };
+  hearts: { n: number; t: number }; // больше не используется, нужно старым копиям
+  /** Зёрна помимо уроков: награды с плюсом, покупки с минусом. Ключ говорит за что, поэтому дважды не начислится. */
+  ledger: Record<string, number>;
+  quest: { day: string; ids: string[] };
   settings: Settings;
 };
 

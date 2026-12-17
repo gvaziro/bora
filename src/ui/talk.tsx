@@ -14,7 +14,7 @@ export const span = (s: number) => (s % 60 === 0 ? `${s / 60} мин` : s > 60 ?
 
 export function Talks({ start, onExit }: { start: (s: Session) => void; onExit: () => void }) {
   const { p } = useStore();
-  return <div class="page"><button type="button" class="back" onClick={onExit}><Icon name="back" /> Практика</button>
+  return <div class="page"><button type="button" class="back" onClick={onExit}><Icon name="back" /> Назад</button>
     <h1>Рассказ на время</h1>
     <p class="muted">Рассказываешь одно и то же три раза, и каждый раз времени меньше. Речь становится быстрее, потому что слова уже подобраны. Проверять никто не будет: запись остаётся у тебя и пропадает после выхода.</p>
     <div class="list">{course.talks.map((t) => <button type="button" key={t.id} class="story-row" onClick={() => start({ mode: 'talk', talk: t })}>
