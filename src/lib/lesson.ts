@@ -1,6 +1,7 @@
 import { course, unitById, unitIndex, units, wordById } from './course';
 import { normalize, stripAccents, tokens } from './text';
-import type { Card, Drill, Exercise, LessonKind, Phrase, Progress, Stage, Unit, Word } from './types';
+import type { Card, Drill, Exercise, LessonKind, Own, Phrase, Progress, Stage, Story, Tense, Unit, Word } from './types';
+import { tenseById, verbByInf, verbTask } from './verbs';
 
 export const KINDS: { kind: LessonKind; title: string; about: string }[] = [
   { kind: 'words1', title: 'Новые слова', about: 'Первая половина слов темы' },
@@ -227,6 +228,11 @@ export function reviewFor(id: string, c: Card | undefined, p: Progress): Exercis
     const u = unitById.get(id.slice(2));
     return u ? sample(u.drills, 2).map((d, i) => drill(d, u, i === 1 || (c?.s ?? 0) > 10)) : [];
   }
+  if (id.startsWith('v:')) {
+    const [, inf, tense] = id.split(':');
+    return verbByInf.has(inf) && tenseById.has(tense as Tense) ? [verbTask(inf, tense as Tense, (c?.s ?? 0) >= 3)] : [];
+  }
+  if (id.startsWith('m:')) return ownTasks(id, c, p);
   const hit = wordById.get(id);
   if (!hit) return []; // слово убрали из курса
   const { word: w, unit: u } = hit;
@@ -240,7 +246,34 @@ export function reviewFor(id: string, c: Card | undefined, p: Progress): Exercis
   if (phrase && r < 0.55) return [r < 0.2 ? dictation(phrase, w.id) : r < 0.4 ? typePhrase(phrase, w.id) : cloze(phrase, w, u, true) ?? typeWord(w)];
   return [typeWord(w)];
 }
+/** Своё слово: сначала узнать, потом вспомнить. Если оно взято из истории, вставляем его в то же предложение. */
+function ownTasks(id: string, c: Card | undefined, p: Progress): Exercise[] {
+  const o = p.own[id];
+  if (!o || o.del) return [];
+  const s = c?.s ?? 0, r = Math.random();
+  if (o.ctx && s >= 3 && r < 0.5) {
+    const m = o.ctx.match(new RegExp(`(?<![\\p{L}-])${o.pt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}-])`, 'iu'));
+    if (m) return [{ key: key(), card: id, t: 'gap', label: 'Вставь слово', text: o.ctx.replace(m[0], '___'), ru: o.ru, options: [m[0].toLowerCase()], answer: m[0].toLowerCase(), typed: true, say: o.ctx }];
+  }
+  if (s < 3 && r < 0.6) {
+    const back = r < 0.3;
+    const side = (x: Own) => (back ? x.pt : x.ru), mine = new Set([o.pt, o.ru].map(normalize));
+    const others = [...shuffle(Object.values(p.own).filter((x) => !x.del)), ...shuffle(units[0].words).map((w) => ({ pt: w.pt[0], ru: ruOf(w), t: 0 }))];
+    const wrong = uniq(others.filter((x) => !mine.has(normalize(x.pt)) && !mine.has(normalize(x.ru))).map(side)).slice(0, 3);
+    return [{ key: key(), card: id, t: 'choice', dir: back ? 'ru-pt' : 'pt-ru', prompt: back ? o.ru : o.pt, say: o.pt, answer: side(o), options: shuffle([side(o), ...wrong]) }];
+  }
+  return [{ key: key(), card: id, t: 'type', prompt: o.ru, answers: [o.pt] }];
+}
 export const makeReview = (ids: string[], p: Progress) => shuffle(ids).flatMap((id) => reviewFor(id, p.cards[id], p));
+
+// ——— истории и роли ———
+export const storyId = (s: Story) => `${s.id}:read`;
+export const makeStory = (s: Story): Exercise[] => [
+  { key: key(), t: 'read', story: s },
+  ...s.quiz.map((q): Exercise => ({ key: key(), t: 'quiz', q: q.q, answer: q.options[0], options: shuffle(q.options), story: s })),
+];
+/** Один и тот же диалог три раза, подсказок каждый раз меньше. */
+export const makeRole = (unit: Unit, who: string): Exercise[] => [1, 2, 3].map((round) => ({ key: key(), t: 'role', unit, who, round }));
 
 /** Экзамен этапа: по три задания из каждой темы, без подсказок. */
 export function makeStageTest(s: Stage): Exercise[] {
@@ -261,5 +294,6 @@ export const allAudioOf = (u: Unit): string[] => uniq([
   ...u.drills.map((d) => d.text.replace('___', d.options[0])),
   ...u.tip.body.flatMap((l) => [...l.matchAll(/\{([^}]+)\}/g)].map((m) => m[1])),
 ]);
+export const storyAudio = () => course.stories.flatMap((s) => s.lines.map((l) => l.pt));
 export const soundAudio = () => uniq(course.sounds.flatMap((g) => g.pairs.flatMap((p) => [p[0], p[2]])));
 export const plain = (s: string) => stripAccents(normalize(s));

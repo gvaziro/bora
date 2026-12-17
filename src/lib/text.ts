@@ -91,7 +91,11 @@ export function check(input: string, answers: string[], strict = false): Verdict
     if (v.ok && !v.note) return { ok: true, best: ans };
     if (v.ok && !soft) soft = { ...v, best: ans };
   }
-  return soft ?? { ok: false, best: answers[0] };
+  if (soft || answers.length < 2) return soft ?? { ok: false, best: answers[0] };
+  // Показываем тот правильный вариант, к которому ученик был ближе.
+  const mine = new Set(stripAccents(normalize(input)).split(' '));
+  const score = (a: string) => { const t = stripAccents(normalize(a)).split(' '); return t.filter((w) => mine.has(w)).length / Math.max(t.length, mine.size); };
+  return { ok: false, best: answers.reduce((a, b) => (score(b) > score(a) ? b : a)) };
 }
 
 /** Русский порядок слов свободный: сравниваем набор слов, а не их последовательность. */

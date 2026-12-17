@@ -1,14 +1,19 @@
+import type { ComponentChildren } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { deviceVoice, fx, play, preload, stopAudio } from '../lib/audio';
 import { check, heard, normalize, sameWords } from '../lib/text';
 import { canRecognize, canRecord, listen, record } from '../lib/speech';
-import { shuffle } from '../lib/lesson';
+import { ruOf, shuffle } from '../lib/lesson';
+import { wordById } from '../lib/course';
 import { getProgress } from '../lib/store';
 import type { Exercise, Line } from '../lib/types';
+import { tenseById } from '../lib/verbs';
 import { Icon } from './art';
 import { Say, TipBody } from './common';
+import { StoryText } from './stories';
+import { verbTitle } from './verbs';
 
-export type Result = { ok: boolean; title?: string; answer?: string; ru?: string; say?: string; note?: string; silent?: boolean; score?: number };
+export type Result = { ok: boolean; title?: string; answer?: string; ru?: string; say?: string; note?: string; silent?: boolean; score?: number; given?: string; why?: string; spoken?: number };
 export type ExProps<T extends Exercise['t']> = { ex: Extract<Exercise, { t: T }>; locked: boolean; submit: (r: Result) => void };
 
 const NOTES = {
@@ -58,6 +63,13 @@ export function Options({ options, picked, answer, locked, onPick, lang }: Optio
   ))}</div>;
 }
 
+/** Что значит выбранный неверный вариант: тогда ошибка учит сразу двум словам. */
+function meaning(o: string): string | undefined {
+  for (const { word } of wordById.values()) {
+    if (word.pt[0] === o) return `${o} значит «${ruOf(word)}».`;
+    if (ruOf(word) === o) return `«${o}» по-португальски ${word.pt[0]}.`;
+  }
+}
 export function Choice({ ex, locked, submit }: ExProps<'choice'>) {
   const [pick, setPick] = useState<string | null>(null);
   const voice = useMemo(alt, []);
@@ -65,7 +77,7 @@ export function Choice({ ex, locked, submit }: ExProps<'choice'>) {
   const go = (o: string) => {
     setPick(o);
     if (ex.dir === 'ru-pt') void play(o);
-    submit({ ok: o === ex.answer, answer: ex.dir === 'ru-pt' ? ex.answer : `${ex.say} — ${ex.answer}`, say: ex.say });
+    submit({ ok: o === ex.answer, answer: ex.dir === 'ru-pt' ? ex.answer : `${ex.say} — ${ex.answer}`, say: ex.say, why: o === ex.answer ? undefined : meaning(o) });
   };
   return <div class="body">
     <p class="task">{ex.dir === 'audio-ru' ? 'Что ты слышишь?' : ex.dir === 'ru-pt' ? 'Как это по-португальски?' : 'Что это значит?'}</p>
@@ -142,7 +154,7 @@ export function TypeIt({ ex, locked, submit }: ExProps<'type'>) {
     if (locked || !normalize(v)) return;
     const r = check(v, ex.answers, ex.strict);
     void play(r.best);
-    submit({ ok: r.ok, answer: r.best, note: r.note && NOTES[r.note], say: r.best });
+    submit({ ok: r.ok, answer: r.best, note: r.note && NOTES[r.note], say: r.best, given: v });
   };
   return <>
     <div class="body"><p class="task">Напиши по-португальски</p><div class="prompt"><p class="ru-big">{ex.prompt}</p></div>
@@ -158,7 +170,7 @@ export function Dictation({ ex, locked, submit }: ExProps<'dictation'>) {
   const go = () => {
     if (locked || !normalize(v)) return;
     const r = check(v, ex.answers);
-    submit({ ok: r.ok, answer: r.best, ru: ex.ru, note: r.note && NOTES[r.note], say: r.best });
+    submit({ ok: r.ok, answer: r.best, ru: ex.ru, note: r.note && NOTES[r.note], say: r.best, given: v });
   };
   return <>
     <div class="body"><p class="task">Напиши, что слышишь</p>
@@ -176,7 +188,7 @@ export function Build({ ex, locked, submit }: ExProps<'build'>) {
   const go = () => {
     const r = toRu ? { ok: ex.answers.some((a) => sameWords(a, text)), best: ex.answers[0] } : check(text, ex.answers);
     if (!toRu) void play(r.best);
-    submit({ ok: r.ok, answer: r.best, ru: ex.dir === 'audio-pt' ? ex.prompt : undefined, say: ex.say });
+    submit({ ok: r.ok, answer: r.best, ru: ex.dir === 'audio-pt' ? ex.prompt : undefined, say: ex.say, given: toRu ? undefined : text });
   };
   const lang = toRu ? undefined : 'pt-PT';
   return <>
@@ -193,24 +205,27 @@ export function Build({ ex, locked, submit }: ExProps<'build'>) {
 
 export function Gap({ ex, locked, submit }: ExProps<'gap'>) {
   const [v, setV] = useState('');
-  const full = ex.say;
+  const full = ex.text.replace('___', ex.answer);
+  const ru = ex.ru || (ex.verb && verbTitle(ex.verb.inf));
+  const tense = ex.verb && tenseById.get(ex.verb.tense)!;
   const [a, b] = ex.text.split('___');
   const done = (val: string) => {
     if (locked || !normalize(val)) return;
     setV(val);
     const r = check(val, [ex.answer], true);
-    void play(full);
-    submit({ ok: r.ok, answer: full, ru: ex.ru, note: r.note && NOTES[r.note], say: full });
+    void play(ex.say);
+    submit({ ok: r.ok, answer: full, ru, note: r.note && NOTES[r.note], say: ex.say, given: ex.text.replace('___', val.trim()) });
   };
   const shown = v && (!ex.typed || locked) ? v : ' ';
   return <>
     <div class="body"><p class="task">{ex.typed ? 'Впиши пропущенное' : ex.label}</p>
       <div class="prompt col"><p class="pt-mid" lang="pt-PT">{a}<span class={`slot ${v ? 'full' : ''}`}>{shown}</span>{b}</p>
-        <p class="muted">{ex.ru}</p>{ex.hint && <p class="hint">{ex.hint}</p>}</div>
+        {ex.verb ? <><p><b lang="pt-PT">{ex.verb.inf}</b> <span class="muted">{ru!.split(': ')[1]}</span></p><p class="hint"><span lang="pt-PT">{tense!.pt}</span>, {tense!.ru}</p></>
+          : <><p class="muted">{ru}</p>{ex.hint && <p class="hint">{ex.hint}</p>}</>}</div>
       {ex.typed ? <PtInput value={v} set={setV} locked={locked} onEnter={() => done(v)} label="Пропущенное слово" short />
         : <Options options={ex.options} picked={v || null} answer={ex.answer} locked={locked} onPick={done} lang="pt-PT" />}
     </div>
-    {ex.typed && !locked && <GiveUp text="Не знаю" disabled={!normalize(v)} onCheck={() => done(v)} onGiveUp={() => { void play(full); submit({ ok: false, title: 'Запомни:', answer: full, ru: ex.ru, say: full }); }} />}
+    {ex.typed && !locked && <GiveUp text="Не знаю" disabled={!normalize(v)} onCheck={() => done(v)} onGiveUp={() => { void play(ex.say); submit({ ok: false, title: 'Запомни:', answer: full, ru, say: ex.say }); }} />}
   </>;
 }
 
@@ -273,9 +288,9 @@ export function Speak({ ex, submit, skipAll }: ExProps<'speak'> & { skipAll: () 
   </>;
 }
 
-type LinesProps = { lines: Line[]; showText: boolean; showRu?: boolean; now?: number; onTap: (i: number) => void };
-export function DialogueLines({ lines, showText, showRu, now, onTap }: LinesProps) {
-  const first = lines[0]?.who;
+type LinesProps = { a?: string; lines: Line[]; showText: boolean; showRu?: boolean; now?: number; onTap: (i: number) => void };
+export function DialogueLines({ a, lines, showText, showRu, now, onTap }: LinesProps) {
+  const first = a ?? lines[0]?.who;
   return <ol class="lines">{lines.map((l, i) => <li key={i} class={`${l.who === first ? 'a' : 'b'} ${now === i ? 'now' : ''}`}>
     <button type="button" onClick={() => onTap(i)} aria-label={`Реплика ${i + 1}, послушать`}>
       <span class="who">{l.who}</span><span lang="pt-PT" class={showText ? '' : 'blur'} aria-hidden={!showText}>{l.pt}</span>{showRu && <span class="ru">{l.ru}</span>}
@@ -325,11 +340,25 @@ export function Story({ ex, submit }: ExProps<'story'>) {
   </>;
 }
 
+function Peek({ title, children }: { title: string; children: ComponentChildren }) {
+  const [open, setOpen] = useState(false);
+  return <details class="peek" onToggle={(e) => setOpen((e.currentTarget as HTMLDetailsElement).open)}><summary>{title}</summary>{open && children}</details>;
+}
+
+export function Read({ ex, submit }: ExProps<'read'>) {
+  return <>
+    <div class="body"><div><p class="task">{ex.story.ru}</p><h2 lang="pt-PT">{ex.story.title}</h2></div>
+      <p class="muted">Коснись слова, чтобы увидеть перевод. Не всё понятно с первого раза, и это нормально: послушай ещё раз.</p>
+      <StoryText story={ex.story} /></div>
+    <Check text="К вопросам" onClick={() => submit({ ok: true, silent: true })} />
+  </>;
+}
+
 export function Quiz({ ex, locked, submit }: ExProps<'quiz'>) {
   const [pick, setPick] = useState<string | null>(null);
-  return <div class="body"><p class="task">Вопрос по диалогу</p><div class="prompt"><p class="ru-big">{ex.q}</p></div>
+  return <div class="body"><p class="task">{ex.story ? 'Вопрос по истории' : 'Вопрос по диалогу'}</p><div class="prompt"><p class="ru-big">{ex.q}</p></div>
     <Options options={ex.options} picked={pick} answer={ex.answer} locked={locked} onPick={(o) => { setPick(o); submit({ ok: o === ex.answer, answer: ex.answer }); }} />
-    <details class="peek"><summary>Послушать диалог ещё раз</summary><DialoguePlayer lines={ex.unit.dialogue.lines} /></details></div>;
+    {ex.story ? <Peek title="Вернуться к тексту"><StoryText story={ex.story} /></Peek> : ex.unit && <Peek title="Послушать диалог ещё раз"><DialoguePlayer lines={ex.unit.dialogue.lines} /></Peek>}</div>;
 }
 
 export function Reply({ ex, locked, submit }: ExProps<'reply'>) {

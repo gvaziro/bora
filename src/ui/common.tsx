@@ -1,12 +1,13 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { play } from '../lib/audio';
+import { canSay, play } from '../lib/audio';
 import { Icon } from './art';
 
 export function Say({ text, big, slow, alt, label }: { text: string; big?: boolean; slow?: boolean; alt?: boolean; label?: string }) {
   const [on, setOn] = useState(false);
   const alive = useRef(true);
   useEffect(() => () => { alive.current = false; }, []);
+  if (!canSay(text)) return null; // своё слово без записи, а португальского голоса на устройстве нет
   const go = async (e: Event) => {
     e.stopPropagation();
     setOn(true);
@@ -58,6 +59,8 @@ export function Dialog({ onClose, children, label }: { onClose: () => void; chil
   useEffect(() => { ref.current?.showModal(); }, []);
   return <dialog ref={ref} class="dialog" aria-label={label} onClose={onClose} onClick={(e) => { if (e.target === ref.current) ref.current?.close(); }}><div class="dialog-in">{children}</div></dialog>;
 }
+
+export const Strength = ({ n }: { n: number }) => <span class={`str s${n}`} role="img" aria-label={`Прочность ${n} из 4`}>{[1, 2, 3, 4].map((i) => <i key={i} class={i <= n ? 'on' : ''} />)}</span>;
 
 export const plural = (n: number, one: string, few: string, many: string) => {
   const a = n % 10, b = n % 100;

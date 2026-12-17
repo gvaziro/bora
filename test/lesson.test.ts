@@ -1,4 +1,4 @@
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import { existsSync } from 'node:fs';
 import { units, course } from '../src/lib/course';
 import { allAudioOf, KINDS, lessonCards, makeLesson, makeReview, makeStageTest, soundAudio } from '../src/lib/lesson';
@@ -54,3 +54,9 @@ test('повторение строится при любой прочности
 });
 test('экзамен этапа: по три задания на тему', () => { for (const s of course.stages) { const t = makeStageTest(s); expect(t.length).toBe(24); t.forEach((e) => verify(e, s.id)); } });
 test('для каждой фразы есть аудиофайл', () => { for (const t of known) expect(existsSync(`public/a/${audioKey(t)}.mp3`), t).toBe(true); });
+test('у каждой награды свой номер', async () => {
+  vi.stubGlobal('localStorage', { getItem: () => 'test', setItem: () => {} });
+  const { ACHIEVEMENTS } = await import('../src/lib/store');
+  const ids = ACHIEVEMENTS.map((a) => a.id);
+  expect(new Set(ids).size).toBe(ids.length);
+});

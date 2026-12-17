@@ -9,6 +9,7 @@ export type Unit = {
   dialogue: { title: string; lines: Line[] };
   quiz: { q: string; options: string[] }[];
 };
+export type Story = { id: string; title: string; ru: string; after: string; icon: string; lines: { pt: string; ru: string }[]; quiz: { q: string; options: string[] }[]; dict: Record<string, string> };
 export type Stage = { id: string; title: string; level: string; goal: string; units: Unit[] };
 export type SoundSet = { id: string; title: string; hint: string; pairs: [string, string, string, string][] };
 
@@ -19,6 +20,8 @@ export type Settings = {
   t: number; goalMin: number; hearts: boolean; speak: boolean; altVoice: boolean;
   sounds: boolean; theme: 'auto' | 'light' | 'dark'; onboarded: boolean;
 };
+/** Слово, которое ученик записал сам. ctx: предложение, из которого оно взято. */
+export type Own = { pt: string; ru: string; ctx?: string; t: number; del?: boolean };
 export type Progress = {
   v: 1; epoch: number;
   cards: Record<string, Card>;
@@ -26,10 +29,12 @@ export type Progress = {
   days: Record<string, Record<string, Partial<DayStats>>>;
   skipped: Record<string, number>;
   ach: Record<string, number>;
+  own: Record<string, Own>;
   hearts: { n: number; t: number };
   settings: Settings;
 };
 
+export type Tense = 'pres' | 'perf' | 'imp' | 'fut' | 'cond' | 'ip' | 'conj' | 'fconj';
 export type LessonKind = 'words1' | 'words2' | 'grammar' | 'phrases' | 'dialogue' | 'final';
 
 type Base = { key: string; card?: string; again?: boolean };
@@ -41,10 +46,12 @@ export type Exercise = Base & (
   | { t: 'type'; prompt: string; answers: string[]; strict?: boolean }
   | { t: 'dictation'; answers: string[]; ru: string }
   | { t: 'build'; dir: 'ru-pt' | 'audio-pt' | 'pt-ru'; prompt: string; say: string; answers: string[]; tiles: string[] }
-  | { t: 'gap'; text: string; ru: string; hint?: string; options: string[]; answer: string; typed: boolean; label: string; say: string }
+  | { t: 'gap'; text: string; ru: string; hint?: string; options: string[]; answer: string; typed: boolean; label: string; say: string; verb?: { inf: string; tense: Tense; person: number } }
   | { t: 'speak'; pt: string; ru: string }
   | { t: 'story'; unit: Unit }
-  | { t: 'quiz'; q: string; answer: string; options: string[]; unit: Unit }
+  | { t: 'read'; story: Story }
+  | { t: 'role'; unit: Unit; who: string; round: number }
+  | { t: 'quiz'; q: string; answer: string; options: string[]; unit?: Unit; story?: Story }
   | { t: 'reply'; before: Line[]; line: Line; options: string[] }
   | { t: 'speed'; items: { pt: string; ru: string; wrong: string[]; card: string }[] }
 );

@@ -1,3 +1,4 @@
+import { Fragment } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { audioReady, deviceVoice, downloadAudio, play, fx } from '../lib/audio';
 import { course, stageOf, unitIndex, units } from '../lib/course';
@@ -5,13 +6,15 @@ import { KINDS, lessonId, plain, ruOf, shuffle } from '../lib/lesson';
 import { dueCards, strength, weakCards } from '../lib/srs';
 import {
   ACHIEVEMENTS, ApiError, changeHearts, dayKey, dayStats, dueCount, exportFile, hasServer, hearts, importFile, isDone, learnedCount, metCount,
-  nextLesson, resetProgress, setSettings, signIn, signOut, streak, syncNow, totals, unitDone, useStore,
+  nextLesson, ownWords, resetProgress, setSettings, signIn, signOut, storyOpen, storyRead, streak, syncNow, totals, unitDone, useStore,
 } from '../lib/store';
 import { canRecognize, isIOS, standalone } from '../lib/speech';
-import type { LessonKind, Progress, SoundSet, Stage, Unit } from '../lib/types';
+import type { LessonKind, Progress, SoundSet, Stage, Story, Unit } from '../lib/types';
 import { Flame, Galo, Heart, Icon, Ring, Tile } from './art';
-import { days, Dialog, plural, Say, TipBody, toast, wordsN } from './common';
+import { days, Dialog, plural, Say, Strength, TipBody, toast, wordsN } from './common';
 import { DialoguePlayer } from './exercises';
+import { OwnWords } from './own';
+import { VerbList, VerbTrainer } from './verbs';
 import type { Session } from './player';
 
 type Start = (s: Session) => void;
@@ -63,7 +66,8 @@ export function Home({ start, go }: { start: Start; go: (tab: string) => void })
         {s.units.map((u) => {
           const opened = isOpen(p, u), finished = unitDone(p, u), current = nx?.unit === u;
           const wide = current || open === u.id;
-          return <article key={u.id} id={u.id} class={`unit ${wide ? 'wide' : ''} ${opened ? '' : 'locked'} ${current ? 'current' : ''}`}>
+          const tale = course.stories.find((x) => x.after === u.id);
+          return <Fragment key={u.id}><article id={u.id} class={`unit ${wide ? 'wide' : ''} ${opened ? '' : 'locked'} ${current ? 'current' : ''}`}>
             <button type="button" class="unit-head" aria-expanded={wide} onClick={() => setOpen(open === u.id ? null : u.id)}>
               <span class="unit-icon" aria-hidden="true">{u.icon}</span>
               <span class="unit-name"><b lang="pt-PT">{u.title}</b><span>{wide ? u.goal : u.ru}</span></span>
@@ -77,7 +81,8 @@ export function Home({ start, go }: { start: Start; go: (tab: string) => void })
                 {ok ? <Tile stage={si} n={unitIndex.get(u.id)!} /> : <span class="tile-in"><Icon name={k.kind} />{wide && <small>{k.title}</small>}</span>}
               </button>;
             })}</div>
-          </article>;
+          </article>
+          {tale && <StoryRow story={tale} p={p} start={start} card />}</Fragment>;
         })}
       </section>;
     })}
@@ -94,6 +99,17 @@ export function Home({ start, go }: { start: Start; go: (tab: string) => void })
         : <button type="button" class="btn primary wide" onClick={() => { changeHearts(2); setEmpty(false); }}>Взять 2 сердечка</button>}</Dialog>}
   </div>;
 }
+/** Глава истории: в «Пути» она стоит после своей темы, в «Практике» собрана в список. */
+function StoryRow({ story, p, start, card }: { story: Story; p: Progress; start: Start; card?: boolean }) {
+  const open = storyOpen(p, story), read = storyRead(p, story), n = course.stories.indexOf(story) + 1;
+  const after = units.find((u) => u.id === story.after)!;
+  return <button type="button" class={`story-row ${card ? 'card' : ''} ${open ? '' : 'locked'}`} onClick={() => (open ? start({ mode: 'story', story }) : toast(`Глава откроется после темы «${after.ru}»`))}>
+    <span class="unit-icon" aria-hidden="true">{story.icon}</span>
+    <span class="unit-name"><b lang="pt-PT">{story.title}</b><span>История, глава {n}. {story.ru}</span></span>
+    {read ? <span class="badge" aria-label="Прочитано"><Icon name="check" size={16} /></span> : open ? <Icon name="book" size={20} /> : <Icon name="lock" size={18} />}
+  </button>;
+}
+
 const isOpen = (p: Progress, u: Unit) => { const i = unitIndex.get(u.id)!; return i === 0 || unitDone(p, u) || unitDone(p, units[i - 1]); };
 
 function TopBar({ p, go }: { p: Progress; go: (tab: string) => void }) {
@@ -112,24 +128,35 @@ export function Practice({ start }: { start: Start }) {
   const { p } = useStore();
   const [sounds, setSounds] = useState<SoundSet | null>(null);
   const [talk, setTalk] = useState<Unit | null>(null);
-  const due = dueCount(p), met = metCount(p);
+  const [view, setView] = useState<'verbs' | 'own' | null>(null);
+  useEffect(() => scrollTo(0, 0), [view, talk, sounds]);
+  const due = dueCount(p), met = metCount(p), own = ownWords(p).length;
   const heard = units.filter((u) => isDone(p, u, 'dialogue'));
   const none = met === 0;
   if (sounds) return <SoundGame set={sounds} onExit={() => setSounds(null)} />;
-  if (talk) return <div class="page"><button type="button" class="back" onClick={() => setTalk(null)}><Icon name="back" /> Практика</button><h1>{talk.dialogue.title}</h1><DialoguePlayer lines={talk.dialogue.lines} /></div>;
+  if (view === 'verbs') return <VerbTrainer start={start} onExit={() => setView(null)} />;
+  if (view === 'own') return <OwnWords start={start} onExit={() => setView(null)} />;
+  if (talk) return <div class="page"><button type="button" class="back" onClick={() => setTalk(null)}><Icon name="back" /> Практика</button><h1>{talk.dialogue.title}</h1>
+    <section class="block"><h3>Сыграть роль</h3><p>Три круга с тем же диалогом, и с каждым подсказок меньше. За кого говоришь?</p>
+      <div class="row wrap">{[...new Set(talk.dialogue.lines.map((l) => l.who))].map((who) => <button type="button" class="btn small" key={who} onClick={() => start({ mode: 'role', unit: talk, who })}>{who}</button>)}</div></section>
+    <DialoguePlayer lines={talk.dialogue.lines} /></div>;
   const cards: { title: string; text: string; icon: string; off?: boolean; run: () => void }[] = [
     { title: 'Повторение', text: due ? `Ждут ${due} ${plural(due, 'карточка', 'карточки', 'карточек')}` : 'Всё повторено. Новые карточки появятся позже', icon: 'practice', off: !due, run: () => start(reviewSession(p)) },
     { title: 'Слабые слова', text: '12 карточек, которые держатся хуже всего', icon: 'star', off: none, run: () => start({ mode: 'review', ids: weakCards(p, 12) }) },
+    { title: 'Глаголы', text: 'Спряжения в разных временах вперемешку', icon: 'grammar', run: () => setView('verbs') },
+    { title: 'Мои слова', text: own ? `${wordsN(own)} из твоей жизни` : 'Запиши то, что встретилось на улице', icon: 'words2', run: () => setView('own') },
     { title: 'Речь', text: canRecognize() ? '10 фраз вслух, приложение слушает' : '10 фраз вслух, сравниваешь себя с образцом', icon: 'mic', run: () => start({ mode: 'speaking' }) },
     { title: 'На скорость', text: 'Сколько слов узнаешь за минуту', icon: 'final', off: none, run: () => start({ mode: 'speed' }) },
   ];
   return <div class="page"><h1>Практика</h1>
     <div class="cards">{cards.map((c) => <button type="button" key={c.title} class="card-btn" disabled={c.off} onClick={c.run}><Icon name={c.icon} size={26} /><b>{c.title}</b><span>{c.text}</span></button>)}</div>
+    <h2>История про петуха</h2><p class="muted">Нина приехала в Лиссабон, а в её доме живёт петух. Десять коротких глав, каждая чуть сложнее.</p>
+    <div class="list">{course.stories.map((s) => <StoryRow key={s.id} story={s} p={p} start={start} />)}</div>
+    <h2>Диалоги</h2>
+    {heard.length ? <><p class="muted">Переслушай или сыграй одну из ролей.</p><div class="list">{heard.map((u) => <button type="button" key={u.id} onClick={() => setTalk(u)}><b>{u.dialogue.title}</b><span lang="pt-PT">{u.title}</span></button>)}</div></>
+      : <p class="muted">Здесь появятся пройденные диалоги. В них можно сыграть одну из ролей.</p>}
     <h2>Звуки</h2><p class="muted">Слушай и выбирай, какое слово прозвучало. Это тренирует ухо на звуки, которых нет в русском.</p>
     <div class="list">{course.sounds.map((g) => <button type="button" key={g.id} onClick={() => setSounds(g)}><b>{g.title}</b><span lang="pt-PT">{g.pairs.slice(0, 2).map((x) => `${x[0]}, ${x[2]}`).join('; ')}</span></button>)}</div>
-    <h2>Диалоги</h2>
-    {heard.length ? <div class="list">{heard.map((u) => <button type="button" key={u.id} onClick={() => setTalk(u)}><b>{u.dialogue.title}</b><span lang="pt-PT">{u.title}</span></button>)}</div>
-      : <p class="muted">Пройденные диалоги появятся здесь, их можно будет переслушать.</p>}
   </div>;
 }
 
@@ -163,19 +190,20 @@ function SoundGame({ set, onExit }: { set: SoundSet; onExit: () => void }) {
 // ——— Справочник ———
 export function Reference() {
   const { p } = useStore();
-  const [tab, setTab] = useState<'words' | 'grammar' | 'method'>('grammar');
+  const [tab, setTab] = useState<'words' | 'grammar' | 'verbs' | 'method'>('grammar');
   const [q, setQ] = useState('');
   const find = plain(q);
   const hit = (...t: string[]) => !find || t.some((x) => plain(x).includes(find));
   return <div class="page"><h1>Справочник</h1>
-    <div class="seg" role="tablist">{([['grammar', 'Грамматика'], ['words', 'Слова'], ['method', 'Методика']] as const).map(([id, t]) => <button type="button" key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}>{t}</button>)}</div>
-    {tab !== 'method' && <input type="search" class="search" placeholder={tab === 'words' ? 'Искать по-русски или по-португальски' : 'Искать правило'} aria-label="Поиск" value={q} onInput={(e) => setQ((e.target as HTMLInputElement).value)} />}
+    <div class="seg" role="tablist">{([['grammar', 'Правила'], ['verbs', 'Глаголы'], ['words', 'Слова'], ['method', 'Методика']] as const).map(([id, t]) => <button type="button" key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}>{t}</button>)}</div>
+    {tab !== 'method' && <input type="search" class="search" placeholder={tab === 'words' ? 'Искать по-русски или по-португальски' : tab === 'verbs' ? 'Глагол, перевод или любая форма' : 'Искать правило'} aria-label="Поиск" value={q} onInput={(e) => setQ((e.target as HTMLInputElement).value)} />}
     {tab === 'grammar' && <div class="tips">{units.filter((u) => hit(u.tip.title, u.title, u.ru, ...u.tip.body)).map((u) => <details key={u.id}><summary><b>{u.tip.title}</b><small>{stageOf(u).level}, {u.ru}</small></summary><TipBody body={u.tip.body} /></details>)}</div>}
     {tab === 'words' && units.map((u) => {
       const w = u.words.filter((x) => hit(...x.pt, ...x.ru));
       return w.length > 0 && <section key={u.id}><h3><span lang="pt-PT">{u.title}</span> <small class="muted">{u.ru}</small></h3>
-        <ul class="words">{w.map((x) => { const s = strength(p.cards[x.id]); return <li key={x.id}><Say text={x.pt[0]} /><span class="w"><b lang="pt-PT">{x.pt.join(' / ')}</b><span>{ruOf(x)}{x.note ? ` (${x.note})` : ''}</span></span><span class={`str s${s}`} role="img" aria-label={`Прочность ${s} из 4`}>{[1, 2, 3, 4].map((n) => <i key={n} class={n <= s ? 'on' : ''} />)}</span></li>; })}</ul></section>;
+        <ul class="words">{w.map((x) => { const s = strength(p.cards[x.id]); return <li key={x.id}><Say text={x.pt[0]} /><span class="w"><b lang="pt-PT">{x.pt.join(' / ')}</b><span>{ruOf(x)}{x.note ? ` (${x.note})` : ''}</span></span><Strength n={s} /></li>; })}</ul></section>;
     })}
+    {tab === 'verbs' && <VerbList q={q} />}
     {tab === 'method' && <Method />}
   </div>;
 }
@@ -190,6 +218,13 @@ function Method() {
     <p>Выбрать из четырёх вариантов легко, но говорить это не учит. Поэтому чем прочнее слово, тем чаще его нужно написать с нуля, без подсказок. <A href="https://www.degruyterbrill.com/document/doi/10.1515/iral-2015-0022/html?lang=en">Исследование форматов вспоминания</A></p>
     <h3>Грамматика вперемешку</h3>
     <p>В упражнениях попадаются правила из прошлых тем. Так труднее, зато спряжения запоминаются лучше, чем блоками по одной теме. Выигрыш зависит от задания и расписания. <A href="https://sc-pan.github.io/pdf/PRKL_2024.pdf">Pan и коллеги, 2024</A></p>
+    <p>Тренажёр глаголов тоже смешивает времена. В опытах это помогало через неделю, если заниматься в несколько подходов, а за один присест выигрыша не было. <A href="https://sc-pan.github.io/pdf/PTLOR_2019W.pdf">Pan и коллеги, 2019</A></p>
+    <h3>Объяснять ошибку</h3>
+    <p>После ошибки видно, какое слово не совпало и почему. В двухмесячном исследовании такое объяснение чаще давало больше, чем пометка «верно или неверно», но на сложную устную речь это не перешло. Если приложение не уверено в причине, оно промолчит. <A href="https://lirias.kuleuven.be/retrieve/566455">Диссертация F. Cornillie</A></p>
+    <h3>Истории</h3>
+    <p>Из чтения и слушания слова запоминаются сами, но понемногу: в среднем 13–17% незнакомых. Поэтому слово из истории можно отправить в повторение. <A href="https://www.cambridge.org/core/product/E38E3468FD2090B1FA3051051DE8E70C">Webb, Uchihara, Yanagisawa, 2023</A></p>
+    <h3>Одна роль три раза</h3>
+    <p>Повторять один и тот же рассказ всё быстрее полезно для беглости, а точность растёт, если ошибки ещё и разбирают. Исследование небольшое, 36 человек. <A href="https://discovery.ucl.ac.uk/10128571/1/LTR2021.pdf">Tran, Saito, 2021</A></p>
     <h3>Четыре части занятия</h3>
     <p>Пол Нейшн советует делить время поровну: понимать, говорить и писать, разбирать язык, тренировать беглость. Отсюда шесть уроков темы: два на слова, потом грамматика, фразы, диалог и беглость. <A href="https://core.ac.uk/download/357330216.pdf">The Four Strands</A></p>
     <h3>Порядок грамматики</h3>
@@ -276,7 +311,7 @@ function Offline() {
   };
   const full = st.have >= st.all;
   return <section class="block"><h3>Занятия без интернета</h3>
-    <p>{full ? 'Весь звук уже на устройстве.' : 'Уроки работают и без сети, а звук лучше скачать заранее: около 20 МБ.'}</p>
+    <p>{full ? 'Весь звук уже на устройстве.' : 'Уроки работают и без сети, а звук лучше скачать заранее: около 32 МБ.'}</p>
     {!full && <><div class="bar"><i style={{ width: `${(st.have / st.all) * 100}%` }} /></div><button type="button" class="btn small" onClick={() => (busy ? busy.abort() : void run())}>{busy ? `Остановить (${Math.round((st.have / st.all) * 100)}%)` : <><Icon name="down" size={18} /> Скачать звук</>}</button></>}
   </section>;
 }
