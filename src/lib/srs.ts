@@ -33,11 +33,14 @@ export function known(i: number, now = Date.now()): Card {
   return { due: startOfDay(now + days * DAY), s: 10, d: 5, r: 1, l: 0, st: State.Review, lr: now };
 }
 
+/** Карточку удалённого своего слова может вернуть другое устройство, поэтому смотрим на само слово. */
+const alive = (p: Progress) => ([id]: [string, Card]) => !id.startsWith('m:') || (!!p.own[id] && !p.own[id].del);
+
 export const dueCards = (p: Progress, now = Date.now()) =>
-  Object.entries(p.cards).filter(([, c]) => c.due <= now).sort((a, b) => a[1].due - b[1].due || a[1].s - b[1].s).map(([id]) => id);
+  Object.entries(p.cards).filter(alive(p)).filter(([, c]) => c.due <= now).sort((a, b) => a[1].due - b[1].due || a[1].s - b[1].s).map(([id]) => id);
 
 export const weakCards = (p: Progress, n: number) =>
-  Object.entries(p.cards).sort((a, b) => a[1].s - b[1].s || b[1].l - a[1].l).slice(0, n).map(([id]) => id);
+  Object.entries(p.cards).filter(alive(p)).sort((a, b) => a[1].s - b[1].s || b[1].l - a[1].l).slice(0, n).map(([id]) => id);
 
 /** 0..4: насколько прочно слово сидит в памяти. */
 export const strength = (c?: Card) => (!c ? 0 : c.s < 4 ? 1 : c.s < 15 ? 2 : c.s < 45 ? 3 : 4);

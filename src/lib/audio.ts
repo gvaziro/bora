@@ -1,6 +1,7 @@
 import { audioKey } from '../../shared/hash.js';
 import { units } from './course';
-import { allAudioOf, soundAudio } from './lesson';
+import { allAudioOf, soundAudio, storyAudio } from './lesson';
+import { verbAudio } from './verbs';
 
 const url = (text: string) => `/a/${audioKey(text)}.mp3`;
 const CACHE = 'bora-audio-v1';
@@ -10,6 +11,11 @@ const el = new Audio();
 let unlocked = false;
 let token = 0;
 let finish: (() => void) | null = null;
+
+// Записи есть для всего курса, но не для слов, которые ученик добавил сам.
+let all: Set<string> | null = null;
+const recorded = () => (all ??= new Set([...units.flatMap(allAudioOf), ...soundAudio(), ...storyAudio(), ...verbAudio()].map((t) => t.trim())));
+export const canSay = (text: string) => !!text && (recorded().has(text.trim()) || !!deviceVoice());
 
 const blobs = new Map<string, Promise<string>>();
 function load(text: string): Promise<string> {
@@ -23,7 +29,7 @@ function load(text: string): Promise<string> {
   }
   return b;
 }
-export const preload = (texts: string[]) => texts.forEach((t) => void load(t).catch(() => {}));
+export const preload = (texts: string[]) => texts.filter((t) => recorded().has(t.trim())).forEach((t) => void load(t).catch(() => {}));
 
 export function unlockAudio() {
   if (unlocked) return;
@@ -62,8 +68,10 @@ function speakDevice(text: string, slow: boolean): Promise<void> {
 /** Проигрывает фразу и ждёт конца. Возвращает false, если звука нет совсем. */
 export async function play(text: string, opt: { slow?: boolean; alt?: boolean } = {}): Promise<boolean> {
   stopAudio();
+  if (!text) return false;
   const mine = ++token;
-  if (opt.alt && deviceVoice()) { await speakDevice(text, !!opt.slow); return true; }
+  if ((opt.alt || !recorded().has(text.trim())) && deviceVoice()) { await speakDevice(text, !!opt.slow); return true; }
+  if (!recorded().has(text.trim())) return false;
   try {
     const src = await load(text);
     if (mine !== token) return true;
@@ -107,7 +115,7 @@ export const fx = {
 };
 
 // ——— загрузка для занятий без сети ———
-export const audioList = () => [...new Set([...units.flatMap(allAudioOf), ...soundAudio()])].map(url);
+export const audioList = () => [...recorded()].map(url);
 export async function audioReady(): Promise<{ have: number; all: number }> {
   const all = audioList();
   if (!('caches' in window)) return { have: 0, all: all.length };

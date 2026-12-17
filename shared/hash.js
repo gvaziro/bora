@@ -11,3 +11,6 @@ export function audioKey(text) {
   h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
   return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36).padStart(11, '0');
 }
+
+/** Слово из текста без знаков препинания: ключ для перевода по касанию. */
+export const wordKey = (w) => w.toLowerCase().replace(/[«»".,!?…:;]/g, '');

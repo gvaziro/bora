@@ -27,9 +27,10 @@ test('регистрация, вход и слияние с двух устро�
   expect((await post('login', { name: 'ана', password: 'wrong' })).status).toBe(401);
   const l = await post('login', { name: 'ана', password: 'longenough' });
   expect(l.status).toBe(200);
-  const s1 = { ...emptyState(), skipped: { u01: 1 } }, s2 = { ...emptyState(), skipped: { u02: 2 } };
+  const s1 = { ...emptyState(), skipped: { u01: 1 }, own: { 'm:1': { pt: 'a chave', ru: 'ключ', t: 1 } } }, s2 = { ...emptyState(), skipped: { u02: 2 }, own: { 'm:1': { pt: '', ru: '', t: 2, del: true }, 'm:2': { pt: 'o talho', ru: 'мясная лавка', t: 1 } } };
   await post('sync', { state: s1 }, jar(r));
   const m = await (await post('sync', { state: s2 }, jar(l))).json();
+  expect(m.state.own['m:1'].del).toBe(true); expect(m.state.own['m:2'].pt).toBe('o talho');
   expect(m.state.skipped).toEqual({ u01: 1, u02: 2 });
   const o = await post('register', { name: 'Rui', password: 'longenough', invite: 'convite' });
   expect((await (await post('sync', { state: emptyState() }, jar(o))).json()).state.skipped).toEqual({}); // чужого не видно

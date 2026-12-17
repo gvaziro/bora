@@ -32,6 +32,15 @@ def prepare(text):
     t = FIX_RE.sub(lambda m: f"[[ {FIX[m.group(1).lower()]} ]]", t)
     return t if re.search(r"[.!?]$", t) else t + "."
 
+def stressed(text, vowel):
+    """Форма глагола после местоимения: ставим под ударение ту гласную, которую подсказала таблица спряжений."""
+    ph = "".join("".join(x) for x in voice.phonemize(text + "."))
+    i = ph.rfind("ˈ")
+    j = next((k for k in range(i + 1, len(ph)) if ph[k] in "eɛoɔiuaɐɨʊ"), -1)
+    if i < 0 or j < 0 or ph[j] not in "eɛoɔɨ" or ph[j + 1:j + 2] in ("\u0303", "ɪ", "ʊ"):  # носовые и дифтонги не трогаем
+        return text + "."
+    return f"[[ {ph[:j]}{vowel}{ph[j + 1:]} ]]"
+
 voice = cfg = None
 def init(model):
     global voice, cfg
@@ -43,7 +52,8 @@ def init(model):
 def render(item):
     buf = io.BytesIO()
     with wave.open(buf, "wb") as w:
-        voice.synthesize_wav(prepare(item["text"]), w, syn_config=cfg)
+        text = stressed(item["text"], item["v"]) if "v" in item else prepare(item["text"])
+        voice.synthesize_wav(text, w, syn_config=cfg)
     dst = OUT / f"{item['key']}.mp3"
     af = "silenceremove=start_periods=1:start_threshold=-50dB,adelay=60,apad=pad_dur=0.12,volume=-1.5dB"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "-", "-af", af, "-ac", "1", "-b:a", "48k", str(dst)], input=buf.getvalue(), check=True)

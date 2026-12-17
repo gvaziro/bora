@@ -11,6 +11,7 @@ export function emptyState() {
     days: {},
     skipped: {},
     ach: {},
+    own: {},
     hearts: { n: 5, t: 0 },
     settings: { t: 0, goalMin: 15, hearts: true, speak: true, altVoice: true, sounds: true, theme: 'auto', onboarded: false },
   };
@@ -48,6 +49,8 @@ export function mergeState(a, b) {
     days: mergeMap(a.days, b.days, (x, y) => mergeMap(x, y, maxFields)),
     skipped: mergeMap(a.skipped, b.skipped, Math.min),
     ach: mergeMap(a.ach, b.ach, Math.min),
+    // Удалённое слово остаётся пометкой, иначе оно вернулось бы с другого устройства.
+    own: mergeMap(a.own, b.own, (x, y) => later(x, y, 't')),
     hearts: later(a.hearts, b.hearts, 't'),
     settings: later(a.settings, b.settings, 't'),
   };
@@ -60,8 +63,11 @@ export function validState(s) {
   if (!isObj(s) || s.v !== 1 || !Number.isInteger(s.epoch) || s.epoch < 0) return false;
   if (!['cards', 'lessons', 'days', 'skipped', 'ach', 'hearts', 'settings'].every((k) => isObj(s[k]))) return false;
   const num = (x) => typeof x === 'number' && Number.isFinite(x);
+  const text = (x, max) => typeof x === 'string' && x.length <= max;
   return Object.values(s.cards).every((c) => isObj(c) && num(c.lr) && num(c.due) && num(c.s) && num(c.d))
     && Object.values(s.lessons).every((l) => isObj(l) && num(l.n) && num(l.best) && num(l.t))
     && Object.entries(s.days).every(([d, v]) => /^\d{4}-\d\d-\d\d$/.test(d) && isObj(v) && Object.values(v).every((x) => isObj(x) && Object.values(x).every(num)))
-    && num(s.hearts.n) && num(s.hearts.t);
+    && num(s.hearts.n) && num(s.hearts.t)
+    // Поля own нет в состояниях, сохранённых до появления «Моих слов».
+    && (s.own === undefined || (isObj(s.own) && Object.values(s.own).every((o) => isObj(o) && num(o.t) && text(o.pt, 120) && text(o.ru, 200) && (o.ctx === undefined || text(o.ctx, 400)))));
 }

@@ -1,21 +1,29 @@
 import { Fragment } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { fx, preload, stopAudio } from '../lib/audio';
-import { lessonCards, lessonId, makeLesson, makeReview, makeSpeaking, makeStageTest, shuffle, speedItems } from '../lib/lesson';
+import { lessonCards, lessonId, makeLesson, makeReview, makeRole, makeSpeaking, makeStageTest, makeStory, shuffle, speedItems, storyId } from '../lib/lesson';
+import { makeVerbs } from '../lib/verbs';
+import { explain, marks } from '../lib/explain';
 import { known, rate } from '../lib/srs';
-import { course, stageOf, unitIndex, units, wordById } from '../lib/course';
+import { course, stageOf, unitById, unitIndex, units, wordById } from '../lib/course';
+import { normalize } from '../lib/text';
 import { addDay, changeHearts, getProgress, hearts, nextLesson, streak, takeFresh, unitDone, update, useStore } from '../lib/store';
 import { canRecognize, canRecord } from '../lib/speech';
-import type { Card, Exercise, LessonKind, Stage, Unit } from '../lib/types';
+import type { Card, Exercise, LessonKind, Stage, Story, Tense, Unit } from '../lib/types';
 import { Galo, Heart, Icon, Tile } from './art';
-import { days, Dialog, Say, wordsN } from './common';
+import { days, Dialog, plural, Say, TipBody, wordsN } from './common';
 import * as X from './exercises';
+import { Role } from './role';
+import { TenseForms, VerbTable } from './verbs';
 
 export type Session =
   | { mode: 'lesson'; unit: Unit; kind: LessonKind }
   | { mode: 'review'; ids: string[] }
   | { mode: 'speaking' }
   | { mode: 'speed' }
+  | { mode: 'verbs'; tenses: Tense[] }
+  | { mode: 'story'; story: Story }
+  | { mode: 'role'; unit: Unit; who: string }
   | { mode: 'test'; stage: Stage };
 
 const TEST_ERRORS = 4;
@@ -26,6 +34,9 @@ function make(s: Session): Exercise[] {
   if (s.mode === 'lesson') list = makeLesson(s.unit, s.kind);
   if (s.mode === 'review') list = makeReview(s.ids, p);
   if (s.mode === 'test') list = makeStageTest(s.stage);
+  if (s.mode === 'verbs') return makeVerbs(p, s.tenses);
+  if (s.mode === 'story') return makeStory(s.story);
+  if (s.mode === 'role') return makeRole(s.unit, s.who);
   if (s.mode === 'speaking') return makeSpeaking(p);
   if (s.mode === 'speed') {
     const pool = Object.keys(p.cards).flatMap((id) => wordById.get(id) ?? []);
@@ -55,6 +66,7 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
   const [ask, setAsk] = useState(false);
   const [rescue, setRescue] = useState(false);
   const [end, setEnd] = useState<End | null>(null);
+  const [rule, setRule] = useState<string | null>(null);
   const scroll = useRef<HTMLDivElement>(null);
   const stat = useRef({ right: 0, total: 0, misses: {} as Record<string, number>, seen: new Set<string>(), ms: 0, mark: Date.now(), spoken: 0, speed: 0 });
   const ex = queue[at];
@@ -99,7 +111,7 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
     let fresh = 0;
     for (const id of new Set([...intro, ...s.seen])) {
       const c = cards[id], miss = s.misses[id] ?? 0;
-      if (!c && !intro.includes(id)) continue;
+      if (!c && !intro.includes(id) && session.mode !== 'verbs') continue;
       if (!c) fresh++;
       // Верный ответ раньше срока расписание не меняет: иначе зубрёжка раздувает интервалы.
       if (c && !miss && c.due > now) continue;
@@ -107,15 +119,23 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
     }
     const xp = isLesson ? 10 + (acc >= 0.9 ? 5 : 0) + (perfect ? 5 : 0)
       : isReview ? Math.max(5, session.ids.length)
-        : session.mode === 'speed' ? Math.ceil(s.speed / 2) : s.spoken;
+        : session.mode === 'speed' ? Math.ceil(s.speed / 2)
+          : session.mode === 'verbs' ? Math.max(3, s.right)
+            : session.mode === 'story' ? 10 + s.right * 2
+              : session.mode === 'role' ? 5 + s.spoken : s.spoken;
+    // История, роль и глаголы тоже занятие: день засчитывается в серию.
+    const other = session.mode === 'story' ? { lessons: 1 } : session.mode === 'verbs' || session.mode === 'role' ? { reviews: s.total || 3 } : {};
 
     if (isLesson) {
       const id = lessonId(session.unit, session.kind), old = pr.lessons[id];
       update({ cards, lessons: { ...pr.lessons, [id]: { n: (old?.n ?? 0) + 1, best: Math.max(old?.best ?? 0, Math.round(acc * 100)), t: old?.t ?? now } } });
+    } else if (session.mode === 'story') {
+      const id = storyId(session.story), old = pr.lessons[id];
+      update({ cards, lessons: { ...pr.lessons, [id]: { n: (old?.n ?? 0) + 1, best: Math.max(old?.best ?? 0, Math.round(acc * 100)), t: old?.t ?? now } } });
     } else update({ cards });
     const healed = isReview && hearts().n < 5;
     if (healed) changeHearts(2);
-    addDay({ ms: s.ms, xp, speak: s.spoken, ...(isLesson ? { lessons: 1, perfect: perfect ? 1 : 0 } : {}), ...(isReview ? { reviews: session.ids.length } : {}) });
+    addDay({ ms: s.ms, xp, speak: s.spoken, ...(isLesson ? { lessons: 1, perfect: perfect ? 1 : 0 } : {}), ...(isReview ? { reviews: session.ids.length } : {}), ...other });
     setEnd({ xp, right: s.right, total: s.total, ms: s.ms, fresh, healed });
   };
 
@@ -151,10 +171,11 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
     if (fb) return;
     const s = stat.current;
     // Если отложить телефон, простой не засчитается как занятие.
-    const cap = ex.t === 'story' || ex.t === 'tip' ? 180000 : ex.t === 'speed' ? 65000 : 45000;
+    const cap = ex.t === 'read' ? 600000 : ex.t === 'role' ? 300000 : ex.t === 'story' || ex.t === 'tip' ? 180000 : ex.t === 'speed' ? 65000 : 45000;
     s.ms += Math.min(cap, Date.now() - s.mark);
     if (r.score !== undefined) s.speed = r.score;
     if (ex.t === 'speak' && !r.silent) s.spoken++;
+    s.spoken += r.spoken ?? 0;
     if (r.silent) return next();
     if (ex.t !== 'speak') {
       if (!ex.again) { s.total++; if (r.ok) s.right++; }
@@ -205,11 +226,22 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
       case 'gap': return <X.Gap ex={ex} {...c} />;
       case 'speak': return <X.Speak ex={ex} {...c} skipAll={skipSpeak} />;
       case 'story': return <X.Story ex={ex} {...c} />;
+      case 'read': return <X.Read ex={ex} {...c} />;
+      case 'role': return <Role ex={ex} {...c} />;
       case 'quiz': return <X.Quiz ex={ex} {...c} />;
       case 'reply': return <X.Reply ex={ex} {...c} />;
       case 'speed': return <X.Speed ex={ex} {...c} />;
     }
   };
+
+  // Разбор ошибки: что именно не совпало, почему и где об этом прочитать.
+  const found = fb && !fb.ok && fb.given && fb.answer && normalize(fb.given) ? explain(fb.given, fb.answer) : null;
+  const diff = fb && !fb.ok && fb.given && fb.answer ? marks(fb.given, fb.answer) : null;
+  const verb = ex.t === 'gap' ? ex.verb : undefined;
+  const why = fb?.why ?? found?.text;
+  // В грамматическом задании правило своё, иначе показываем только уже пройденную тему.
+  const met = (u?: string) => (u && (p.skipped[u] || p.lessons[`${u}:grammar`] || (session.mode === 'lesson' && session.unit.id === u)) ? u : undefined);
+  const ruleUnit = test ? undefined : ex.card?.startsWith('g:') ? ex.card.slice(2) : met(found?.unit);
 
   return <div class="session">
     <header class="session-top">
@@ -221,9 +253,15 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
     <div class="scroll" ref={scroll}>{ex.again && <p class="again">Ещё раз то, где была ошибка</p>}<Fragment key={ex.key}>{view()}</Fragment></div>
     {fb && <div class={`sheet ${fb.ok ? 'ok' : 'bad'}`} role="status"><div class="sheet-in">
       <div class="sheet-text"><b>{fb.title ?? (fb.ok ? fb.note ?? 'Верно!' : 'Правильно так:')}</b>
-        {fb.answer && (!fb.ok || fb.note || fb.ru || fb.title) && <p class="ans">{fb.say && <Say text={fb.say} />}<span>{fb.answer}</span></p>}
-        {fb.ru && <p class="small">{fb.ru}</p>}</div>
+        {fb.answer && (!fb.ok || fb.note || fb.ru || fb.title) && <p class="ans">{fb.say && <Say text={fb.say} />}<span>{diff ? diff.map((m, i) => <Fragment key={i}>{i > 0 && !m.glue && ' '}{m.ok ? m.w : <mark>{m.w}</mark>}</Fragment>) : fb.answer}</span></p>}
+        {fb.ru && !(verb && !fb.ok) && <p class="small">{fb.ru}</p>}
+        {why && <p class="why">{why}</p>}
+        {!fb.ok && verb && <TenseForms inf={verb.inf} tense={verb.tense} on={verb.person} />}
+        {!fb.ok && (verb || ruleUnit) && <button type="button" class="rule-link" onClick={() => setRule(verb ? verb.inf : ruleUnit!)}>{verb ? 'Все времена этого глагола' : 'Открыть правило'}</button>}</div>
       <button type="button" class={`btn wide ${fb.ok ? 'go' : 'stop'}`} onClick={next}>Дальше</button></div></div>}
+    {rule && <Dialog label="Правило" onClose={() => setRule(null)}>
+      {unitById.has(rule) ? <><h2>{unitById.get(rule)!.tip.title}</h2><TipBody body={unitById.get(rule)!.tip.body} /></> : <><h2 lang="pt-PT">{rule}</h2><VerbTable inf={rule} first={verb?.tense} /></>}
+      <form method="dialog"><button class="btn primary wide">Понятно</button></form></Dialog>}
     {rescue && <Dialog label="Сердечки закончились" onClose={() => { changeHearts(3); setRescue(false); }}>
       <Galo mood="sad" size={96} /><h2>Сердечки закончились</h2><p>Урок не пропал. Сейчас разберём то, где были ошибки, и за это вернутся 3 сердечка.</p>
       <form method="dialog"><button class="btn primary wide">Разобрать ошибки</button></form></Dialog>}
@@ -242,6 +280,7 @@ function EndView({ session, end, onExit, onNext }: { session: Session; end: End;
   const unit = session.mode === 'lesson' ? session.unit : null;
   const whole = unit && session.mode === 'lesson' && session.kind === 'final' && unitDone(p, unit);
   const title = whole ? `Тема «${unit.ru}» собрана` : end.passed ? 'Этап засчитан!' : failed ? 'Пока рано'
+    : session.mode === 'story' ? 'Глава прочитана' : session.mode === 'role' ? 'Роль сыграна'
     : session.mode === 'review' ? 'Повторение готово' : session.mode !== 'lesson' ? 'Готово' : acc === 100 ? 'Без ошибок!' : 'Урок пройден';
   const onward = !failed && nx && session.mode !== 'test';
   return <div class="session end"><div class="scroll"><div class="body center">
@@ -254,7 +293,7 @@ function EndView({ session, end, onExit, onNext }: { session: Session; end: End;
       {end.total > 0 && <div><dt>Точность</dt><dd>{acc}%</dd></div>}
       <div><dt>Время</dt><dd>{Math.max(1, Math.round(end.ms / 60000))} мин</dd></div>
     </dl>
-    {end.fresh > 0 && <p>{session.mode === 'lesson' && session.kind === 'grammar' ? 'Правило теперь будет в повторении.' : `${wordsN(end.fresh)} теперь в повторении.`}</p>}
+    {end.fresh > 0 && <p>{session.mode === 'verbs' ? `${end.fresh} ${plural(end.fresh, 'новая карточка', 'новые карточки', 'новых карточек')} с глаголами теперь в повторении.` : session.mode === 'lesson' && session.kind === 'grammar' ? 'Правило теперь будет в повторении.' : `${wordsN(end.fresh)} теперь в повторении.`}</p>}
     {end.healed && <p class="row"><Heart /> Вернулось 2 сердечка</p>}
     {s.run > 0 && session.mode !== 'test' && <p>Серия: {days(s.run)}</p>}
     {fresh.map((a) => <div class="award" key={a.id}><span>{a.icon}</span><div><b lang="pt-PT">{a.title}</b><small>{a.about}</small></div></div>)}

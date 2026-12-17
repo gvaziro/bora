@@ -1,10 +1,11 @@
 import { get, set, del } from 'idb-keyval';
 import { useEffect, useState } from 'preact/hooks';
 import { emptyState, mergeState, validState } from '../../shared/merge.js';
-import { dueCards, isLearned } from './srs';
-import { course, units } from './course';
-import { KINDS, lessonId } from './lesson';
-import type { DayStats, LessonKind, Progress, Settings, Unit } from './types';
+import { dueCards, isLearned, rate, startOfDay } from './srs';
+import { course, unitById, units } from './course';
+import { normalize } from './text';
+import { KINDS, lessonId, storyId } from './lesson';
+import type { DayStats, LessonKind, Own, Progress, Settings, Story, Unit } from './types';
 
 export type Account = { id: string; name: string };
 export type SyncStatus = 'off' | 'ok' | 'busy' | 'offline' | 'login';
@@ -133,7 +134,31 @@ export function nextLesson(p: Progress): { unit: Unit; kind: LessonKind } | null
 }
 export const learnedCount = (p: Progress) => Object.entries(p.cards).filter(([id, c]) => id.startsWith('w:') && isLearned(c)).length;
 export const metCount = (p: Progress) => Object.keys(p.cards).filter((id) => id.startsWith('w:')).length;
+export const storyOpen = (p: Progress, s: Story) => unitDone(p, unitById.get(s.after)!) || !!p.lessons[storyId(s)];
+export const storyRead = (p: Progress, s: Story) => !!p.lessons[storyId(s)];
 export const dueCount = (p: Progress) => dueCards(p).length;
+
+// ——— свои слова ———
+export const ownWords = (p: Progress): (Own & { id: string })[] =>
+  Object.entries(p.own).filter(([, o]) => !o.del).map(([id, o]) => ({ ...o, id })).sort((a, b) => b.t - a.t);
+export const findOwn = (p: Progress, pt: string) => ownWords(p).find((o) => normalize(o.pt) === normalize(pt));
+export const OWN_LIMIT = { pt: 120, ru: 200 };
+/** Слово сразу попадает в повторение: сегодня его ещё помнишь, завтра уже нет. Возвращает false, если такое уже есть. */
+export function addOwn(pt: string, ru: string, ctx?: string): boolean {
+  pt = pt.trim().replace(/\s+/g, ' ').slice(0, OWN_LIMIT.pt);
+  ru = ru.trim().replace(/\s+/g, ' ').slice(0, OWN_LIMIT.ru);
+  if (!normalize(pt) || !ru || findOwn(progress, pt)) return false;
+  const now = Date.now(), id = `m:${now.toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+  update({
+    own: { ...progress.own, [id]: { pt, ru, t: now, ...(ctx ? { ctx } : {}) } },
+    cards: { ...progress.cards, [id]: { ...rate(undefined, 1, now), due: startOfDay(now) } },
+  });
+  return true;
+}
+export function removeOwn(id: string) {
+  const { [id]: _, ...cards } = progress.cards;
+  update({ cards, own: { ...progress.own, [id]: { pt: '', ru: '', t: Date.now(), del: true } } });
+}
 
 // ——— достижения ———
 export const ACHIEVEMENTS: { id: string; icon: string; title: string; about: string; test: (p: Progress) => boolean }[] = [
@@ -150,8 +175,12 @@ export const ACHIEVEMENTS: { id: string; icon: string; title: string; about: str
   { id: 'perfect10', icon: '👑', title: 'Dez perfeitos', about: 'Десять уроков без ошибок', test: (p) => totals(p).perfect >= 10 },
   { id: 'rev200', icon: '🧠', title: 'Boa memória', about: 'Повторить 200 карточек', test: (p) => totals(p).reviews >= 200 },
   { id: 'speak50', icon: '🎙️', title: 'Sem vergonha', about: 'Произнести вслух 50 фраз', test: (p) => totals(p).speak >= 50 },
+  { id: 'read1', icon: '📖', title: 'Primeira página', about: 'Прочитать первую главу истории', test: (p) => course.stories.some((s) => storyRead(p, s)) },
+  { id: 'readall', icon: '📚', title: 'Até ao fim', about: 'Дочитать историю про Фаду до конца', test: (p) => course.stories.every((s) => storyRead(p, s)) },
+  { id: 'verbs50', icon: '⚙️', title: 'Verbos em dia', about: 'Прочно запомнить 50 глагольных форм', test: (p) => Object.entries(p.cards).filter(([id, c]) => id.startsWith('v:') && isLearned(c)).length >= 50 },
   { id: 'hour', icon: '⏳', title: 'Dez horas', about: 'Провести в занятиях 10 часов', test: (p) => totals(p).ms >= 36e6 },
-  ...course.stages.map((s, i) => ({ id: s.id, icon: ['☕', '🚋', '🏠', '💬', '🎓'][i], title: ['Turista', 'Vizinho', 'Residente', 'Amigo', 'Alfacinha'][i], about: `Закончить этап «${s.title}»`, test: (p: Progress) => s.units.every((u) => unitDone(p, u)) })),
+  // Номер с приставкой: s3 уже занят серией в три дня.
+  ...course.stages.map((s, i) => ({ id: `stage:${s.id}`, icon: ['☕', '🚋', '🏠', '💬', '🎓'][i], title: ['Turista', 'Vizinho', 'Residente', 'Amigo', 'Alfacinha'][i], about: `Закончить этап «${s.title}»`, test: (p: Progress) => s.units.every((u) => unitDone(p, u)) })),
 ];
 function award() {
   const got = ACHIEVEMENTS.filter((a) => !progress.ach[a.id] && a.test(progress));
