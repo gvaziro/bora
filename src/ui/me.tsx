@@ -113,7 +113,7 @@ function Offline() {
   };
   const full = st.have >= st.all;
   return <section class="block"><h3>Занятия без интернета</h3>
-    <p>{full ? 'Весь звук уже на устройстве.' : 'Уроки работают и без сети, а звук лучше скачать заранее: около 68 МБ. Сначала скачается курс, потом наборы слов. Остановить можно в любой момент.'}</p>
+    <p>{full ? 'Весь звук уже на устройстве.' : 'Уроки работают и без сети, а звук лучше скачать заранее: около 77 МБ. Сначала скачается курс, потом наборы слов. Остановить можно в любой момент.'}</p>
     {!full && <><div class="bar"><i style={{ width: `${(st.have / st.all) * 100}%` }} /></div><button type="button" class="btn small" onClick={() => (busy ? busy.abort() : void run())}>{busy ? `Остановить (${Math.round((st.have / st.all) * 100)}%)` : <><Icon name="down" size={18} /> Скачать звук</>}</button></>}
   </section>;
 }
