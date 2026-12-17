@@ -46,7 +46,8 @@ test('тренажёр: времена вперемешку, один верны
   for (const v of VERBS) for (const t of all) p.cards[verbCard(v.inf, t)] = { due: 0, s: 3, d: 5, r: 1, l: 0, st: 2, lr: 1 };
   const l = makeVerbs(p, all); expect(l.length).toBe(VERB_TASKS);
   const tense = (e: Exercise) => (e.t === 'gap' ? e.verb!.tense : ''); expect(new Set(l.map(tense)).size).toBeGreaterThan(2);
-  expect(makeVerbs(emptyState() as Progress, ['pres'])).toEqual([]);
+  // Тренажёр открыт всегда: у новичка он берёт первые глаголы курса, причём в любом времени.
+  for (const t of TENSES) { const x = makeVerbs(emptyState() as Progress, [t.id]); expect(x.length, t.id).toBe(VERB_TASKS); x.forEach(sane); }
 });
 test('на старте тренажёр берёт только пройденное', () => {
   const p = emptyState() as Progress; for (const u of units.slice(0, 10)) p.skipped[u.id] = 1;

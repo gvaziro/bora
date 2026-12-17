@@ -28,29 +28,27 @@ function PackRow({ pack, onOpen }: { pack: Pack; onOpen: () => void }) {
   </button>;
 }
 
-export function Packs({ start, onExit, pack, setPack }: { start: Start; onExit: () => void; pack: Pack | null; setPack: (k: Pack | null) => void }) {
+export function Packs({ open, onExit }: { open: (k: Pack) => void; onExit: () => void }) {
   const { p } = useStore();
-  useEffect(() => scrollTo(0, 0), [pack]);
-  if (pack) return <PackView pack={pack} start={start} onExit={() => setPack(null)} />;
   const now = packsNow(p, 3), groups = [...new Set(packs.map((k) => k.group))];
   const met = metCount(p), all = wordById.size;
-  return <div class="page"><button type="button" class="back" onClick={onExit}><Icon name="back" /> Практика</button>
+  return <div class="page"><button type="button" class="back" onClick={onExit}><Icon name="back" /> Назад</button>
     <h1>Слова по темам</h1>
     <p class="muted">{packs.length} {plural(packs.length, 'набор', 'набора', 'наборов')} по 22–25 слов, у каждого слова свой пример. Бери то, что нужно сейчас: про больницу перед приёмом, про ремонт перед разговором с хозяином.</p>
     <div class="bar" role="img" aria-label={`Встречались ${met} из ${all} слов`}><i style={{ width: `${(met / all) * 100}%` }} /></div>
     <p class="small muted">Встречались {met} из {all}, прочно в памяти {learnedCount(p)}.</p>
-    {now.length > 0 && <><h2>Сейчас по силам</h2><div class="list">{now.map((k) => <PackRow key={k.id} pack={k} onOpen={() => setPack(k)} />)}</div></>}
-    {groups.map((g) => <section key={g} class="pack-group"><h2>{g}</h2><div class="list">{packs.filter((k) => k.group === g).map((k) => <PackRow key={k.id} pack={k} onOpen={() => setPack(k)} />)}</div></section>)}
+    {now.length > 0 && <><h2>Сейчас по силам</h2><div class="list">{now.map((k) => <PackRow key={k.id} pack={k} onOpen={() => open(k)} />)}</div></>}
+    {groups.map((g) => <section key={g} class="pack-group"><h2>{g}</h2><div class="list">{packs.filter((k) => k.group === g).map((k) => <PackRow key={k.id} pack={k} onOpen={() => open(k)} />)}</div></section>)}
   </div>;
 }
 
-function PackView({ pack, start, onExit }: { pack: Pack; start: Start; onExit: () => void }) {
+export function PackView({ pack, start, onExit }: { pack: Pack; start: Start; onExit: () => void }) {
   const { p } = useStore();
   const next = nextPart(p, pack), ready = reached(p, pack.after);
   // Открытый набор сразу скачивает свой звук, и дальше его можно учить без сети.
   useEffect(() => preload(pack.words.flatMap((w) => [w.pt[0], w.ex!.pt])), [pack]);
   const tales = course.stories.filter((s) => s.packs?.includes(pack.id));
-  return <div class="page"><button type="button" class="back" onClick={onExit}><Icon name="back" /> Все наборы</button>
+  return <div class="page"><button type="button" class="back" onClick={onExit}><Icon name="back" /> Назад</button>
     <h1>{pack.ru}</h1>
     <p class="muted"><span lang="pt-PT">{pack.title}</span>, {wordsN(pack.words.length)}</p>
     {!ready && <p class="block small">Примеры будут понятнее после темы «{unitById.get(pack.after)!.ru}». Учить слова можно и сейчас, перевод везде есть.</p>}

@@ -18,7 +18,7 @@ export function OwnWords({ start, onExit }: { start: (s: Session) => void; onExi
   };
   // Сначала самые непрочные: их и правда стоит повторить.
   const train = [...list].sort((a, b) => (p.cards[a.id]?.s ?? 0) - (p.cards[b.id]?.s ?? 0)).slice(0, 12).map((o) => o.id);
-  return <div class="page"><button type="button" class="back" onClick={onExit}><Icon name="back" /> Практика</button>
+  return <div class="page"><button type="button" class="back" onClick={onExit}><Icon name="back" /> Назад</button>
     <h1>Мои слова</h1>
     <p class="muted">Вывеска, письмо от хозяина квартиры, слово из разговора. Запиши, и оно придёт в повторение вместе со словами курса.</p>
     <form class="form block own-form" onSubmit={add}>

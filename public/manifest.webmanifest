@@ -1,7 +1,7 @@
 {
   "id": "/", "name": "Bora: европейский португальский", "short_name": "Bora", "lang": "ru",
   "description": "Европейский португальский с нуля", "start_url": "/", "scope": "/", "display": "standalone",
-  "background_color": "#f3f6fb", "theme_color": "#f3f6fb", "categories": ["education"],
+  "background_color": "#fff3f7", "theme_color": "#fff3f7", "categories": ["education"],
   "icons": [
     { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },

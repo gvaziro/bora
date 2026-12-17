@@ -1,17 +1,19 @@
 import { Fragment } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { fx, preload, stopAudio } from '../lib/audio';
+import { fx, preload, silence, stopAudio } from '../lib/audio';
 import { lessonCards, lessonId, makeLesson, makePack, makeReview, makeRole, makeSpeaking, makeStageTest, makeStory, makeTalk, partId, partWords, shuffle, speedItems, storyId } from '../lib/lesson';
 import { makeVerbs } from '../lib/verbs';
 import { explain, marks } from '../lib/explain';
 import { known, rate } from '../lib/srs';
 import { course, stageOf, unitById, unitIndex, units, wordById } from '../lib/course';
 import { normalize } from '../lib/text';
-import { addDay, changeHearts, getProgress, hearts, nextLesson, nextPart, storyRead, streak, takeFresh, unitDone, update, useStore } from '../lib/store';
+import { addDay, dayKey, dayStats, getProgress, nextLesson, nextPart, storyRead, streak, takeFresh, unitDone, update, useStore } from '../lib/store';
+import { fixQuests, km, quests, settle, trip } from '../lib/game';
 import { canRecognize, canRecord } from '../lib/speech';
-import type { Card, Exercise, LessonKind, Pack, Stage, Story, Talk, Tense, Unit } from '../lib/types';
-import { Galo, Heart, Icon, Tile } from './art';
+import type { Card, DayStats, Exercise, LessonKind, Pack, Stage, Story, Talk, Tense, Unit } from '../lib/types';
+import { Galo, Grain, Heart, Icon, Tile } from './art';
 import { days, Dialog, plural, Say, TipBody, wordsN } from './common';
+import { Bar, Confetti, Count, newStops, Postcard, QuestRow, Rooster, Week } from './game';
 import * as X from './exercises';
 import { Role } from './role';
 import { TalkView } from './talk';
@@ -30,6 +32,7 @@ export type Session =
   | { mode: 'test'; stage: Stage };
 
 const TEST_ERRORS = 4;
+const HEARTS = 3; // сколько сердечек останется к концу урока, столько зёрен в награду
 
 function make(s: Session): Exercise[] {
   const p = getProgress();
@@ -61,7 +64,7 @@ function soundsOf(e: Exercise): string[] {
   }
 }
 
-type End = { xp: number; right: number; total: number; ms: number; fresh: number; passed?: boolean; healed?: boolean };
+type End = { xp: number; right: number; total: number; ms: number; fresh: number; passed?: boolean; grains: number; combo: number; from: number; first: boolean; healed: boolean; got: ReturnType<typeof settle>; moved: string[] };
 
 export function SessionView({ session, onExit, onNext }: { session: Session; onExit: () => void; onNext: (s: Session) => void }) {
   const { p } = useStore();
@@ -69,14 +72,15 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
   const [at, setAt] = useState(0);
   const [fb, setFb] = useState<X.Result | null>(null);
   const [ask, setAsk] = useState(false);
-  const [rescue, setRescue] = useState(false);
+  const [combo, setCombo] = useState(0);
+  const [lives, setLives] = useState(HEARTS);
   const [end, setEnd] = useState<End | null>(null);
   const [rule, setRule] = useState<string | null>(null);
   const scroll = useRef<HTMLDivElement>(null);
-  const stat = useRef({ right: 0, total: 0, misses: {} as Record<string, number>, seen: new Set<string>(), known: new Set<string>(), ms: 0, mark: Date.now(), spoken: 0, speed: 0 });
+  const stat = useRef({ right: 0, total: 0, misses: {} as Record<string, number>, seen: new Set<string>(), known: new Set<string>(), ms: 0, mark: Date.now(), spoken: 0, speed: 0, combo: 0, best: 0 });
   const ex = queue[at];
   const test = session.mode === 'test';
-  const useHearts = session.mode === 'lesson' && p.settings.hearts;
+  const useHearts = (session.mode === 'lesson' || session.mode === 'pack') && p.settings.hearts;
   const errors = stat.current.total - stat.current.right;
 
   useEffect(() => {
@@ -97,9 +101,20 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
       }
       update({ skipped, cards });
     }
-    const xp = passed ? 50 : 5;
-    addDay({ ms: s.ms, xp });
-    setEnd({ xp, right: s.right, total: s.total, ms: s.ms, fresh: 0, passed });
+    close({ xp: passed ? 50 : 5, grains: passed ? 10 : 1 }, {}, { fresh: 0, passed });
+  };
+
+  /** Общий конец любого занятия: записать день, раздать зёрна, запомнить, что сдвинулось. */
+  const close = (gain: { xp: number; grains: number }, day: Partial<DayStats>, rest: { fresh: number; passed?: boolean }) => {
+    const s = stat.current, today = dayKey(), before = getProgress(), from = km(before), was = dayStats(before, today);
+    fixQuests();
+    const had = quests(getProgress(), today);
+    // Пять верных подряд дают ещё километр, десять ещё два.
+    const xp = gain.xp + Math.floor(s.best / 5);
+    addDay({ ms: s.ms, ...day, ...gain, xp, combo: s.best });
+    const got = settle();
+    const moved = quests(getProgress(), today).filter((q) => q.have !== had.find((x) => x.id === q.id)?.have).map((q) => q.id);
+    setEnd({ ...rest, ...gain, xp, right: s.right, total: s.total, ms: s.ms, combo: s.best, from, got, moved, first: was.lessons + was.reviews === 0 && streak(getProgress()).today, healed: !!streak(before).rescue && !streak(getProgress()).rescue });
   };
 
   const finish = () => {
@@ -124,35 +139,43 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
       if (c && !miss && c.due > now) continue;
       cards[id] = rate(c, miss, now);
     }
-    const xp = isLesson ? 10 + (acc >= 0.9 ? 5 : 0) + (perfect ? 5 : 0)
+    const id = session.mode === 'lesson' ? lessonId(session.unit, session.kind) : session.mode === 'pack' ? partId(session.pack, session.part)
+      : session.mode === 'story' ? storyId(session.story) : session.mode === 'talk' ? session.talk.id : null;
+    // Пройденное повторять можно сколько угодно, но новое приносит больше: иначе выгодно гонять один лёгкий урок.
+    const old = id ? pr.lessons[id] : undefined;
+    const full = isLesson ? 10 + (acc >= 0.9 ? 5 : 0) + (perfect ? 5 : 0)
       : isReview ? Math.max(5, session.ids.length)
         : session.mode === 'speed' ? Math.ceil(s.speed / 2)
           : session.mode === 'verbs' ? Math.max(3, s.right)
             : session.mode === 'story' ? 10 + s.right * 2
               : session.mode === 'talk' ? 15
                 : session.mode === 'role' ? 5 + s.spoken : s.spoken;
+    const xp = old ? Math.ceil(full / 2) : full;
+    const grains = old ? 1 : isLesson ? 2 + (pr.settings.hearts ? lives : HEARTS) : session.mode === 'story' || session.mode === 'talk' ? 4 : session.mode === 'speed' ? 2 : 3;
     // История, роль и глаголы тоже занятие: день засчитывается в серию.
     const other = session.mode === 'story' ? { lessons: 1 } : session.mode === 'verbs' || session.mode === 'role' || session.mode === 'talk' ? { reviews: s.total || 3 } : {};
 
-    const id = session.mode === 'lesson' ? lessonId(session.unit, session.kind) : session.mode === 'pack' ? partId(session.pack, session.part)
-      : session.mode === 'story' ? storyId(session.story) : session.mode === 'talk' ? session.talk.id : null;
     if (id) {
-      const old = pr.lessons[id];
       update({ cards, lessons: { ...pr.lessons, [id]: { n: (old?.n ?? 0) + 1, best: Math.max(old?.best ?? 0, Math.round(acc * 100)), t: old?.t ?? now } } });
     } else update({ cards });
-    const healed = isReview && hearts().n < 5;
-    if (healed) changeHearts(2);
-    addDay({ ms: s.ms, xp, speak: s.spoken, ...(isLesson ? { lessons: 1, perfect: perfect ? 1 : 0 } : {}), ...(isReview ? { reviews: session.ids.length } : {}), ...other });
-    setEnd({ xp, right: s.right, total: s.total, ms: s.ms, fresh, healed });
+    close({ xp, grains }, {
+      speak: s.spoken, words: isLesson ? intro.filter((w) => !pr.cards[w] && w.startsWith('w:')).length : 0,
+      ...(isLesson ? { lessons: 1, perfect: perfect ? 1 : 0 } : {}), ...(isReview ? { reviews: session.ids.length } : {}),
+      ...(session.mode === 'story' ? { read: 1 } : {}), ...(session.mode === 'verbs' ? { verbs: 1 } : {}), ...other,
+    }, { fresh });
   };
 
+  const quick = useRef(0), nextRef = useRef(() => {});
   const next = () => {
+    clearTimeout(quick.current); quick.current = 0;
     stopAudio();
     setFb(null);
     stat.current.mark = Date.now();
     if (at + 1 >= queue.length || (test && errors > TEST_ERRORS)) finish();
     else setAt(at + 1);
   };
+
+  nextRef.current = next;
 
   const onMiss = () => {
     // Ошибка возвращается позже: вспомнить через несколько минут полезнее, чем сразу.
@@ -163,14 +186,7 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
       if ('options' in copy) copy.options = shuffle(copy.options);
       q = [...queue, copy];
     }
-    if (useHearts && !ex.again && hearts().n > 0) {
-      changeHearts(-1);
-      if (hearts().n === 0) {
-        const rest = q.slice(at + 1);
-        q = [...q.slice(0, at + 1), ...rest.filter((e) => e.again), ...rest.filter((e) => !e.again)];
-        setRescue(true);
-      }
-    }
+    if (useHearts && !ex.again) setLives(Math.max(0, lives - 1));
     setQueue(q);
   };
 
@@ -193,9 +209,18 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
       if (ex.card) { s.seen.add(ex.card); if (!r.ok) s.misses[ex.card] = (s.misses[ex.card] ?? 0) + 1; }
       if (!r.ok && !test) onMiss();
     }
-    if (getProgress().settings.sounds) (r.ok ? fx.right : fx.wrong)();
+    // Цепочка считается по первым ответам: повтор ошибки её не продолжает, но и не рвёт.
+    if (ex.t !== 'speak' && !ex.again) { s.combo = r.ok ? s.combo + 1 : 0; s.best = Math.max(s.best, s.combo); setCombo(s.combo); }
+    if (getProgress().settings.sounds) { if (r.ok) fx.right(s.combo); else fx.wrong(); }
     if (!r.ok && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(60);
     setFb(r);
+    if (r.ok && getProgress().settings.quick && !r.note) {
+      // Даём дочитать перевод и дослушать фразу.
+      const id = quick.current = window.setTimeout(async () => {
+        await Promise.race([silence(), new Promise((done) => setTimeout(done, 6000))]);
+        if (quick.current === id && !document.querySelector('dialog[open]')) nextRef.current();
+      }, r.ru ? 1300 : 850);
+    }
   };
 
   useEffect(() => {
@@ -210,7 +235,7 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
   });
-  useEffect(() => stopAudio, []);
+  useEffect(() => () => { clearTimeout(quick.current); quick.current = 0; stopAudio(); }, []);
 
   if (end) return <EndView session={session} end={end} onExit={onExit} onNext={onNext} />;
   if (!ex) return <div class="session"><div class="scroll"><div class="body center"><Galo /><p>Здесь пока нечего тренировать. Сначала пройди пару уроков.</p></div></div><div class="foot"><button type="button" class="btn primary wide" onClick={onExit}>Назад</button></div></div>;
@@ -223,7 +248,6 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
     setQueue([...queue.slice(0, at + 1), ...rest]);
     setAt(at + 1);
   };
-  const h = hearts(p);
   const view = () => {
     const c = { locked: !!fb, submit };
     switch (ex.t) {
@@ -257,11 +281,13 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
 
   return <div class="session">
     <header class="session-top">
-      <button type="button" class="icon-btn" aria-label="Выйти из урока" onClick={() => setAsk(true)}><Icon name="close" /></button>
+      <button type="button" class="icon-btn" aria-label="Выйти из урока" onClick={() => (stat.current.total || stat.current.spoken ? setAsk(true) : onExit())}><Icon name="close" /></button>
       <div class="bar" role="progressbar" aria-label="Прогресс урока" aria-valuenow={at} aria-valuemin={0} aria-valuemax={queue.length}><i style={{ width: `${(at / queue.length) * 100}%` }} /></div>
-      {useHearts && <span class="hearts" aria-label={`Сердечек: ${h.n}`}><Heart full={h.n > 0} />{h.n}</span>}
+      {combo >= 3 && <span class="combo" key={combo} aria-label={`Верных подряд: ${combo}`}>×{combo}</span>}
+      {useHearts && <span class="hearts" aria-label={`Сердечек: ${lives}`}>{[0, 1, 2].map((i) => <Heart key={i} full={i < lives} />)}</span>}
       {test && <span class="hearts">ошибок {errors} из {TEST_ERRORS}</span>}
     </header>
+    {fb?.ok && combo > 0 && combo % 5 === 0 && <div class="cheer" key={`c${combo}`} role="status"><b>{combo} подряд!</b></div>}
     <div class="scroll" ref={scroll}>{ex.again && <p class="again">Ещё раз то, где была ошибка</p>}<Fragment key={ex.key}>{view()}</Fragment></div>
     {fb && <div class={`sheet ${fb.ok ? 'ok' : 'bad'}`} role="status"><div class="sheet-in">
       <div class="sheet-text"><b>{fb.title ?? (fb.ok ? fb.note ?? 'Верно!' : 'Правильно так:')}</b>
@@ -274,9 +300,6 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
     {rule && <Dialog label="Правило" onClose={() => setRule(null)}>
       {unitById.has(rule) ? <><h2>{unitById.get(rule)!.tip.title}</h2><TipBody body={unitById.get(rule)!.tip.body} /></> : <><h2 lang="pt-PT">{rule}</h2><VerbTable inf={rule} first={verb?.tense} /></>}
       <form method="dialog"><button class="btn primary wide">Понятно</button></form></Dialog>}
-    {rescue && <Dialog label="Сердечки закончились" onClose={() => { changeHearts(3); setRescue(false); }}>
-      <Galo mood="sad" size={96} /><h2>Сердечки закончились</h2><p>Урок не пропал. Сейчас разберём то, где были ошибки, и за это вернутся 3 сердечка.</p>
-      <form method="dialog"><button class="btn primary wide">Разобрать ошибки</button></form></Dialog>}
     {ask && <Dialog label="Выход из урока" onClose={() => setAsk(false)}><h2>Выйти?</h2><p>Этот урок придётся начать сначала. Остальной прогресс сохранён.</p>
       <div class="col"><form method="dialog"><button class="btn primary wide">Остаться</button></form><button type="button" class="btn ghost wide" onClick={onExit}>Выйти</button></div></Dialog>}
   </div>;
@@ -287,7 +310,9 @@ function EndView({ session, end, onExit, onNext }: { session: Session; end: End;
   const fresh = useMemo(takeFresh, []);
   const s = streak(p);
   const failed = end.passed === false;
-  const nx = nextLesson(p);
+  const nx = nextLesson(p, session.mode === 'lesson' ? session : undefined);
+  const stops = useMemo(() => newStops(end.from), []), t = trip(km(p)), start = trip(end.from);
+  const tasks = quests(p).filter((q) => end.moved.includes(q.id));
   const acc = end.total ? Math.round((end.right / end.total) * 100) : 100;
   const unit = session.mode === 'lesson' ? session.unit : null;
   const whole = unit && session.mode === 'lesson' && session.kind === 'final' && unitDone(p, unit);
@@ -298,20 +323,24 @@ function EndView({ session, end, onExit, onNext }: { session: Session; end: End;
   const part = session.mode === 'pack' ? nextPart(p, session.pack) : undefined;
   const tale = session.mode === 'pack' && part === undefined ? course.stories.find((x) => x.packs?.includes(session.pack.id) && !storyRead(p, x)) : undefined;
   const onward = !failed && nx && session.mode !== 'test' && session.mode !== 'pack';
-  return <div class="session end"><div class="scroll"><div class="body center">
-    {whole ? <div class="panel end-panel">{[0, 1, 2, 3, 4, 5].map((i) => <div key={i} class="tile done" style={{ animationDelay: `${i * 90}ms` }}><Tile stage={course.stages.indexOf(stageOf(unit))} n={unitIndex.get(unit.id)!} /></div>)}</div> : <Galo mood={failed ? 'sad' : 'happy'} size={140} />}
+  return <div class="session end">{!failed && <Confetti />}<div class="scroll"><div class="body center">
+    {whole ? <div class="panel end-panel">{[0, 1, 2, 3, 4, 5].map((i) => <div key={i} class="tile done" style={{ animationDelay: `${i * 90}ms` }}><Tile stage={course.stages.indexOf(stageOf(unit))} n={unitIndex.get(unit.id)!} /></div>)}</div> : <Rooster mood={failed ? 'ok' : 'happy'} size={140} />}
     <h1>{title}</h1>
     {failed && <p>Ошибок больше {TEST_ERRORS}. Начни этап по порядку: знакомые уроки пройдёшь быстро.</p>}
     {end.passed && <p>Все темы этапа открыты. Его слова появятся в повторении в ближайшие две недели, чтобы проверить, что ты их помнишь.</p>}
     <dl class="stats">
-      <div><dt>Очки</dt><dd>+{end.xp}</dd></div>
+      <div><dt>Путь</dt><dd>+<Count to={end.xp} /> км</dd></div>
+      <div><dt>Зёрна</dt><dd class="row">+<Count to={end.grains + end.got.reduce((a, g) => a + g.n, 0)} /> <Grain size={20} /></dd></div>
       {end.total > 0 && <div><dt>Точность</dt><dd>{acc}%</dd></div>}
-      <div><dt>Время</dt><dd>{Math.max(1, Math.round(end.ms / 60000))} мин</dd></div>
     </dl>
+    {stops.map((x) => <div class="wide" key={x.id}><p class="center-text"><b>Новая остановка!</b> +10 зёрен</p><Postcard stop={x} /></div>)}
+    {end.combo >= 5 && <p class="small muted">Самая длинная цепочка: {end.combo} {plural(end.combo, 'верный ответ', 'верных ответа', 'верных ответов')} подряд.</p>}
+    {(end.first || end.healed) && <section class="block center wide"><h3>{end.healed ? `Серия вернулась: ${days(s.run)}!` : s.rescue ? `Ещё один урок, и серия ${days(s.rescue.run)} вернётся` : `Серия: ${days(s.run)}`}</h3><Week pop /></section>}
+    {tasks.length > 0 && <section class="block quests wide">{tasks.map((q) => <QuestRow key={q.id} q={q} />)}</section>}
+    {end.got.filter((g) => !tasks.some((q) => q.title === g.text)).map((g) => <div class="award" key={g.text}><span><Icon name="gift" size={30} /></span><div><b>{g.text}</b><small>+{g.n} зёрен</small></div></div>)}
     {end.fresh > 0 && <p>{session.mode === 'verbs' ? `${end.fresh} ${plural(end.fresh, 'новая карточка', 'новые карточки', 'новых карточек')} с глаголами теперь в повторении.` : session.mode === 'lesson' && session.kind === 'grammar' ? 'Правило теперь будет в повторении.' : `${wordsN(end.fresh)} теперь в повторении.`}</p>}
-    {end.healed && <p class="row"><Heart /> Вернулось 2 сердечка</p>}
-    {s.run > 0 && session.mode !== 'test' && <p>Серия: {days(s.run)}</p>}
-    {fresh.map((a) => <div class="award" key={a.id}><span>{a.icon}</span><div><b lang="pt-PT">{a.title}</b><small>{a.about}</small></div></div>)}
+    {!stops.length && t.next && <section class="block wide"><b>{t.next.ru}: ещё {t.left} км</b><Grow from={start.part} to={t.part} /></section>}
+    {fresh.map((a) => <div class="award" key={a.id}><span>{a.icon}</span><div><b lang="pt-PT">{a.title}</b><small>{a.about}. +10 зёрен</small></div></div>)}
   </div></div>
     <div class="foot col">
       {onward && <button type="button" class="btn primary wide" data-enter onClick={() => onNext({ mode: 'lesson', ...nx })}>Следующий урок</button>}
@@ -319,4 +348,10 @@ function EndView({ session, end, onExit, onNext }: { session: Session; end: End;
       {tale && <button type="button" class="btn primary wide" data-enter onClick={() => onNext({ mode: 'story', story: tale })}>Прочитать рассказ с этими словами</button>}
       <button type="button" class={`btn wide ${onward || part !== undefined || tale ? 'ghost' : 'primary'}`} onClick={onExit}>{session.mode === 'lesson' || session.mode === 'test' ? 'На главную' : 'Закончить'}</button>
     </div></div>;
+}
+/** Полоска, которая дорастает до нового места у тебя на глазах. */
+function Grow({ from, to }: { from: number; to: number }) {
+  const [v, setV] = useState(from);
+  useEffect(() => { const t = setTimeout(() => setV(to), 350); return () => clearTimeout(t); }, []);
+  return <Bar value={v} />;
 }
