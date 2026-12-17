@@ -1,0 +1,235 @@
+@@ Общество
+
+### O país | Страна и власть | 🏛️ | u28
+o país = страна | Portugal é um *país* pequeno. = Португалия — маленькая страна.
+o estado = государство; состояние | O *Estado* paga uma parte da consulta. = Часть приёма оплачивает государство.
+a capital = столица | Lisboa é a *capital* de Portugal. = Лиссабон — столица Португалии.
+a região = регион | Esta *região* produz muito vinho. = В этом регионе делают много вина.
+a população = население | A *população* está a envelhecer. = Население стареет.
+o habitante = житель | A vila tem três mil *habitantes*. = В городке три тысячи жителей.
+o cidadão / a cidadã = гражданин | Todos os *cidadãos* podem votar. = Голосовать могут все граждане.
+o imigrante / a imigrante = иммигрант | Sou *imigrante* e trabalho num hospital. = Я иммигрант и работаю в больнице.
+emigrar = эмигрировать | Muitos portugueses *emigraram* para França. = Много португальцев эмигрировало во Францию.
+a bandeira = флаг | A *bandeira* portuguesa é verde e vermelha. = Португальский флаг зелёно-красный.
+o governo = правительство | O *governo* mudou a lei. = Правительство изменило закон.
+o presidente / a presidente = президент; председатель | O *presidente* fala hoje às oito. = Президент выступает сегодня в восемь.
+o ministro / a ministra = министр | A *ministra* visitou a escola. = Министр посетила школу.
+a política = политика | Em casa não falamos de *política*. = Дома мы не говорим о политике.
+o partido = партия | De que *partido* é o presidente da câmara? = Из какой партии мэр?
+as eleições = выборы | As *eleições* são em janeiro. = Выборы в январе.
+votar = голосовать | Já *votaste*? = Ты уже проголосовал?
+a democracia = демократия | A *democracia* chegou a Portugal em 1974. = Демократия пришла в Португалию в 1974 году.
+a liberdade = свобода | O 25 de Abril é o Dia da *Liberdade*. = Двадцать пятое апреля — День свободы.
+a igualdade = равенство | Lutamos pela *igualdade*. = Мы боремся за равенство.
+a justiça = справедливость; правосудие | Só queremos *justiça*. = Мы хотим только справедливости.
+a sociedade = общество | A *sociedade* mudou muito. = Общество сильно изменилось.
+o povo = народ # вся страна | O *povo* saiu à rua. = Народ вышел на улицу.
+a manifestação = демонстрация | Há uma *manifestação* na avenida. = На проспекте демонстрация.
+
+### Lei e crime | Полиция и закон | 🚓 | u26
+o crime = преступление | Roubar é *crime*. = Воровать — преступление.
+o ladrão / a ladra = вор | O *ladrão* fugiu de mota. = Вор уехал на мотоцикле.
+o roubo = кража | Houve um *roubo* no prédio. = В доме произошла кража.
+assaltar = грабить | *Assaltaram* a loja ontem à noite. = Вчера вечером ограбили магазин.
+a esquadra = отделение полиции | Vou à *esquadra* apresentar queixa. = Я иду в отделение подать заявление.
+a queixa = жалоба; заявление в полицию | Quero fazer *queixa*. = Я хочу подать жалобу.
+a vítima = жертва; пострадавший | A *vítima* está no hospital. = Пострадавший в больнице.
+a testemunha = свидетель | Há alguma *testemunha*? = Есть свидетели?
+a prova = доказательство; проба | Não têm *provas* contra ele. = Против него нет доказательств.
+culpado / culpada = виновный | Sinto-me *culpado*. = Я чувствую себя виноватым.
+inocente = невиновный | O tribunal disse que ele é *inocente*. = Суд решил, что он невиновен.
+a culpa = вина | A *culpa* não é tua. = Ты не виноват.
+o tribunal = суд | O caso vai para *tribunal*. = Дело идёт в суд.
+o juiz / a juíza = судья | A *juíza* ouviu os dois lados. = Судья выслушала обе стороны.
+a prisão = тюрьма | Ele passou dois anos na *prisão*. = Он провёл в тюрьме два года.
+prender = арестовать | A polícia *prendeu* o homem. = Полиция арестовала мужчину.
+fugir = убегать | O gato *fugiu* pela janela. = Кот убежал через окно.
+a arma = оружие | Ele não tinha *arma*. = У него не было оружия.
+matar = убивать | O frio *matou* as plantas. = Холод погубил растения.
+mentir = лгать | Não me *mintas*. = Не лги мне.
+a mentira = ложь | Isso é *mentira*! = Это ложь!
+enganar = обманывать | O vendedor *enganou-nos*. = Продавец нас обманул.
+a burla = мошенничество | Cuidado, esta mensagem é uma *burla*. = Осторожно, это сообщение от мошенников.
+a segurança = безопасность; охрана | Por *segurança*, muda a palavra-passe. = Для безопасности смени пароль.
+
+### As notícias | Новости и медиа | 📰 | u28
+a notícia = новость | Tenho uma boa *notícia*! = У меня хорошая новость!
+o jornal = газета | O meu avô lê o *jornal* todos os dias. = Мой дедушка каждый день читает газету.
+a revista = журнал | Comprei uma *revista* para a viagem. = Я купил журнал в дорогу.
+a televisão = телевидение; телевизор | Quase não vejo *televisão*. = Я почти не смотрю телевизор.
+o canal = канал | Em que *canal* dá o jogo? = По какому каналу идёт матч?
+a rádio = радио | Ouço *rádio* no carro. = Я слушаю радио в машине.
+o programa = программа; передача | É um *programa* sobre viagens. = Это передача о путешествиях.
+a série = сериал | Que *série* estás a ver? = Какой сериал ты смотришь?
+o episódio = серия; эпизод | Só mais um *episódio*! = Ещё одну серию!
+o anúncio = объявление | Vi o *anúncio* da casa na internet. = Я увидел объявление о квартире в интернете.
+a publicidade = реклама | Há demasiada *publicidade*. = Слишком много рекламы.
+o artigo = статья; товар | Li um *artigo* sobre as rendas. = Я прочитал статью об арендной плате.
+publicar = публиковать | O jornal *publicou* a carta dele. = Газета напечатала его письмо.
+em direto = в прямом эфире | O concerto passa *em direto*. = Концерт показывают в прямом эфире.
+a imagem = изображение; образ | A *imagem* não está boa. = Изображение плохое.
+o vídeo = видео | Manda-me esse *vídeo*. = Пришли мне это видео.
+as redes sociais = социальные сети | Não uso *redes sociais*. = Я не пользуюсь соцсетями.
+seguir = следовать; быть подписанным | *Siga* em frente até à praça. = Следуйте прямо до площади.
+comentar = комментировать | Toda a gente *comentou* a foto. = Фото комментировали все.
+o comentário = комментарий | Não leias os *comentários*. = Не читай комментарии.
+o acontecimento = событие | Foi o *acontecimento* do ano. = Это было событие года.
+a fonte = источник; фонтан | Qual é a *fonte* dessa notícia? = Какой источник у этой новости?
+atual = нынешний; текущий | A situação *atual* é difícil. = Нынешняя ситуация трудная.
+a crise = кризис | Com a *crise*, muitos perderam o emprego. = Из-за кризиса многие потеряли работу.
+
+### História e fé | История и вера | ⚔️ | u31
+a guerra = война | A *guerra* acabou há muitos anos. = Война закончилась много лет назад.
+a paz = мир (не война); покой | Deixa-me em *paz*! = Оставь меня в покое!
+o rei = король | O *rei* vivia neste palácio. = Король жил в этом дворце.
+a rainha = королева | Esta ponte tem o nome de uma *rainha*. = Этот мост назван в честь королевы.
+o palácio = дворец | O *palácio* da Pena fica em Sintra. = Дворец Пена находится в Синтре.
+o príncipe = принц | O *príncipe* casou-se com uma professora. = Принц женился на учительнице.
+o império = империя | O *império* português durou séculos. = Португальская империя просуществовала века.
+o navio = корабль | Os *navios* saíam de Belém. = Корабли отплывали из Белена.
+o inimigo / a inimiga = враг | O vizinho não é teu *inimigo*. = Сосед тебе не враг.
+o exército = армия | O meu tio esteve no *exército*. = Мой дядя служил в армии.
+lutar = бороться; драться | Ela *lutou* muito por este emprego. = Она долго боролась за эту работу.
+a revolução = революция | A *Revolução* dos Cravos foi em 1974. = Революция гвоздик была в 1974 году.
+a ditadura = диктатура | A *ditadura* durou quarenta e oito anos. = Диктатура длилась сорок восемь лет.
+antigo / antiga = старинный; бывший | Gosto de casas *antigas*. = Мне нравятся старинные дома.
+moderno / moderna = современный; новый по стилю | É um bairro *moderno*. = Это современный район.
+o azulejo = изразец; плитка | Os *azulejos* contam a história da cidade. = Изразцы рассказывают историю города.
+a estátua = статуя | Há uma *estátua* no meio da praça. = Посреди площади стоит статуя.
+Deus = Бог | Graças a *Deus*, chegámos bem. = Слава богу, мы добрались благополучно.
+a fé = вера | Ela tem muita *fé*. = Она глубоко верующая.
+acreditar = верить | Não *acredito* nisso! = Не верю!
+o padre = священник | O *padre* conhece todas as famílias. = Священник знает все семьи.
+a missa = месса | A *missa* é às onze. = Месса в одиннадцать.
+o santo / a santa = святой | Santo António é o *santo* de Lisboa. = Святой Антоний — святой Лиссабона.
+o milagre = чудо | Foi um *milagre* encontrar lugar para o carro. = Найти место для машины было чудом.
+
+@@ Досуг
+
+### A arte | Искусство | 🎨 | u27
+a arte = искусство | Não percebo muito de *arte*. = Я не очень разбираюсь в искусстве.
+o artista / a artista = художник; артист | A *artista* mora neste bairro. = Художница живёт в этом районе.
+o cinema = кинотеатр; кино | Vamos ao *cinema* no sábado? = Пойдём в кино в субботу?
+o filme = фильм | O *filme* tem legendas em português. = Фильм с португальскими субтитрами.
+as legendas = субтитры | Podes pôr as *legendas*? = Можешь включить субтитры?
+o teatro = театр | O *teatro* estava cheio. = Театр был полон.
+a peça = пьеса; деталь | Gostei muito da *peça*. = Мне очень понравилась пьеса.
+a exposição = выставка | A *exposição* acaba no domingo. = Выставка закрывается в воскресенье.
+a pintura = живопись | Ela estuda *pintura*. = Она учится живописи.
+o pintor / a pintora = художник (живописец); маляр | O *pintor* trouxe as tintas. = Маляр принёс краски.
+desenhar = рисовать # карандашом | O meu filho *desenha* muito bem. = Мой сын очень хорошо рисует.
+o desenho = рисунок | O *desenho* da tua filha é lindo. = Рисунок твоей дочки чудесный.
+a galeria = галерея | Esta *galeria* tem artistas jovens. = В этой галерее выставляются молодые художники.
+fotografar = фотографировать | Gosto de *fotografar* portas antigas. = Я люблю фотографировать старинные двери.
+o espetáculo = представление; шоу | O *espetáculo* começa às nove e meia. = Представление начинается в половине десятого.
+o público = публика; зрители | O *público* ficou em silêncio. = Публика притихла.
+a personagem = персонаж | A *personagem* principal é um galo. = Главный персонаж — петух.
+a cena = сцена (эпизод) | A última *cena* fez-me chorar. = Последняя сцена заставила меня плакать.
+o palco = сцена (в театре) | Ela subiu ao *palco*. = Она вышла на сцену.
+criar = создавать | Eles *criaram* um jornal de bairro. = Они создали районную газету.
+criativo / criativa = творческий | Precisamos de pessoas *criativas*. = Нам нужны творческие люди.
+famoso / famosa = знаменитый | É um pastel *famoso* em todo o mundo. = Это пирожное знаменито на весь мир.
+o talento = талант | Tens muito *talento*! = У тебя большой талант!
+a crítica = критика; рецензия | As *críticas* são boas. = Рецензии хорошие.
+
+### A música | Музыка и танцы | 🎸 | u27
+a canção = песня | Esta *canção* faz-me lembrar o verão. = Эта песня напоминает мне лето.
+o cantor / a cantora = певец | A *cantora* tem uma voz incrível. = У певицы потрясающий голос.
+a banda = музыкальная группа | Ele toca numa *banda*. = Он играет в группе.
+o concerto = концерт | Tenho dois bilhetes para o *concerto*. = У меня два билета на концерт.
+o fado = фаду | Ouvimos *fado* numa tasca. = Мы слушали фаду в маленькой таверне.
+a guitarra = гитара | A *guitarra* portuguesa tem doze cordas. = У португальской гитары двенадцать струн.
+o piano = пианино | A minha avó toca *piano*. = Моя бабушка играет на пианино.
+o instrumento = инструмент # музыкальный | Tocas algum *instrumento*? = Ты играешь на каком-нибудь инструменте?
+tocar = играть (на инструменте); звонить (о телефоне) | O telefone está a *tocar*. = Телефон звонит.
+dançar = танцевать | Não sei *dançar*, mas tento. = Я не умею танцевать, но пытаюсь.
+a dança = танец | As aulas de *dança* são à quinta. = Занятия танцами по четвергам.
+o baile = бал; танцы | Há *baile* na festa da aldeia. = На деревенском празднике будут танцы.
+o ritmo = ритм | Gosto do *ritmo* desta música. = Мне нравится ритм этой музыки.
+a corda = верёвка; струна | Partiu-se uma *corda* da guitarra. = На гитаре порвалась струна.
+gravar = записывать (звук, видео) | Eles *gravaram* o disco em Lisboa. = Они записали диск в Лиссабоне.
+o disco = диск; пластинка | Ele tem *discos* muito antigos. = У него есть очень старые пластинки.
+o coro = хор | Canto num *coro* há um ano. = Я уже год пою в хоре.
+o volume = громкость; том | Baixa o *volume*, por favor. = Убавь громкость, пожалуйста.
+a discoteca = ночной клуб | A *discoteca* só enche às três da manhã. = Клуб заполняется только к трём ночи.
+aplaudir = аплодировать | O público *aplaudiu* de pé. = Публика аплодировала стоя.
+ensaiar = репетировать | Eles *ensaiam* numa garagem. = Они репетируют в гараже.
+o silêncio = тишина | *Silêncio*, que se vai cantar o fado! = Тише, сейчас будут петь фаду!
+
+### Tempos livres | Свободное время | 🎲 | u25
+os tempos livres = свободное время | O que fazes nos *tempos livres*? = Что ты делаешь в свободное время?
+o passatempo = хобби | O meu *passatempo* é cozinhar. = Моё хобби — готовить.
+passear = гулять | Vou *passear* o cão. = Я иду гулять с собакой.
+a leitura = чтение | A *leitura* ajuda-me a adormecer. = Чтение помогает мне заснуть.
+o xadrez = шахматы | O meu avô ensinou-me *xadrez*. = Дедушка научил меня шахматам.
+as cartas = карты (игральные) | Os velhotes jogam às *cartas* no jardim. = Старички играют в сквере в карты.
+pescar = рыбачить | Ele *pesca* todas as manhãs. = Он рыбачит каждое утро.
+acampar = жить в палатке | *Acampámos* perto do lago. = Мы стояли с палаткой у озера.
+a fogueira = костёр | Fizemos uma *fogueira* na praia. = Мы развели на пляже костёр.
+o churrasco = барбекю; шашлык | No domingo há *churrasco* em casa do Rui. = В воскресенье у Руя барбекю.
+o piquenique = пикник | Fazemos um *piquenique* no parque? = Устроим пикник в парке?
+divertir-se = веселиться; хорошо проводить время | *Diverte-te* na festa! = Хорошо повеселись на празднике!
+relaxar = расслабляться | Preciso de *relaxar* um pouco. = Мне нужно немного расслабиться.
+a aventura = приключение | A viagem foi uma *aventura*. = Поездка была настоящим приключением.
+a brincadeira = шутка (не всерьёз); детская игра; баловство | Era só uma *brincadeira*! = Это была просто шутка!
+a piada = анекдот; шутка | Não percebi a *piada*. = Я не понял шутку.
+a boneca = кукла | A *boneca* dela chama-se Rita. = Её куклу зовут Рита.
+o baloiço = качели | As crianças correram para os *baloiços*. = Дети побежали к качелям.
+o parque infantil = детская площадка | Há um *parque infantil* atrás do prédio. = За домом есть детская площадка.
+colecionar = коллекционировать | Ele *coleciona* moedas antigas. = Он собирает старинные монеты.
+coser = шить | Sabes *coser* um botão? = Ты умеешь пришивать пуговицы?
+a jardinagem = садоводство | A *jardinagem* acalma-me. = Садоводство меня успокаивает.
+o descanso = отдых | Amanhã é dia de *descanso*. = Завтра день отдыха.
+o concurso = конкурс | Ganhei um *concurso* de bolos. = Я победил в конкурсе тортов.
+
+### Mais roupa | Вещи и украшения | 🧣 | u23
+a saia = юбка | Esta *saia* é demasiado curta. = Эта юбка слишком короткая.
+as calças de ganga = джинсы | Uso *calças de ganga* quase sempre. = Я почти всегда ношу джинсы.
+os calções = шорты | No verão ando de *calções*. = Летом я хожу в шортах.
+a t-shirt = футболка | Comprei uma *t-shirt* branca. = Я купил белую футболку.
+o fato = костюм | Preciso de um *fato* para o casamento. = Мне нужен костюм на свадьбу.
+o fato de banho = купальник; плавки | Esqueci-me do *fato de banho*. = Я забыла купальник.
+a gravata = галстук | Ele detesta usar *gravata*. = Он терпеть не может галстуки.
+as meias = носки | Tens as *meias* ao contrário. = У тебя носки наизнанку.
+as cuecas = трусы | As *cuecas* estão na gaveta. = Трусы в ящике.
+as botas = ботинки; сапоги | Leva *botas* para a caminhada. = Возьми ботинки в поход.
+os ténis = кроссовки # теннис — o ténis, в единственном числе | Comprei uns *ténis* para correr. = Я купил кроссовки для бега.
+os chinelos = шлёпанцы; тапочки | Na praia ando de *chinelos*. = На пляже я хожу в шлёпанцах.
+o chapéu = шляпа | Põe o *chapéu*, o sol está forte. = Надень шляпу, солнце сильное.
+o cachecol = шарф | Este *cachecol* é de lã. = Этот шарф шерстяной.
+as luvas = перчатки | Perdi uma das *luvas*. = Я потерял одну перчатку.
+o bolso = карман | Tenho as chaves no *bolso*. = Ключи у меня в кармане.
+o botão = пуговица; кнопка | Carregue no *botão* verde. = Нажмите зелёную кнопку.
+os óculos = очки | Sem *óculos* não vejo nada. = Без очков я ничего не вижу.
+o relógio = часы # предмет | O meu *relógio* parou. = Мои часы остановились.
+o anel = кольцо | O *anel* era da minha avó. = Кольцо было бабушкино.
+os brincos = серьги | Que *brincos* tão giros! = Какие красивые серьги!
+o colar = ожерелье | Ela recebeu um *colar* de prata. = Ей подарили серебряное ожерелье.
+a lã = шерсть | A *lã* faz-me comichão. = От шерсти у меня всё чешется.
+o algodão = хлопок | Prefiro camisas de *algodão*. = Я предпочитаю хлопковые рубашки.
+
+### Cores e formas | Цвета и материалы | 🎨 | u23
+vermelho / vermelha = красный | Quero a maçã *vermelha*. = Хочу красное яблоко.
+verde = зелёный | O sinal está *verde*, podes andar. = Горит зелёный, можно идти.
+amarelo / amarela = жёлтый | O elétrico *amarelo* é famoso. = Жёлтый трамвай знаменит.
+cor de laranja = оранжевый | Ela comprou um casaco *cor de laranja*. = Она купила оранжевую куртку.
+cor-de-rosa = розовый | A casa *cor-de-rosa* é a nossa. = Розовый дом наш.
+roxo / roxa = фиолетовый | Os jacarandás têm flores *roxas*. = У жакаранд фиолетовые цветы.
+castanho / castanha = коричневый; карий | Ele tem olhos *castanhos*. = У него карие глаза.
+cinzento / cinzenta = серый | O céu está *cinzento*. = Небо серое.
+luminoso / luminosa = светлый (о комнате) | A sala é muito *luminosa*. = Гостиная очень светлая.
+escuro / escura = тёмный | A rua é muito *escura* à noite. = Ночью улица очень тёмная.
+redondo / redonda = круглый | Queria uma mesa *redonda*. = Мне нужен круглый стол.
+quadrado / quadrada = квадратный | A sala é quase *quadrada*. = Комната почти квадратная.
+o ouro = золото | O anel é de *ouro*. = Кольцо золотое.
+a prata = серебро | Estes brincos são de *prata*. = Эти серьги серебряные.
+o ferro = железо; утюг | O portão é de *ferro*. = Ворота железные.
+o tecido = ткань | Este *tecido* é muito fino. = Эта ткань очень тонкая.
+duro / dura = твёрдый; жёсткий | O pão de ontem está *duro*. = Вчерашний хлеб зачерствел.
+mole = мягкий; вялый | Esta manga está demasiado *mole*. = Это манго слишком мягкое.
+pesado / pesada = тяжёлый # о весе | A mala está muito *pesada*. = Чемодан очень тяжёлый.
+leve = лёгкий # о весе | Leva um casaco *leve*. = Возьми лёгкую куртку.
+comprido / comprida = длинный | Ela tem o cabelo *comprido*. = У неё длинные волосы.
+curto / curta = короткий | O caminho mais *curto* é por aqui. = Самая короткая дорога здесь.
+largo / larga = широкий | As calças estão *largas*. = Брюки слишком широкие.
+estreito / estreita = узкий | As ruas de Alfama são *estreitas*. = Улицы Алфамы узкие.

@@ -1,13 +1,13 @@
 import { expect, test, vi } from 'vitest';
 import { existsSync } from 'node:fs';
-import { units, course } from '../src/lib/course';
-import { allAudioOf, KINDS, lessonCards, makeLesson, makeReview, makeStageTest, soundAudio } from '../src/lib/lesson';
+import { course, packs, unitIndex, units, wordById, wordOf } from '../src/lib/course';
+import { allAudioOf, KINDS, lessonCards, inExample, makeLesson, makePack, makeReview, makeStageTest, makeTalk, packAudio, partId, partWords, PARTS, soundAudio, speedItems, talkAudio } from '../src/lib/lesson';
 import { check, sameWords, normalize } from '../src/lib/text';
 import { emptyState } from '../shared/merge.js';
 import { audioKey } from '../shared/hash.js';
 import type { Exercise, Progress } from '../src/lib/types';
 
-const known = new Set([...units.flatMap(allAudioOf), ...soundAudio()].map((t) => t.trim()));
+const known = new Set([...units.flatMap(allAudioOf), ...soundAudio(), ...packAudio(), ...talkAudio()].map((t) => t.trim()));
 function verify(e: Exercise, where: string) {
   const at = `${where} ${e.t} ${JSON.stringify(e).slice(0, 200)}`;
   if ('options' in e) {
@@ -59,4 +59,58 @@ test('у каждой награды свой номер', async () => {
   const { ACHIEVEMENTS } = await import('../src/lib/store');
   const ids = ACHIEVEMENTS.map((a) => a.id);
   expect(new Set(ids).size).toBe(ids.length);
+});
+
+test('наборы: части покрывают все слова, уроки собираются, пропуск складывается в пример', () => {
+  expect(wordById.size).toBeGreaterThan(2000);
+  expect(new Set(packs.flatMap((k) => PARTS.map((i) => partId(k, i)))).size).toBe(packs.length * 3);
+  for (const k of packs) {
+    expect(unitIndex.has(k.after), k.id).toBe(true);
+    expect(PARTS.flatMap((i) => partWords(k, i))).toEqual(k.words);
+    for (const w of k.words) {
+      const [from, len] = w.ex!.at, t = w.ex!.pt;
+      expect((t.slice(0, from) + inExample(w) + t.slice(from + len)).toLowerCase(), w.id).toBe(t.toLowerCase());
+      // Пропуск режет пример по границам слов, иначе по обрывку легко угадать ответ.
+      expect(/\p{L}$/u.test(t.slice(0, from)) || /^\p{L}/u.test(t.slice(from + len)), w.id).toBe(false);
+    }
+    for (const i of PARTS) for (let n = 0; n < 3; n++) {
+      const l = makePack(k, i), now = new Set(partWords(k, i).map((w) => w.id));
+      l.forEach((e) => verify(e, partId(k, i)));
+      // Каждое новое слово сначала показано, потом спрошено, и хотя бы раз его нужно вспомнить самому.
+      const shown = l.filter((e) => e.t === 'intro').map((e) => (e as { word: { id: string } }).word.id);
+      expect(new Set(shown)).toEqual(now);
+      for (const id of now) expect(l.filter((e) => e.card === id).length, id).toBeGreaterThanOrEqual(2);
+      expect(l.length).toBeLessThanOrEqual(40);
+    }
+  }
+});
+test('слова наборов повторяются при любой прочности', () => {
+  for (const s of [0, 2, 8, 30]) {
+    const p = emptyState() as Progress;
+    for (const k of packs) for (const w of k.words) p.cards[w.id] = { due: 0, s, d: 5, r: 1, l: 0, st: 2, lr: 1 };
+    const r = makeReview(Object.keys(p.cards), p);
+    expect(r.length).toBe(Object.keys(p.cards).length);
+    r.forEach((e) => verify(e, `набор s=${s}`));
+  }
+  for (const x of speedItems(packs.flatMap((k) => k.words.map((word) => ({ word, place: k }))), 400)) expect(new Set([x.ru, ...x.wrong]).size).toBe(3);
+});
+test('рассказы встречают слова наборов, темы для рассказа полны', () => {
+  const tales = course.stories.filter((s) => s.packs);
+  expect(tales.length).toBeGreaterThanOrEqual(16);
+  for (const s of tales) for (const id of s.packs!) {
+    const k = packs.find((x) => x.id === id)!;
+    expect(k, `${s.id} ${id}`).toBeTruthy();
+    expect(unitIndex.get(k.after)!, `${s.title}: набор «${k.ru}» позже рассказа`).toBeLessThanOrEqual(unitIndex.get(s.after)!);
+  }
+  expect(new Set(course.stories.map((s) => s.id)).size).toBe(course.stories.length);
+  for (const t of course.talks) { expect(unitIndex.has(t.after)).toBe(true); expect(makeTalk(t)).toHaveLength(1); expect(t.secs[0]).toBeGreaterThan(t.secs[2]); }
+});
+test('слово из рассказа находит свою карточку', () => {
+  const at = (title: string, form: string) => wordOf(form, course.stories.find((s) => s.title === title)!.dict[form])?.id;
+  expect(at('Um roubo', 'travões')).toBe('w:o travão');
+  expect(at('Um roubo', 'ladrão')).toBe('w:o ladrão');
+  expect(at('Um roubo', 'queixa')).toBe('w:a queixa');
+  expect(at('Um roubo', 'admitiu')).toBe('w:admitir');
+  expect(at('A estante', 'prateleiras')).toBe('w:a prateleira');
+  expect(at('O Doutor', 'galinhas')).toBe('w:a galinha');
 });

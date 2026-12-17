@@ -1,0 +1,237 @@
+@@ Город и дорога
+
+### Na cidade | Город | 🏙️ | u07
+o bairro = район | Vivo num *bairro* calmo. = Я живу в спокойном районе.
+o centro = центр | O *centro* da cidade está cheio de turistas. = Центр города полон туристов.
+a praça = площадь | Encontramo-nos na *praça*. = Встретимся на площади.
+o prédio = многоквартирный дом | O nosso *prédio* tem cinco andares. = В нашем доме шесть этажей.
+o edifício = здание | Aquele *edifício* antigo é a câmara. = То старинное здание — мэрия.
+a câmara municipal = мэрия | Trato disso na *câmara municipal*. = Я оформлю это в мэрии.
+a biblioteca = библиотека | Estudo na *biblioteca* ao sábado. = По субботам я занимаюсь в библиотеке.
+o mercado = рынок | O *mercado* abre às sete. = Рынок открывается в семь.
+o centro comercial = торговый центр | O *centro comercial* fecha à meia-noite. = Торговый центр закрывается в полночь.
+o parque = парк | As crianças brincam no *parque*. = Дети играют в парке.
+o jardim = сад; сквер | O *jardim* tem um lago pequeno. = В саду есть маленький пруд.
+a igreja = церковь | A *igreja* é do século XVI. = Церковь шестнадцатого века.
+a ponte = мост | A *ponte* tem dois quilómetros. = Мост длиной два километра.
+a torre = башня | Subimos à *torre* para ver a cidade. = Мы поднялись на башню посмотреть на город.
+o castelo = крепость; замок | O *castelo* fica no alto. = Крепость стоит на холме.
+a esquina = угол (улицы) | Vira na próxima *esquina*. = Поверни на следующем углу.
+o passeio = тротуар; прогулка | Há um carro em cima do *passeio*. = На тротуаре стоит машина.
+a calçada = мостовая (из брусчатки) | A *calçada* molhada é perigosa. = Мокрая брусчатка опасна.
+a passadeira = пешеходный переход; беговая дорожка | Atravesse na *passadeira*. = Переходите по переходу.
+o semáforo = светофор | Pare no *semáforo*, está vermelho. = Остановитесь на светофоре, горит красный.
+a rotunda = круговой перекрёсток | Na *rotunda*, saia na segunda saída. = На кругу съезжайте на втором съезде.
+o banco = банк; скамейка | Sentámo-nos num *banco* do jardim. = Мы сели на скамейку в сквере.
+o quiosque = киоск | Compro o jornal no *quiosque*. = Я покупаю газету в киоске.
+o miradouro = смотровая площадка | Deste *miradouro* vê-se o rio. = С этой смотровой площадки видно реку.
+
+### De carro | На машине | 🚗 | u31
+a estrada = дорога (шоссе) | A *estrada* para a serra tem muitas curvas. = На дороге в горы много поворотов.
+a autoestrada = автомагистраль | Vamos pela *autoestrada* ou pela nacional? = Поедем по автомагистрали или по обычной трассе?
+o trânsito = пробки; дорожное движение | Há muito *trânsito* às oito da manhã. = В восемь утра большие пробки.
+estacionar = парковаться | É impossível *estacionar* aqui. = Здесь невозможно припарковаться.
+o estacionamento = парковка | O *estacionamento* é gratuito. = Парковка бесплатная.
+a mota = мотоцикл | Ele vai de *mota* para o trabalho. = Он ездит на работу на мотоцикле.
+o camião = грузовик | Um *camião* parou à porta. = У двери остановился грузовик.
+a carrinha = фургон; универсал | Alugámos uma *carrinha* para a mudança. = Мы арендовали фургон для переезда.
+o condutor / a condutora = водитель # тот, кто за рулём | O *condutor* não viu o sinal. = Водитель не увидел знак.
+o sinal = знак; сигнал | O *sinal* diz que é proibido virar. = Знак говорит, что поворачивать нельзя.
+a velocidade = скорость | Vais com muita *velocidade*. = Ты едешь на большой скорости.
+travar = тормозить | *Trava*, há um gato na estrada! = Тормози, на дороге кошка!
+o travão = тормоз | Os *travões* fazem barulho. = Тормоза шумят.
+o pneu = шина | Tenho um *pneu* furado. = У меня пробито колесо.
+o motor = мотор | O *motor* não pega. = Мотор не заводится.
+o cinto = ремень | Põe o *cinto*, por favor. = Пристегни ремень, пожалуйста.
+a gasolina = бензин | A *gasolina* subiu outra vez. = Бензин опять подорожал.
+o gasóleo = дизельное топливо | O meu carro é a *gasóleo*. = Моя машина на дизеле.
+a bomba de gasolina = заправка | Há uma *bomba de gasolina* aqui perto? = Здесь есть заправка поблизости?
+o depósito = бак; вклад | Encha o *depósito*, por favor. = Полный бак, пожалуйста.
+a oficina = автомастерская; мастерская | O carro está na *oficina*. = Машина в автосервисе.
+o acidente = авария; несчастный случай | Houve um *acidente* na ponte. = На мосту произошла авария.
+a multa = штраф | Apanhei uma *multa* de sessenta euros. = Я получил штраф шестьдесят евро.
+ultrapassar = обгонять | Não *ultrapasses* na curva. = Не обгоняй на повороте.
+
+### Nos transportes | В пути | 🚋 | u13
+o táxi = такси | Vamos de *táxi*, é tarde. = Поедем на такси, уже поздно.
+o barco = лодка; паром | O *barco* para Cacilhas sai às nove. = Паром до Касильяша отходит в девять.
+o avião = самолёт | O *avião* aterrou a horas. = Самолёт приземлился вовремя.
+o passageiro / a passageira = пассажир | Os *passageiros* esperam no cais. = Пассажиры ждут на платформе.
+o motorista / a motorista = водитель # профессия | Pergunta ao *motorista*. = Спроси у водителя.
+o passe = проездной | O *passe* mensal custa quarenta euros. = Проездной на месяц стоит сорок евро.
+validar = приложить карту; прокомпостировать | Não te esqueças de *validar* o bilhete. = Не забудь приложить билет к валидатору.
+o revisor / a revisora = контролёр | O *revisor* pediu-me o bilhete. = Контролёр попросил у меня билет.
+a carruagem = вагон | O bar fica na *carruagem* três. = Бар в третьем вагоне.
+o cais = платформа; причал | O comboio parte do *cais* dois. = Поезд отправляется со второй платформы.
+o lugar = место # чтобы сесть или поставить | Este *lugar* está livre? = Это место свободно?
+a fila = очередь | Há uma *fila* enorme. = Там огромная очередь.
+o atraso = опоздание; задержка | O comboio tem um *atraso* de dez minutos. = Поезд опаздывает на десять минут.
+a greve = забастовка | Amanhã há *greve* dos comboios. = Завтра забастовка на железной дороге.
+a saída = выход; съезд | A *saída* é por ali. = Выход вон там.
+entrar = входить; садиться (в транспорт) | Pode *entrar*, está aberto. = Можете войти, открыто.
+descer = спускаться | *Desce* com cuidado, a escada é velha. = Спускайся осторожно, лестница старая.
+partir = отправляться; разбить | O autocarro *parte* daqui a cinco minutos. = Автобус отправляется через пять минут.
+o destino = место назначения; судьба | Qual é o seu *destino*? = Куда вы направляетесь?
+a ligação = пересадка; связь | Tenho *ligação* em Frankfurt. = У меня пересадка во Франкфурте.
+o mapa = карта (географическая) | Procura a rua no *mapa*. = Поищи улицу на карте.
+perder-se = заблудиться | *Perdemo-nos* em Alfama. = Мы заблудились в Алфаме.
+a boleia = попутка; место в чужой машине (когда подвозят) | Queres *boleia* para casa? = Подвезти тебя домой?
+a trotinete = самокат | Há *trotinetes* por todo o lado. = Самокаты повсюду.
+
+### Turista | Гостиница и туризм | 🧳 | u31
+a bagagem = багаж | Perderam a minha *bagagem*. = Мой багаж потеряли.
+a mochila = рюкзак | Levo só uma *mochila*. = Я беру только рюкзак.
+o cartão de embarque = посадочный талон | Mostre o *cartão de embarque*, por favor. = Покажите посадочный талон, пожалуйста.
+a porta de embarque = выход на посадку | A *porta de embarque* mudou. = Выход на посадку изменился.
+levantar voo = взлетать | O avião *levanta voo* às seis. = Самолёт взлетает в шесть.
+aterrar = приземляться | *Aterrámos* com meia hora de atraso. = Мы приземлились с опозданием на полчаса.
+a alfândega = таможня | Passámos pela *alfândega* sem problemas. = Мы прошли таможню без проблем.
+a receção = стойка регистрации; приём | A *receção* está aberta toda a noite. = Стойка регистрации работает всю ночь.
+o hóspede / a hóspede = гость (отеля) | O pequeno-almoço é só para *hóspedes*. = Завтрак только для гостей.
+o quarto duplo = двухместный номер | Queria um *quarto duplo* para duas noites. = Мне двухместный номер на две ночи.
+a noite = ночь; вечер (после заката) | Quanto custa por *noite*? = Сколько стоит за ночь?
+a estadia = пребывание | Boa *estadia* em Lisboa! = Приятного пребывания в Лиссабоне!
+o turista / a turista = турист | Os *turistas* enchem o elétrico. = Туристы заполняют трамвай.
+o guia / a guia = гид | O *guia* fala três línguas. = Гид говорит на трёх языках.
+a visita guiada = экскурсия с гидом | A *visita guiada* começa às onze. = Экскурсия с гидом начинается в одиннадцать.
+o monumento = памятник; достопримечательность | Este *monumento* é património mundial. = Этот памятник входит в список всемирного наследия.
+a lembrança = сувенир; воспоминание | Comprei uma *lembrança* para ti. = Я купил тебе сувенир.
+o postal = открытка | Mandei um *postal* aos meus avós. = Я отправил открытку бабушке с дедушкой.
+a fotografia / a foto = фотография | Pode tirar-nos uma *fotografia*? = Можете нас сфотографировать?
+o parque de campismo = кемпинг | O *parque de campismo* fica junto à praia. = Кемпинг рядом с пляжем.
+a tenda = палатка | Dormimos numa *tenda*. = Мы спали в палатке.
+a vista = вид (из окна) | O quarto tem *vista* para o mar. = Номер с видом на море.
+fazer a mala = собирать чемодан | Ainda tenho de *fazer a mala*. = Мне ещё надо собрать чемодан.
+o estrangeiro = заграница; иностранец | Ele trabalha no *estrangeiro*. = Он работает за границей.
+
+### Onde está? | Где это | 📍 | u12
+dentro de = внутри; в | As chaves estão *dentro da* mala. = Ключи внутри сумки.
+fora de = снаружи; вне | Ele está *fora do* país. = Он за пределами страны.
+em cima de = на; сверху | O livro está *em cima da* mesa. = Книга на столе.
+debaixo de = под | O gato está *debaixo da* cama. = Кот под кроватью.
+atrás de = за; позади | A farmácia fica *atrás da* igreja. = Аптека за церковью.
+à frente de = впереди; перед (чем-то) | Há um carro *à frente do* portão. = Перед воротами стоит машина.
+entre = между | O banco fica *entre* o café e a loja. = Банк между кафе и магазином.
+no meio de = посреди | Parou *no meio da* rua. = Он остановился посреди улицы.
+ao fundo de = в конце (коридора, улицы) | A estação é *ao fundo da* rua. = Станция в конце улицы.
+à volta de = вокруг | Há árvores *à volta da* casa. = Вокруг дома деревья.
+junto a = рядом; у | O restaurante fica *junto ao* rio. = Ресторан у реки.
+acima de = над; выше | A temperatura está *acima de* trinta graus. = Температура выше тридцати градусов.
+abaixo de = ниже | A temperatura está *abaixo de* zero. = Температура ниже нуля.
+através de = через; сквозь | Vi a lua *através da* janela. = Я видел луну через окно.
+contra = против; об (стену) | O carro bateu *contra* a parede. = Машина ударилась о стену.
+lá = там (далеко) | Já estiveste *lá*? = Ты уже был там?
+cá = здесь (у нас) | Moro *cá* há dois anos. = Я живу здесь два года.
+por todo o lado = повсюду | Há flores *por todo o lado*. = Цветы повсюду.
+em lado nenhum = нигде | Não encontro os óculos *em lado nenhum*. = Нигде не могу найти очки.
+o sítio = место # точка, заведение | Conheço um *sítio* ótimo para jantar. = Я знаю отличное место для ужина.
+a distância = расстояние | A *distância* é de dois quilómetros. = Расстояние два километра.
+o lado = сторона; бок | Do outro *lado* do rio há um jardim. = На другой стороне реки есть сад.
+atravessar = переходить; пересекать | *Atravessa* a praça e vira à direita. = Перейди площадь и поверни направо.
+virar = поворачивать; переворачивать | *Vire* à esquerda no semáforo. = Поверните налево на светофоре.
+
+@@ Покупки и услуги
+
+### Às compras | Покупки | 🛍️ | u23
+o preço = цена | O *preço* está na etiqueta. = Цена на этикетке.
+o troco = сдача | Pode ficar com o *troco*. = Сдачи не надо.
+o recibo = квитанция; кассовый чек | Precisa de *recibo*? = Вам нужен чек?
+a promoção = акция; повышение в должности | Este vinho está em *promoção*. = Это вино по акции.
+os saldos = распродажа | Os *saldos* começam em janeiro. = Распродажа начинается в январе.
+a montra = витрина | Vi um vestido lindo na *montra*. = Я видела в витрине чудесное платье.
+o vendedor / a vendedora = продавец | A *vendedora* foi muito simpática. = Продавщица была очень приветлива.
+vender = продавать | Eles *vendem* fruta na rua. = Они продают фрукты на улице.
+escolher = выбирать | Não sei qual *escolher*. = Не знаю, какой выбрать.
+a escolha = выбор | Foi uma boa *escolha*. = Это был хороший выбор.
+trocar = обменять; поменять на другое | Queria *trocar* esta camisola. = Я хотел бы обменять этот свитер.
+devolver = вернуть | Posso *devolver* se não servir? = Можно вернуть, если не подойдёт?
+a garantia = гарантия | O telemóvel ainda tem *garantia*. = Телефон ещё на гарантии.
+a marca = марка; бренд | Que *marca* é esta? = Какая это марка?
+a qualidade = качество | A *qualidade* é boa para o preço. = За такую цену качество хорошее.
+grátis = бесплатно | A entrada é *grátis* ao domingo. = По воскресеньям вход бесплатный.
+o cesto = корзина | Deixa o *cesto* ao pé da caixa. = Оставь корзину у кассы.
+o carrinho = тележка; коляска | Preciso de uma moeda para o *carrinho*. = Мне нужна монетка для тележки.
+o provador = примерочная | O *provador* fica ao fundo. = Примерочная в глубине зала.
+encomendar = заказать (с доставкой) | *Encomendei* os livros pela internet. = Я заказал книги по интернету.
+a entrega = доставка | A *entrega* demora três dias. = Доставка занимает три дня.
+embrulhar = завернуть | Pode *embrulhar*? É para oferecer. = Можете завернуть? Это в подарок.
+esgotado / esgotada = распроданный | O seu tamanho está *esgotado*. = Вашего размера нет, всё распродано.
+em segunda mão = подержанный; с рук | Comprei a bicicleta *em segunda mão*. = Я купил велосипед с рук.
+
+### O dinheiro | Деньги и налоги | 💶 | u22
+a moeda = монета; валюта | Só tenho *moedas*. = У меня только монеты.
+o multibanco = банкомат | Há um *multibanco* na esquina. = На углу есть банкомат.
+o saldo = остаток на счёте | Quero ver o *saldo* da conta. = Хочу посмотреть остаток на счёте.
+depositar = положить на счёт | Vou *depositar* este dinheiro. = Я положу эти деньги на счёт.
+pagar = платить | Posso *pagar* com cartão? = Можно заплатить картой?
+o pagamento = оплата; платёж | O *pagamento* é feito no fim do mês. = Оплата производится в конце месяца.
+a prestação = платёж по рассрочке | Pago o carro em *prestações*. = Я плачу за машину в рассрочку.
+o empréstimo = кредит; заём | Pedimos um *empréstimo* ao banco. = Мы взяли кредит в банке.
+os juros = проценты (по кредиту) | Os *juros* estão muito altos. = Проценты очень высокие.
+a dívida = долг | Já paguei todas as *dívidas*. = Я уже выплатил все долги.
+dever = быть должным (деньги) | Quanto te *devo*? = Сколько я тебе должен?
+a despesa = расход | Este mês tivemos muitas *despesas*. = В этом месяце у нас было много расходов.
+o orçamento = смета; бюджет | Pode fazer-me um *orçamento*? = Можете составить мне смету?
+a poupança = сбережения | Tenho uma *poupança* para a casa. = У меня есть сбережения на дом.
+o imposto = налог | Pago *impostos* em Portugal. = Я плачу налоги в Португалии.
+o rendimento = доход | O meu *rendimento* vem de fora. = Мой доход идёт из-за границы.
+a declaração = декларация; справка | Entrego a *declaração* de IRS em abril. = Я подаю налоговую декларацию в апреле.
+o reembolso = возврат денег | Ainda não recebi o *reembolso*. = Я ещё не получил возврат.
+o valor = сумма; ценность | O *valor* total é de cem euros. = Общая сумма сто евро.
+a taxa = сбор; ставка | Há uma *taxa* de dois euros por noite. = Есть сбор два евро за ночь.
+o contabilista / a contabilista = бухгалтер | O meu *contabilista* trata de tudo. = Мой бухгалтер всем занимается.
+rico / rica = богатый | Não sou *rico*, mas vivo bem. = Я небогат, но живу хорошо.
+pobre = бедный | Era uma família *pobre*. = Это была бедная семья.
+investir = инвестировать; вкладывать | Queremos *investir* numa casa velha. = Мы хотим вложиться в старый дом.
+
+### A burocracia | Бюрократия | 🗂️ | u21
+o documento = документ | Falta um *documento*. = Не хватает одного документа.
+o funcionário / a funcionária = сотрудник; госслужащий | O *funcionário* pediu mais papéis. = Служащий попросил ещё бумаг.
+o balcão = стойка; окно обслуживания | Dirija-se ao *balcão* quatro. = Подойдите к окну четыре.
+o atendimento = приём (посетителей); обслуживание | O *atendimento* é só com marcação. = Приём только по записи.
+a marcação = запись (на приём) | Tem *marcação*? = Вы записаны?
+o visto = виза | O meu *visto* acaba em março. = Моя виза заканчивается в марте.
+renovar = продлевать; обновлять | Tenho de *renovar* o cartão. = Мне нужно продлить карту.
+caducar = терять силу (о документе) | O passaporte *caducou* no mês passado. = Срок паспорта истёк в прошлом месяце.
+válido / válida = действительный | Este documento é *válido* por cinco anos. = Этот документ действителен пять лет.
+obrigatório / obrigatória = обязательный | O seguro é *obrigatório*. = Страховка обязательна.
+proibido / proibida = запрещённый | É *proibido* fumar aqui. = Здесь запрещено курить.
+a assinatura = подпись; подписка | Falta a sua *assinatura*. = Не хватает вашей подписи.
+o comprovativo = подтверждение (документ) | Traga um *comprovativo* de morada. = Принесите подтверждение адреса.
+a certidão = свидетельство; выписка (из реестра) | Pedi a *certidão* de nascimento. = Я запросил свидетельство о рождении.
+a nacionalidade = гражданство | Ele já tem *nacionalidade* portuguesa. = У него уже есть португальское гражданство.
+o advogado / a advogada = адвокат; юрист | A *advogada* ajudou-me com o contrato. = Юрист помогла мне с договором.
+a lei = закон | A *lei* mudou este ano. = В этом году закон изменился.
+a regra = правило | As *regras* são iguais para todos. = Правила одинаковы для всех.
+o direito = право | Tem *direito* a tradutor. = Вы имеете право на переводчика.
+o dever = обязанность; долг (моральный) | Votar é um *dever*. = Голосовать — это долг.
+o processo = дело; процесс | O seu *processo* está em análise. = Ваше дело на рассмотрении.
+demorar = занимать время; задерживаться | Isto *demora* muito? = Это надолго?
+o pedido de residência = заявление на ВНЖ | Entreguei o *pedido de residência* online. = Я подал заявление на ВНЖ онлайн.
+a fotocópia = ксерокопия | Preciso de uma *fotocópia* do passaporte. = Мне нужна ксерокопия паспорта.
+
+### As profissões | Профессии | 👷 | u33
+a profissão = профессия | Qual é a sua *profissão*? = Кто вы по профессии?
+o professor / a professora = преподаватель; учитель | A *professora* de português é de Braga. = Преподавательница португальского из Браги.
+o engenheiro / a engenheira = инженер | O meu irmão é *engenheiro*. = Мой брат инженер.
+o arquiteto / a arquiteta = архитектор | Precisamos de um *arquiteto* para as obras. = Для ремонта нам нужен архитектор.
+o programador / a programadora = программист | Há muitos *programadores* em Lisboa. = В Лиссабоне много программистов.
+o cozinheiro / a cozinheira = повар | O *cozinheiro* é italiano. = Повар итальянец.
+o padeiro / a padeira = пекарь | O *padeiro* levanta-se às três. = Пекарь встаёт в три.
+o cabeleireiro / a cabeleireira = парикмахер | Vou ao *cabeleireiro* na sexta. = В пятницу я иду к парикмахеру.
+o polícia / a polícia = полицейский | Um *polícia* ajudou-me a encontrar a rua. = Полицейский помог мне найти улицу.
+o bombeiro / a bombeira = пожарный | Os *bombeiros* chegaram depressa. = Пожарные приехали быстро.
+o jornalista / a jornalista = журналист | Ela é *jornalista* na rádio. = Она журналист на радио.
+o escritor / a escritora = писатель | Saramago foi um grande *escritor*. = Сарамагу был великим писателем.
+o ator / a atriz = актёр; актриса | O *ator* esqueceu-se do texto. = Актёр забыл текст.
+o músico = музыкант | O *músico* toca no metro. = Музыкант играет в метро.
+o cientista / a cientista = учёный | Os *cientistas* estudam o mar. = Учёные изучают море.
+o tradutor / a tradutora = переводчик | Trabalho como *tradutora*. = Я работаю переводчиком.
+o agricultor / a agricultora = фермер | O *agricultor* vende azeite. = Фермер продаёт оливковое масло.
+o pescador / a pescadora = рыбак | Os *pescadores* saem de madrugada. = Рыбаки выходят в море до рассвета.
+o pedreiro = строитель; каменщик | O *pedreiro* vem arranjar a parede. = Строитель придёт чинить стену.
+o mecânico / a mecânica = механик | O *mecânico* disse que é o motor. = Механик сказал, что дело в моторе.
+o empresário / a empresária = предприниматель | Ele é *empresário* e viaja muito. = Он предприниматель и много ездит.
+o dono / a dona = владелец; хозяин | A *dona* do café conhece toda a gente. = Хозяйка кафе знает всех.
+o soldado = солдат | O meu avô foi *soldado* em Angola. = Мой дед был солдатом в Анголе.
+o estudante / a estudante = студент | Há desconto para *estudantes*? = Есть скидка для студентов?

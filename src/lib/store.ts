@@ -2,10 +2,10 @@ import { get, set, del } from 'idb-keyval';
 import { useEffect, useState } from 'preact/hooks';
 import { emptyState, mergeState, validState } from '../../shared/merge.js';
 import { dueCards, isLearned, rate, startOfDay } from './srs';
-import { course, unitById, units } from './course';
+import { course, packs, unitById, units } from './course';
 import { normalize } from './text';
-import { KINDS, lessonId, storyId } from './lesson';
-import type { DayStats, LessonKind, Own, Progress, Settings, Story, Unit } from './types';
+import { KINDS, lessonId, partId, PARTS, storyId } from './lesson';
+import type { DayStats, LessonKind, Own, Pack, Progress, Settings, Story, Talk, Unit } from './types';
 
 export type Account = { id: string; name: string };
 export type SyncStatus = 'off' | 'ok' | 'busy' | 'offline' | 'login';
@@ -136,6 +136,17 @@ export const learnedCount = (p: Progress) => Object.entries(p.cards).filter(([id
 export const metCount = (p: Progress) => Object.keys(p.cards).filter((id) => id.startsWith('w:')).length;
 export const storyOpen = (p: Progress, s: Story) => unitDone(p, unitById.get(s.after)!) || !!p.lessons[storyId(s)];
 export const storyRead = (p: Progress, s: Story) => !!p.lessons[storyId(s)];
+/** Сколько частей набора пройдено, из трёх. */
+export const packDone = (p: Progress, k: Pack) => PARTS.filter((i) => p.lessons[partId(k, i)]).length;
+export const nextPart = (p: Progress, k: Pack) => PARTS.find((i) => !p.lessons[partId(k, i)]);
+export const reached = (p: Progress, unit: string) => unitDone(p, unitById.get(unit)!);
+/** Наборы, которые сейчас по силам: сначала начатые, потом самые ранние. */
+export const packsNow = (p: Progress, n: number) => {
+  const left = packs.filter((k) => packDone(p, k) < 3), order = new Map(units.map((u, i) => [u.id, i]));
+  const open = left.filter((k) => packDone(p, k) > 0 || reached(p, k.after)).sort((a, b) => packDone(p, b) - packDone(p, a) || order.get(a.after)! - order.get(b.after)!);
+  return open.slice(0, n);
+};
+export const talkDone = (p: Progress, t: Talk) => !!p.lessons[t.id];
 export const dueCount = (p: Progress) => dueCards(p).length;
 
 // ——— свои слова ———
@@ -143,7 +154,12 @@ export const ownWords = (p: Progress): (Own & { id: string })[] =>
   Object.entries(p.own).filter(([, o]) => !o.del).map(([id, o]) => ({ ...o, id })).sort((a, b) => b.t - a.t);
 export const findOwn = (p: Progress, pt: string) => ownWords(p).find((o) => normalize(o.pt) === normalize(pt));
 export const OWN_LIMIT = { pt: 120, ru: 200 };
-/** Слово сразу попадает в повторение: сегодня его ещё помнишь, завтра уже нет. Возвращает false, если такое уже есть. */
+/** Слово сразу попадает в повторение: сегодня его ещё помнишь, завтра уже нет. */
+export function learnWord(id: string) {
+  const now = Date.now();
+  if (!progress.cards[id]) update({ cards: { ...progress.cards, [id]: { ...rate(undefined, 1, now), due: startOfDay(now) } } });
+}
+/** Своё слово. Возвращает false, если такое уже есть. */
 export function addOwn(pt: string, ru: string, ctx?: string): boolean {
   pt = pt.trim().replace(/\s+/g, ' ').slice(0, OWN_LIMIT.pt);
   ru = ru.trim().replace(/\s+/g, ' ').slice(0, OWN_LIMIT.ru);
@@ -171,12 +187,16 @@ export const ACHIEVEMENTS: { id: string; icon: string; title: string; about: str
   { id: 'w100', icon: '🌿', title: 'Cem palavras', about: 'Прочно запомнить 100 слов', test: (p) => learnedCount(p) >= 100 },
   { id: 'w300', icon: '🌳', title: 'Sobreiro', about: 'Прочно запомнить 300 слов', test: (p) => learnedCount(p) >= 300 },
   { id: 'w500', icon: '🍾', title: 'Cortiça', about: 'Прочно запомнить 500 слов', test: (p) => learnedCount(p) >= 500 },
+  { id: 'w1000', icon: '🚢', title: 'Mil palavras', about: 'Прочно запомнить 1000 слов', test: (p) => learnedCount(p) >= 1000 },
+  { id: 'pack1', icon: '🧺', title: 'Cesto cheio', about: 'Пройти целиком набор слов', test: (p) => packs.some((k) => packDone(p, k) === 3) },
+  { id: 'pack15', icon: '🗃️', title: 'Quinze gavetas', about: 'Пройти 15 наборов слов', test: (p) => packs.filter((k) => packDone(p, k) === 3).length >= 15 },
+  { id: 'talk5', icon: '🗣️', title: 'Sem guião', about: 'Рассказать на время пять разных историй', test: (p) => course.talks.filter((t) => talkDone(p, t)).length >= 5 },
   { id: 'perfect', icon: '💎', title: 'Sem erros', about: 'Пройти урок без единой ошибки', test: (p) => totals(p).perfect >= 1 },
   { id: 'perfect10', icon: '👑', title: 'Dez perfeitos', about: 'Десять уроков без ошибок', test: (p) => totals(p).perfect >= 10 },
   { id: 'rev200', icon: '🧠', title: 'Boa memória', about: 'Повторить 200 карточек', test: (p) => totals(p).reviews >= 200 },
   { id: 'speak50', icon: '🎙️', title: 'Sem vergonha', about: 'Произнести вслух 50 фраз', test: (p) => totals(p).speak >= 50 },
-  { id: 'read1', icon: '📖', title: 'Primeira página', about: 'Прочитать первую главу истории', test: (p) => course.stories.some((s) => storyRead(p, s)) },
-  { id: 'readall', icon: '📚', title: 'Até ao fim', about: 'Дочитать историю про Фаду до конца', test: (p) => course.stories.every((s) => storyRead(p, s)) },
+  { id: 'read1', icon: '📖', title: 'Primeira página', about: 'Прочитать первую главу или рассказ', test: (p) => course.stories.some((s) => storyRead(p, s)) },
+  { id: 'readall', icon: '📚', title: 'Até ao fim', about: 'Дочитать историю про Фаду до конца', test: (p) => course.stories.filter((s) => !s.packs).every((s) => storyRead(p, s)) },
   { id: 'verbs50', icon: '⚙️', title: 'Verbos em dia', about: 'Прочно запомнить 50 глагольных форм', test: (p) => Object.entries(p.cards).filter(([id, c]) => id.startsWith('v:') && isLearned(c)).length >= 50 },
   { id: 'hour', icon: '⏳', title: 'Dez horas', about: 'Провести в занятиях 10 часов', test: (p) => totals(p).ms >= 36e6 },
   // Номер с приставкой: s3 уже занят серией в три дня.

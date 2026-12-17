@@ -1,15 +1,17 @@
 import { Fragment } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { audioReady, deviceVoice, downloadAudio, play, fx } from '../lib/audio';
-import { course, stageOf, unitIndex, units } from '../lib/course';
+import { course, packs, stageOf, unitIndex, units, wordById } from '../lib/course';
 import { KINDS, lessonId, plain, ruOf, shuffle } from '../lib/lesson';
+import { Packs, PackWord } from './packs';
+import { Talks } from './talk';
 import { dueCards, strength, weakCards } from '../lib/srs';
 import {
   ACHIEVEMENTS, ApiError, changeHearts, dayKey, dayStats, dueCount, exportFile, hasServer, hearts, importFile, isDone, learnedCount, metCount,
-  nextLesson, ownWords, resetProgress, setSettings, signIn, signOut, storyOpen, storyRead, streak, syncNow, totals, unitDone, useStore,
+  nextLesson, nextPart, ownWords, packDone, packsNow, resetProgress, setSettings, signIn, signOut, storyOpen, storyRead, streak, syncNow, totals, unitDone, useStore,
 } from '../lib/store';
 import { canRecognize, isIOS, standalone } from '../lib/speech';
-import type { LessonKind, Progress, SoundSet, Stage, Story, Unit } from '../lib/types';
+import type { LessonKind, Pack, Progress, SoundSet, Stage, Story, Unit } from '../lib/types';
 import { Flame, Galo, Heart, Icon, Ring, Tile } from './art';
 import { days, Dialog, plural, Say, Strength, TipBody, toast, wordsN } from './common';
 import { DialoguePlayer } from './exercises';
@@ -22,7 +24,7 @@ const REVIEW_SIZE = 20;
 const reviewSession = (p: Progress): Session => ({ mode: 'review', ids: dueCards(p).slice(0, REVIEW_SIZE) });
 
 // ——— Путь ———
-export function Home({ start, go }: { start: Start; go: (tab: string) => void }) {
+export function Home({ start, go, openPack }: { start: Start; go: (tab: string) => void; openPack: (k: Pack) => void }) {
   const { p } = useStore();
   const nx = nextLesson(p);
   const [open, setOpen] = useState<string | null>(null);
@@ -30,6 +32,7 @@ export function Home({ start, go }: { start: Start; go: (tab: string) => void })
   const [test, setTest] = useState<Stage | null>(null);
   const [empty, setEmpty] = useState(false);
   const due = dueCount(p), today = dayStats(p, dayKey()), h = hearts(p);
+  const set = nx ? undefined : packsNow(p, 1)[0], part = set && nextPart(p, set);
   const goalMet = today.ms >= p.settings.goalMin * 60000;
 
   const lesson = (unit: Unit, kind: LessonKind) => {
@@ -46,12 +49,13 @@ export function Home({ start, go }: { start: Start; go: (tab: string) => void })
         <ol class="plan">
           <li class={due === 0 && today.reviews > 0 ? 'done' : ''}>{due > 0 ? `Повторить ${due} ${plural(due, 'карточку', 'карточки', 'карточек')}` : today.reviews > 0 ? 'Повторение на сегодня сделано' : 'Повторять пока нечего'}</li>
           {today.lessons > 0 && <li class="done">{`Пройдено сегодня: ${today.lessons} ${plural(today.lessons, 'урок', 'урока', 'уроков')}`}</li>}
-          <li>{nx ? <>{today.lessons > 0 ? 'Дальше:' : 'Урок:'} <span lang="pt-PT">{nx.unit.title}</span>, {KINDS.find((k) => k.kind === nx.kind)!.title.toLowerCase()}</> : 'Новых уроков нет'}</li>
+          <li>{nx ? <>{today.lessons > 0 ? 'Дальше:' : 'Урок:'} <span lang="pt-PT">{nx.unit.title}</span>, {KINDS.find((k) => k.kind === nx.kind)!.title.toLowerCase()}</> : set ? <>Набор слов: {set.ru.toLowerCase()}</> : 'Новых уроков нет'}</li>
         </ol>
         <div class="row wrap">
           {due >= 5 ? <><button type="button" class="btn sun" onClick={() => start(reviewSession(p))}>Повторить</button>{nx && <button type="button" class="btn onblue" onClick={() => lesson(nx.unit, nx.kind)}>Сразу к уроку</button>}</>
             : nx ? <button type="button" class="btn sun" onClick={() => lesson(nx.unit, nx.kind)}>Начать урок</button>
-              : <button type="button" class="btn sun" onClick={() => go('practice')}>К практике</button>}
+              : set && part !== undefined ? <button type="button" class="btn sun" onClick={() => start({ mode: 'pack', pack: set, part })}>Учить набор</button>
+                : <button type="button" class="btn sun" onClick={() => go('practice')}>К практике</button>}
         </div>
       </div>
       <Galo size={116} mood={today.lessons + today.reviews > 0 ? 'happy' : 'ok'} />
@@ -66,7 +70,8 @@ export function Home({ start, go }: { start: Start; go: (tab: string) => void })
         {s.units.map((u) => {
           const opened = isOpen(p, u), finished = unitDone(p, u), current = nx?.unit === u;
           const wide = current || open === u.id;
-          const tale = course.stories.find((x) => x.after === u.id);
+          const tale = course.stories.find((x) => !x.packs && x.after === u.id);
+          const extra = finished ? packs.filter((k) => k.after === u.id) : [];
           return <Fragment key={u.id}><article id={u.id} class={`unit ${wide ? 'wide' : ''} ${opened ? '' : 'locked'} ${current ? 'current' : ''}`}>
             <button type="button" class="unit-head" aria-expanded={wide} onClick={() => setOpen(open === u.id ? null : u.id)}>
               <span class="unit-icon" aria-hidden="true">{u.icon}</span>
@@ -82,6 +87,7 @@ export function Home({ start, go }: { start: Start; go: (tab: string) => void })
               </button>;
             })}</div>
           </article>
+          {extra.length > 0 && <div class="pack-chips" role="group" aria-label={`Наборы слов к теме «${u.ru}»`}>{extra.map((k) => <button type="button" key={k.id} class={packDone(p, k) === 3 ? 'done' : ''} onClick={() => openPack(k)}><span aria-hidden="true">{packDone(p, k) === 3 ? '✓' : k.icon}</span> {k.ru}</button>)}</div>}
           {tale && <StoryRow story={tale} p={p} start={start} card />}</Fragment>;
         })}
       </section>;
@@ -101,11 +107,11 @@ export function Home({ start, go }: { start: Start; go: (tab: string) => void })
 }
 /** Глава истории: в «Пути» она стоит после своей темы, в «Практике» собрана в список. */
 function StoryRow({ story, p, start, card }: { story: Story; p: Progress; start: Start; card?: boolean }) {
-  const open = storyOpen(p, story), read = storyRead(p, story), n = course.stories.indexOf(story) + 1;
+  const open = storyOpen(p, story), read = storyRead(p, story), n = course.stories.indexOf(story) + 1, what = story.packs ? 'Рассказ' : 'Глава';
   const after = units.find((u) => u.id === story.after)!;
-  return <button type="button" class={`story-row ${card ? 'card' : ''} ${open ? '' : 'locked'}`} onClick={() => (open ? start({ mode: 'story', story }) : toast(`Глава откроется после темы «${after.ru}»`))}>
+  return <button type="button" class={`story-row ${card ? 'card' : ''} ${open ? '' : 'locked'}`} onClick={() => (open ? start({ mode: 'story', story }) : toast(`${what} откроется после темы «${after.ru}»`))}>
     <span class="unit-icon" aria-hidden="true">{story.icon}</span>
-    <span class="unit-name"><b lang="pt-PT">{story.title}</b><span>История, глава {n}. {story.ru}</span></span>
+    <span class="unit-name"><b lang="pt-PT">{story.title}</b><span>{story.packs ? story.ru : `История, глава ${n}. ${story.ru}`}</span></span>
     {read ? <span class="badge" aria-label="Прочитано"><Icon name="check" size={16} /></span> : open ? <Icon name="book" size={20} /> : <Icon name="lock" size={18} />}
   </button>;
 }
@@ -124,17 +130,19 @@ function TopBar({ p, go }: { p: Progress; go: (tab: string) => void }) {
 }
 
 // ——— Практика ———
-export function Practice({ start }: { start: Start }) {
+export function Practice({ start, pack, setPack }: { start: Start; pack: Pack | null; setPack: (k: Pack | null) => void }) {
   const { p } = useStore();
   const [sounds, setSounds] = useState<SoundSet | null>(null);
   const [talk, setTalk] = useState<Unit | null>(null);
-  const [view, setView] = useState<'verbs' | 'own' | null>(null);
+  const [view, setView] = useState<'verbs' | 'own' | 'packs' | 'talks' | null>(pack ? 'packs' : null);
   useEffect(() => scrollTo(0, 0), [view, talk, sounds]);
   const due = dueCount(p), met = metCount(p), own = ownWords(p).length;
   const heard = units.filter((u) => isDone(p, u, 'dialogue'));
   const none = met === 0;
   if (sounds) return <SoundGame set={sounds} onExit={() => setSounds(null)} />;
   if (view === 'verbs') return <VerbTrainer start={start} onExit={() => setView(null)} />;
+  if (view === 'packs') return <Packs start={start} pack={pack} setPack={setPack} onExit={() => setView(null)} />;
+  if (view === 'talks') return <Talks start={start} onExit={() => setView(null)} />;
   if (view === 'own') return <OwnWords start={start} onExit={() => setView(null)} />;
   if (talk) return <div class="page"><button type="button" class="back" onClick={() => setTalk(null)}><Icon name="back" /> Практика</button><h1>{talk.dialogue.title}</h1>
     <section class="block"><h3>Сыграть роль</h3><p>Три круга с тем же диалогом, и с каждым подсказок меньше. За кого говоришь?</p>
@@ -143,15 +151,19 @@ export function Practice({ start }: { start: Start }) {
   const cards: { title: string; text: string; icon: string; off?: boolean; run: () => void }[] = [
     { title: 'Повторение', text: due ? `Ждут ${due} ${plural(due, 'карточка', 'карточки', 'карточек')}` : 'Всё повторено. Новые карточки появятся позже', icon: 'practice', off: !due, run: () => start(reviewSession(p)) },
     { title: 'Слабые слова', text: '12 карточек, которые держатся хуже всего', icon: 'star', off: none, run: () => start({ mode: 'review', ids: weakCards(p, 12) }) },
+    { title: 'Слова по темам', text: `Встречались ${met} из ${wordById.size}`, icon: 'words1', run: () => setView('packs') },
     { title: 'Глаголы', text: 'Спряжения в разных временах вперемешку', icon: 'grammar', run: () => setView('verbs') },
     { title: 'Мои слова', text: own ? `${wordsN(own)} из твоей жизни` : 'Запиши то, что встретилось на улице', icon: 'words2', run: () => setView('own') },
     { title: 'Речь', text: canRecognize() ? '10 фраз вслух, приложение слушает' : '10 фраз вслух, сравниваешь себя с образцом', icon: 'mic', run: () => start({ mode: 'speaking' }) },
+    { title: 'Рассказ на время', text: 'Одна тема, три круга, каждый короче', icon: 'dialogue', run: () => setView('talks') },
     { title: 'На скорость', text: 'Сколько слов узнаешь за минуту', icon: 'final', off: none, run: () => start({ mode: 'speed' }) },
   ];
   return <div class="page"><h1>Практика</h1>
     <div class="cards">{cards.map((c) => <button type="button" key={c.title} class="card-btn" disabled={c.off} onClick={c.run}><Icon name={c.icon} size={26} /><b>{c.title}</b><span>{c.text}</span></button>)}</div>
     <h2>История про петуха</h2><p class="muted">Нина приехала в Лиссабон, а в её доме живёт петух. Десять коротких глав, каждая чуть сложнее.</p>
-    <div class="list">{course.stories.map((s) => <StoryRow key={s.id} story={s} p={p} start={start} />)}</div>
+    <div class="list">{course.stories.filter((s) => !s.packs).map((s) => <StoryRow key={s.id} story={s} p={p} start={start} />)}</div>
+    <h2>Короткие рассказы</h2><p class="muted">Слова из наборов встречаются здесь снова, уже в живом тексте.</p>
+    <div class="list">{course.stories.filter((s) => s.packs).map((s) => <StoryRow key={s.id} story={s} p={p} start={start} />)}</div>
     <h2>Диалоги</h2>
     {heard.length ? <><p class="muted">Переслушай или сыграй одну из ролей.</p><div class="list">{heard.map((u) => <button type="button" key={u.id} onClick={() => setTalk(u)}><b>{u.dialogue.title}</b><span lang="pt-PT">{u.title}</span></button>)}</div></>
       : <p class="muted">Здесь появятся пройденные диалоги. В них можно сыграть одну из ролей.</p>}
@@ -203,9 +215,20 @@ export function Reference() {
       return w.length > 0 && <section key={u.id}><h3><span lang="pt-PT">{u.title}</span> <small class="muted">{u.ru}</small></h3>
         <ul class="words">{w.map((x) => { const s = strength(p.cards[x.id]); return <li key={x.id}><Say text={x.pt[0]} /><span class="w"><b lang="pt-PT">{x.pt.join(' / ')}</b><span>{ruOf(x)}{x.note ? ` (${x.note})` : ''}</span></span><Strength n={s} /></li>; })}</ul></section>;
     })}
+    {tab === 'words' && packs.map((k) => {
+      if (!find) return <PackDetails key={k.id} pack={k} />;
+      const w = k.words.filter((x) => hit(...x.pt, ...x.ru));
+      return w.length > 0 && <section key={k.id}><h3><span lang="pt-PT">{k.title}</span> <small class="muted">{k.ru}</small></h3><ul class="words">{w.map((x) => <PackWord key={x.id} word={x} />)}</ul></section>;
+    })}
     {tab === 'verbs' && <VerbList q={q} />}
     {tab === 'method' && <Method />}
   </div>;
+}
+
+/** Наборы длинные, поэтому их слова рисуем, только когда набор открыли. */
+function PackDetails({ pack }: { pack: Pack }) {
+  const [open, setOpen] = useState(false);
+  return <details class="pack-details" onToggle={(e) => setOpen((e.target as HTMLDetailsElement).open)}><summary><b>{pack.icon} {pack.ru}</b><small lang="pt-PT">{pack.title}</small></summary>{open && <ul class="words">{pack.words.map((w) => <PackWord key={w.id} word={w} />)}</ul>}</details>;
 }
 
 const A = ({ href, children }: { href: string; children: string }) => <a href={href} target="_blank" rel="noreferrer">{children}</a>;
@@ -223,8 +246,10 @@ function Method() {
     <p>После ошибки видно, какое слово не совпало и почему. В двухмесячном исследовании такое объяснение чаще давало больше, чем пометка «верно или неверно», но на сложную устную речь это не перешло. Если приложение не уверено в причине, оно промолчит. <A href="https://lirias.kuleuven.be/retrieve/566455">Диссертация F. Cornillie</A></p>
     <h3>Истории</h3>
     <p>Из чтения и слушания слова запоминаются сами, но понемногу: в среднем 13–17% незнакомых. Поэтому слово из истории можно отправить в повторение. <A href="https://www.cambridge.org/core/product/E38E3468FD2090B1FA3051051DE8E70C">Webb, Uchihara, Yanagisawa, 2023</A></p>
-    <h3>Одна роль три раза</h3>
-    <p>Повторять один и тот же рассказ всё быстрее полезно для беглости, а точность растёт, если ошибки ещё и разбирают. Исследование небольшое, 36 человек. <A href="https://discovery.ucl.ac.uk/10128571/1/LTR2021.pdf">Tran, Saito, 2021</A></p>
+    <h3>Две тысячи слов</h3>
+    <p>В темах и наборах вместе {wordById.size} слов. В английском 2000–3000 семей слов покрывают около 95% обычной речи, а для 98% нужно уже 6000–7000. Для португальского такой оценки мы не нашли. Слова отбирали по темам из жизни и сверяли с частотным списком португальских субтитров. <A href="https://www.cambridge.org/core/product/1D217A56A2E0056E67802A6A8360FDDE/core-reader">Schmitt и коллеги, 2017</A></p>
+    <h3>Одно и то же три раза</h3>
+    <p>Роль в диалоге и рассказ на время повторяются трижды. Повторять один и тот же рассказ всё быстрее полезно для беглости, а точность растёт, если ошибки ещё и разбирают. Исследование небольшое, 36 человек. <A href="https://discovery.ucl.ac.uk/10128571/1/LTR2021.pdf">Tran, Saito, 2021</A></p>
     <h3>Четыре части занятия</h3>
     <p>Пол Нейшн советует делить время поровну: понимать, говорить и писать, разбирать язык, тренировать беглость. Отсюда шесть уроков темы: два на слова, потом грамматика, фразы, диалог и беглость. <A href="https://core.ac.uk/download/357330216.pdf">The Four Strands</A></p>
     <h3>Порядок грамматики</h3>
@@ -311,7 +336,7 @@ function Offline() {
   };
   const full = st.have >= st.all;
   return <section class="block"><h3>Занятия без интернета</h3>
-    <p>{full ? 'Весь звук уже на устройстве.' : 'Уроки работают и без сети, а звук лучше скачать заранее: около 32 МБ.'}</p>
+    <p>{full ? 'Весь звук уже на устройстве.' : 'Уроки работают и без сети, а звук лучше скачать заранее: около 68 МБ. Сначала скачается курс, потом наборы слов. Остановить можно в любой момент.'}</p>
     {!full && <><div class="bar"><i style={{ width: `${(st.have / st.all) * 100}%` }} /></div><button type="button" class="btn small" onClick={() => (busy ? busy.abort() : void run())}>{busy ? `Остановить (${Math.round((st.have / st.all) * 100)}%)` : <><Icon name="down" size={18} /> Скачать звук</>}</button></>}
   </section>;
 }

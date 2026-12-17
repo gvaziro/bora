@@ -13,4 +13,4 @@ export function audioKey(text) {
 }
 
 /** Слово из текста без знаков препинания: ключ для перевода по касанию. */
-export const wordKey = (w) => w.toLowerCase().replace(/[«»".,!?…:;]/g, '');
+export const wordKey = (w) => w.toLowerCase().replace(/[«»"“”.,!?…:;]/g, '');

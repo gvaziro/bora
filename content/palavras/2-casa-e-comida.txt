@@ -1,0 +1,263 @@
+@@ Дом
+
+### Os móveis | Мебель | 🛋️ | u12
+o móvel = предмет мебели | Este *móvel* é demasiado grande para a sala. = Эта мебель слишком большая для гостиной.
+a mesa = стол | A *mesa* da cozinha é pequena. = Кухонный стол маленький.
+a cadeira = стул | Precisamos de mais duas *cadeiras*. = Нам нужно ещё два стула.
+a cama = кровать | Ainda estás na *cama*? = Ты ещё в кровати?
+o sofá = диван | O gato dorme no *sofá*. = Кот спит на диване.
+o armário = шкаф | O casaco está no *armário*. = Куртка в шкафу.
+a estante = стеллаж; книжный шкаф | Comprei uma *estante* para os livros. = Я купил стеллаж для книг.
+a prateleira = полка | O mel está na *prateleira* de cima. = Мёд на верхней полке.
+a gaveta = ящик (в мебели) | As meias estão na primeira *gaveta*. = Носки в первом ящике.
+o candeeiro = лампа; светильник | Liga o *candeeiro*, está escuro. = Включи лампу, темно.
+o espelho = зеркало | Há um *espelho* grande no corredor. = В коридоре есть большое зеркало.
+o tapete = ковёр | O cão deitou-se no *tapete*. = Собака легла на ковёр.
+a cortina = штора | Fecha as *cortinas*, por favor. = Закрой шторы, пожалуйста.
+a almofada = подушка | Durmo com duas *almofadas*. = Я сплю на двух подушках.
+o cobertor = одеяло | Está frio, vou buscar um *cobertor*. = Холодно, принесу одеяло.
+o lençol = простыня | Mudei os *lençóis* hoje. = Я сегодня поменял простыни.
+a parede = стена | A *parede* do quarto é branca. = Стена в спальне белая.
+o chão = пол | Cuidado, o *chão* está molhado. = Осторожно, пол мокрый.
+o teto = потолок | Há uma mancha no *teto*. = На потолке пятно.
+a janela = окно | Abre a *janela*, está calor. = Открой окно, жарко.
+a porta = дверь | Quem está à *porta*? = Кто там у двери?
+a escada = лестница | Moro no quarto andar e só há *escadas*. = Я живу на пятом этаже, и есть только лестница.
+o corredor = коридор | A casa de banho fica ao fundo do *corredor*. = Туалет в конце коридора.
+o canto = угол (комнаты) | Põe a planta naquele *canto*. = Поставь растение в тот угол.
+
+### A loiça | Посуда и кухня | 🍽️ | u12
+a loiça / a louça = посуда | Quem lava a *loiça* hoje? = Кто сегодня моет посуду?
+o prato = тарелка; блюдо | Os *pratos* estão na mesa. = Тарелки на столе.
+o garfo = вилка | Falta um *garfo*. = Не хватает одной вилки.
+a faca = нож | Esta *faca* não corta nada. = Этот нож совсем не режет.
+a colher = ложка | Uma *colher* de açúcar chega. = Одной ложки сахара хватит.
+a chávena = чашка | Queria uma *chávena* de chá. = Мне, пожалуйста, чашку чая.
+a tigela = миска | Ele come os cereais numa *tigela*. = Он ест хлопья из миски.
+a panela = кастрюля # высокая | A sopa está na *panela*. = Суп в кастрюле.
+o tacho = кастрюля # пошире, с двумя ручками | Pus o arroz no *tacho*. = Я положил рис в кастрюлю.
+a frigideira = сковорода | Aquece o azeite na *frigideira*. = Разогрей масло на сковороде.
+a tampa = крышка | Onde está a *tampa* desta caixa? = Где крышка от этой коробки?
+o fogão = плита | O *fogão* é a gás. = Плита газовая.
+o forno = духовка | O bolo ainda está no *forno*. = Пирог ещё в духовке.
+o micro-ondas = микроволновка | Aqueço o leite no *micro-ondas*. = Я грею молоко в микроволновке.
+a chaleira = чайник (для кипячения) | Liga a *chaleira*, vamos beber chá. = Включи чайник, попьём чаю.
+a torradeira = тостер | A *torradeira* queimou o pão. = Тостер сжёг хлеб.
+a máquina de café = кофемашина | A *máquina de café* do escritório avariou. = Кофемашина в офисе сломалась.
+a máquina de lavar loiça = посудомоечная машина | A *máquina de lavar loiça* está cheia. = Посудомойка полная.
+o lava-loiça = раковина # на кухне | Há pratos sujos no *lava-loiça*. = В раковине грязная посуда.
+o guardanapo = салфетка | Podia trazer mais *guardanapos*? = Можно ещё салфеток?
+o pano = тряпка; полотенце (кухонное) | Limpa a mesa com este *pano*. = Вытри стол этой тряпкой.
+o frasco = банка (стеклянная); флакон | Não consigo abrir este *frasco*. = Я не могу открыть эту банку.
+o saca-rolhas = штопор | Onde está o *saca-rolhas*? = Где штопор?
+a toalha de mesa = скатерть | Ao domingo pomos a *toalha de mesa* bonita. = По воскресеньям мы стелем красивую скатерть.
+
+### As limpezas | Уборка | 🧹 | u30
+a limpeza = уборка; чистота | Ao sábado faço a *limpeza* da casa. = По субботам я убираю дом.
+sujo / suja = грязный | Esta camisa está *suja*. = Эта рубашка грязная.
+limpo / limpa = чистый | O quarto está *limpo* e arrumado. = Комната чистая и прибранная.
+lavar = мыть; стирать | Preciso de *lavar* a roupa branca. = Мне нужно постирать белое бельё.
+secar = сушить; сохнуть | Com este sol, a roupa *seca* depressa. = На таком солнце бельё быстро сохнет.
+varrer = подметать | Vou *varrer* a varanda. = Я подмету балкон.
+aspirar = пылесосить | *Aspiro* a casa duas vezes por semana. = Я пылесошу два раза в неделю.
+o aspirador = пылесос | O gato tem medo do *aspirador*. = Кот боится пылесоса.
+a vassoura = метла; веник | A *vassoura* está atrás da porta. = Веник за дверью.
+o balde = ведро | Enche o *balde* com água quente. = Налей в ведро горячей воды.
+a esponja = губка | Compra *esponjas* para a loiça. = Купи губки для посуды.
+o detergente = моющее средство | O *detergente* da roupa acabou. = Стиральный порошок закончился.
+a lixívia = хлорка; отбеливатель | Não mistures *lixívia* com outros produtos. = Не смешивай хлорку с другими средствами.
+o pó = пыль; порошок | Há muito *pó* em cima do armário. = На шкафу много пыли.
+a nódoa = пятно (на одежде) | Esta *nódoa* de vinho não sai. = Это пятно от вина не отстирывается.
+o lixo = мусор | Podes levar o *lixo*? = Можешь вынести мусор?
+o caixote do lixo = мусорное ведро | O *caixote do lixo* está cheio. = Мусорное ведро полное.
+deitar fora = выбросить | Não *deites fora* essa caixa. = Не выбрасывай эту коробку.
+arrumar = прибирать; раскладывать по местам | *Arruma* o teu quarto antes de sair. = Убери свою комнату перед уходом.
+a confusão = беспорядок; путаница | Que *confusão* nesta sala! = Какой беспорядок в этой комнате!
+a roupa = одежда; бельё | A *roupa* já está seca. = Бельё уже высохло.
+o estendal = сушилка для белья | Põe a toalha no *estendal*. = Повесь полотенце на сушилку.
+passar a ferro = гладить утюгом | Detesto *passar a ferro* camisas. = Терпеть не могу гладить рубашки.
+reciclar = сдавать в переработку | Aqui *reciclamos* o vidro e o papel. = Здесь мы сдаём в переработку стекло и бумагу.
+
+### O banho | Ванная | 🚿 | u29
+o duche = душ | Tomo *duche* de manhã. = Я принимаю душ утром.
+a banheira = ванна | O apartamento tem *banheira*? = В квартире есть ванна?
+tomar banho = мыться; принимать ванну | As crianças já *tomaram banho*. = Дети уже помылись.
+o lavatório = раковина # в ванной | Deixei o anel no *lavatório*. = Я оставил кольцо на раковине.
+a sanita = унитаз | A *sanita* está entupida. = Унитаз засорился.
+o autoclismo = смыв; бачок | O *autoclismo* não funciona. = Смыв не работает.
+o papel higiénico = туалетная бумага | Já não há *papel higiénico*. = Туалетная бумага закончилась.
+o sabonete = мыло | Lava as mãos com *sabonete*. = Помой руки с мылом.
+o champô = шампунь | Este *champô* é para cabelo seco. = Этот шампунь для сухих волос.
+a toalha = полотенце | Há *toalhas* limpas no armário. = В шкафу есть чистые полотенца.
+a escova de dentes = зубная щётка | Esqueci-me da *escova de dentes*. = Я забыл зубную щётку.
+a pasta de dentes = зубная паста | A *pasta de dentes* está a acabar. = Зубная паста заканчивается.
+o pente = расчёска | Tens um *pente*? = У тебя есть расчёска?
+o secador = фен | Há *secador* no quarto do hotel? = В номере есть фен?
+o creme = крем | Ponho *creme* nas mãos todas as noites. = Я каждый вечер мажу руки кремом.
+o protetor solar = солнцезащитный крем | Não te esqueças do *protetor solar*. = Не забудь солнцезащитный крем.
+o perfume = духи | Gosto do teu *perfume*. = Мне нравятся твои духи.
+a maquilhagem = макияж; косметика | Ela quase não usa *maquilhagem*. = Она почти не пользуется косметикой.
+a tesoura = ножницы | Preciso de uma *tesoura*. = Мне нужны ножницы.
+lavar-se = умываться | *Lavo-me* com água fria. = Я умываюсь холодной водой.
+pentear-se = причёсываться | *Penteia-te*, vamos sair. = Причешись, мы выходим.
+fazer a barba = бриться | Ele *faz a barba* dia sim, dia não. = Он бреется через день.
+vestir-se = одеваться | *Veste-te*, já é tarde! = Одевайся, уже поздно!
+despir-se = раздеваться | Pode *despir-se* atrás da cortina. = Можете раздеться за шторкой.
+
+### As obras | Ремонт | 🔨 | u30
+a obra = ремонт; стройка; произведение | Há *obras* no prédio ao lado. = В соседнем доме идёт ремонт.
+a ferramenta = инструмент # для работы | As *ferramentas* estão na garagem. = Инструменты в гараже.
+a garagem = гараж; автосервис | O prédio tem *garagem*. = В доме есть гараж.
+o martelo = молоток | Emprestas-me o *martelo*? = Одолжишь мне молоток?
+o prego = гвоздь; сэндвич с мясом | Falta um *prego* para o quadro. = Не хватает гвоздя для картины.
+o parafuso = шуруп; винт | Este *parafuso* é curto demais. = Этот шуруп слишком короткий.
+a chave de fendas = отвёртка | Preciso de uma *chave de fendas* pequena. = Мне нужна маленькая отвёртка.
+o berbequim = дрель | O vizinho usa o *berbequim* ao domingo! = Сосед сверлит дрелью по воскресеньям!
+o buraco = дыра; яма | Há um *buraco* na parede. = В стене дыра.
+a tinta = краска | Compramos a *tinta* amanhã. = Краску купим завтра.
+pintar = красить; рисовать красками | Vamos *pintar* a sala de amarelo. = Мы покрасим гостиную в жёлтый.
+a fita-cola = скотч | A caixa está fechada com *fita-cola*. = Коробка заклеена скотчем.
+colar = клеить | Podes *colar* a chávena? = Можешь склеить чашку?
+a lâmpada = лампочка | A *lâmpada* do corredor fundiu-se. = Лампочка в коридоре перегорела.
+a tomada = розетка | Há uma *tomada* perto da cama? = Есть розетка рядом с кроватью?
+o fio = провод; нитка | Cuidado com esse *fio*. = Осторожно с этим проводом.
+entupido / entupida = засорённый | O cano está *entupido*. = Труба засорилась.
+a fuga = утечка; побег | Há uma *fuga* de água na cozinha. = На кухне протечка.
+a humidade = сырость; влажность | No inverno a casa tem muita *humidade*. = Зимой в доме очень сыро.
+o aquecimento = отопление | O apartamento não tem *aquecimento*. = В квартире нет отопления.
+o ar condicionado = кондиционер | Desliga o *ar condicionado*, tenho frio. = Выключи кондиционер, мне холодно.
+o eletricista = электрик | O *eletricista* vem na quarta. = Электрик придёт в среду.
+medir = измерять | Temos de *medir* a janela. = Нам надо измерить окно.
+instalar = устанавливать | Vão *instalar* a internet amanhã. = Завтра нам проведут интернет.
+
+@@ Еда
+
+### Na frutaria | Фрукты и овощи | 🍓 | u11
+a laranja = апельсин | As *laranjas* do Algarve são muito doces. = Апельсины из Алгарве очень сладкие.
+o limão = лимон | Um chá com *limão*, por favor. = Чай с лимоном, пожалуйста.
+a banana = банан | As *bananas* da Madeira são pequenas. = Бананы с Мадейры маленькие.
+a uva = виноград | Estas *uvas* não têm sementes. = Этот виноград без косточек.
+o morango = клубника | Os *morangos* estão caros. = Клубника дорогая.
+a pera = груша | Queria um quilo de *peras*. = Килограмм груш, пожалуйста.
+o pêssego = персик | Este *pêssego* ainda está verde. = Этот персик ещё зелёный.
+a melancia = арбуз | No verão comemos muita *melancia*. = Летом мы едим много арбузов.
+a cereja = черешня; вишня | As *cerejas* do Fundão são famosas. = Черешня из Фундана знаменита.
+o figo = инжир | O vizinho deu-nos *figos*. = Сосед дал нам инжира.
+o ananás = ананас | O *ananás* dos Açores é ótimo. = Ананас с Азорских островов отличный.
+a cebola = лук # репчатый | Choro sempre quando corto *cebola*. = Я всегда плачу, когда режу лук.
+o alho = чеснок | Leva *alho* e azeite. = Туда кладут чеснок и оливковое масло.
+a batata = картофель | Queria dois quilos de *batatas*. = Два килограмма картошки, пожалуйста.
+a cenoura = морковь | O coelho adora *cenouras*. = Кролик обожает морковь.
+a alface = салат-латук | Esta *alface* está fresca. = Этот салат свежий.
+a salada = салат (блюдо) | Uma *salada* mista, por favor. = Смешанный салат, пожалуйста.
+o pepino = огурец | Uma salada de tomate e *pepino*. = Салат из помидоров и огурцов.
+o pimento = болгарский перец | Grelhámos *pimentos* vermelhos. = Мы пожарили на гриле красный перец.
+a couve = капуста | O caldo verde leva *couve*. = В калду-верде кладут капусту.
+o cogumelo = гриб | Não gosto de *cogumelos*. = Я не люблю грибы.
+o feijão = фасоль | Hoje há sopa de *feijão*. = Сегодня фасолевый суп.
+a azeitona = маслина; оливка | Trouxeram pão e *azeitonas*. = Принесли хлеб и маслины.
+maduro / madura = спелый; зрелый | O melão está *maduro*? = Дыня спелая?
+
+### Carne e peixe | Мясо и рыба | 🐟 | u10
+o talho = мясная лавка | Compro a carne no *talho* da esquina. = Я покупаю мясо в мясной лавке на углу.
+a peixaria = рыбный магазин | A *peixaria* fecha à segunda-feira. = Рыбный магазин закрыт по понедельникам.
+a carne de vaca = говядина | Não como *carne de vaca*. = Я не ем говядину.
+a carne de porco = свинина | Este prato leva *carne de porco*. = В этом блюде свинина.
+a carne picada = фарш | Queria meio quilo de *carne picada*. = Полкило фарша, пожалуйста.
+o borrego = ягнёнок; баранина | Na Páscoa come-se *borrego*. = На Пасху едят баранину.
+o peru = индейка | Queria seis fatias de peito de *peru*. = Шесть ломтиков грудки индейки, пожалуйста.
+o pato = утка | O arroz de *pato* é a especialidade da casa. = Рис с уткой — фирменное блюдо.
+o fiambre = ветчина (варёная) | Uma sandes de *fiambre* e queijo. = Сэндвич с ветчиной и сыром.
+o presunto = сыровяленый окорок | O *presunto* de Chaves é muito bom. = Окорок из Шавеша очень хорош.
+a salsicha = сосиска | As crianças querem *salsichas*. = Дети хотят сосисок.
+o chouriço = колбаса шорису | O caldo verde tem uma rodela de *chouriço*. = В калду-верде кладут кружок шорису.
+o bife = стейк; отбивная | Um *bife* com batatas fritas, por favor. = Стейк с картошкой фри, пожалуйста.
+o bacalhau = треска | Há mil receitas de *bacalhau*. = Есть тысяча рецептов трески.
+a sardinha = сардина | Em junho há *sardinhas* em todo o lado. = В июне сардины повсюду.
+o atum = тунец | Faço uma salada de *atum*. = Я делаю салат с тунцом.
+o salmão = лосось | O *salmão* é grelhado ou no forno? = Лосось на гриле или в духовке?
+o polvo = осьминог | O *polvo* estava muito tenro. = Осьминог был очень нежный.
+a lula = кальмар | Queria *lulas* grelhadas. = Мне кальмаров на гриле.
+o camarão = креветка | Compra *camarões* para o arroz. = Купи креветок для риса.
+o marisco = морепродукты | Este restaurante tem bom *marisco*. = В этом ресторане хорошие морепродукты.
+a amêijoa = моллюск (вонголе) | As *amêijoas* são à Bulhão Pato. = Моллюски по рецепту Бульяна Пату.
+a espinha = рыбья кость; позвоночник | Cuidado, o peixe tem *espinhas*. = Осторожно, в рыбе кости.
+a costeleta = отбивная на косточке | Comi duas *costeletas* grelhadas. = Я съел две отбивные на гриле.
+
+### A mercearia | Бакалея | 🧂 | u11
+a mercearia = продуктовая лавка | A *mercearia* do bairro está sempre aberta. = Продуктовая лавка в районе всегда открыта.
+a padaria = булочная | Vou à *padaria* buscar pão quente. = Схожу в булочную за горячим хлебом.
+o açúcar = сахар | Bebo o café sem *açúcar*. = Я пью кофе без сахара.
+o sal = соль | Passas-me o *sal*? = Передашь мне соль?
+a pimenta = молотый перец | Põe um pouco de *pimenta*. = Добавь немного перца.
+a farinha = мука | Preciso de *farinha* para o bolo. = Мне нужна мука для пирога.
+o óleo = растительное масло | Fritas isto em *óleo* ou em azeite? = Ты жаришь это на растительном масле или на оливковом?
+o vinagre = уксус | Mais *vinagre* na salada? = Ещё уксуса в салат?
+a massa = макароны; тесто | Hoje faço *massa* com atum. = Сегодня я готовлю макароны с тунцом.
+o iogurte = йогурт | Como um *iogurte* ao lanche. = На полдник я ем йогурт.
+as natas = сливки | Leva dois pacotes de *natas*. = Туда нужно две пачки сливок.
+o mel = мёд | Chá com *mel* é bom para a garganta. = Чай с мёдом полезен для горла.
+a compota = варенье; джем | A avó faz *compota* de figo. = Бабушка варит варенье из инжира.
+os cereais = хлопья; злаки | Ao pequeno-almoço como *cereais*. = На завтрак я ем хлопья.
+a bolacha = печенье | Queres uma *bolacha*? = Хочешь печенье?
+o chocolate = шоколад | Um gelado de *chocolate*, se faz favor. = Шоколадное мороженое, пожалуйста.
+o gelado = мороженое | Vamos comer um *gelado* à praia? = Пойдём на пляж есть мороженое?
+o bolo = торт; пирог; пирожное | Quem fez este *bolo*? = Кто испёк этот торт?
+a lata = консервная банка | Abre uma *lata* de atum. = Открой банку тунца.
+o molho = соус | O *molho* é picante? = Соус острый?
+a noz = грецкий орех | Este pão tem *nozes*. = В этом хлебе грецкие орехи.
+a amêndoa = миндаль | No Algarve há muitos doces de *amêndoa*. = В Алгарве много сладостей из миндаля.
+a fatia = ломтик | Queria uma *fatia* de bolo. = Мне кусочек торта.
+a validade = срок годности | Este leite está fora da *validade*. = У этого молока истёк срок годности.
+
+### Vamos cozinhar | Готовим | 👩‍🍳 | u20
+cozinhar = готовить (еду) | Quem *cozinha* em tua casa? = Кто у вас дома готовит?
+cozer = варить | *Cozi* as batatas com sal. = Я сварил картошку с солью.
+ferver = кипятить; кипеть | A água já está a *ferver*. = Вода уже кипит.
+assar = запекать | *Assámos* o frango com batatas. = Мы запекли курицу с картошкой.
+fritar = жарить (в масле) | Vou *fritar* dois ovos. = Я пожарю два яйца.
+grelhar = жарить на гриле | Ele *grelha* sardinhas no quintal. = Он жарит сардины во дворе.
+aquecer = разогревать | *Aquece* a sopa, por favor. = Разогрей суп, пожалуйста.
+cortar = резать; стричь | *Corta* o pão em fatias. = Нарежь хлеб ломтиками.
+descascar = чистить (от кожуры) | Podes *descascar* as batatas? = Можешь почистить картошку?
+misturar = смешивать | *Misture* a farinha com os ovos. = Смешайте муку с яйцами.
+mexer = помешивать; двигать; трогать | Não pares de *mexer* o molho. = Не переставай помешивать соус.
+provar = пробовать (на вкус); доказывать | Quero *provar* este queijo. = Хочу попробовать этот сыр.
+o ingrediente = ингредиент | Faltam dois *ingredientes*. = Не хватает двух ингредиентов.
+o sabor = вкус | Este gelado tem *sabor* a limão. = У этого мороженого вкус лимона.
+cru / crua = сырой (неприготовленный) | O peixe ainda está *cru*. = Рыба ещё сырая.
+cozido / cozida = варёный | Um ovo *cozido*, por favor. = Варёное яйцо, пожалуйста.
+grelhado / grelhada = приготовленный на гриле | Frango *grelhado* com arroz. = Курица гриль с рисом.
+salgado / salgada = солёный | A sopa está muito *salgada*. = Суп очень солёный.
+doce = сладкий | O vinho do Porto é *doce*. = Портвейн сладкий.
+picante = острый (на вкус) | Este prato é muito *picante*? = Это блюдо очень острое?
+amargo / amarga = горький | O café sem açúcar é *amargo*. = Кофе без сахара горький.
+queimado / queimada = подгоревший | O arroz está *queimado*. = Рис подгорел.
+estragado / estragada = испорченный | O leite está *estragado*. = Молоко испортилось.
+fresco / fresca = свежий; прохладный | O peixe é *fresco*, chegou hoje. = Рыба свежая, пришла сегодня.
+
+### À mesa | За столом | 🍷 | u10
+o restaurante = ресторан | Conheço um bom *restaurante* aqui perto. = Я знаю хороший ресторан поблизости.
+a pastelaria = кондитерская | Tomo o café na *pastelaria* da esquina. = Я пью кофе в кондитерской на углу.
+a esplanada = столики на улице; терраса | Há lugar na *esplanada*? = Есть места на террасе?
+o empregado / a empregada = официант; служащий | O *empregado* esqueceu-se da conta. = Официант забыл про счёт.
+o pequeno-almoço = завтрак | O *pequeno-almoço* está incluído? = Завтрак включён?
+o almoço = обед | O *almoço* é à uma. = Обед в час.
+o lanche = полдник; перекус | As crianças levam o *lanche* para a escola. = Дети берут перекус в школу.
+o prato do dia = блюдо дня | Qual é o *prato do dia*? = Какое сегодня блюдо дня?
+a entrada = вход; закуска | Pedimos queijo como *entrada*. = На закуску мы заказали сыр.
+a bebida = напиток | E para beber? As *bebidas* estão na última página. = А что будете пить? Напитки на последней странице.
+a sede = жажда | Tenho muita *sede*. = Я очень хочу пить.
+a fome = голод | Estou cheio de *fome*! = Я ужасно голоден!
+o gelo = лёд | Um sumo sem *gelo*, por favor. = Сок безо льда, пожалуйста.
+a água com gás = вода с газом | Queria uma *água com gás* fresca. = Мне холодную воду с газом.
+o vinho branco = белое вино | Este *vinho branco* vai bem com peixe. = Это белое вино подходит к рыбе.
+a meia dose = полпорции | Para mim, *meia dose* chega. = Мне хватит полпорции.
+mal passado / mal passada = с кровью (о мясе) | O bife é *mal passado* ou bem passado? = Стейк с кровью или прожаренный?
+bem passado / bem passada = хорошо прожаренный | Para mim, *bem passado*. = Мне хорошо прожаренный.
+vegetariano / vegetariana = вегетарианский; вегетарианец | Têm algum prato *vegetariano*? = У вас есть вегетарианское блюдо?
+cheio / cheia = полный; заполненный # о ресторане, стакане | O restaurante está *cheio*. = Ресторан полон.
+servir = подавать; обслуживать; подходить | Só *servimos* jantares a partir das sete. = Ужины подаём только с семи.
+a gorjeta = чаевые | Aqui a *gorjeta* não é obrigatória. = Чаевые здесь необязательны.
+para levar = с собой | Dois cafés *para levar*, por favor. = Два кофе с собой, пожалуйста.
+bom proveito! = приятного аппетита! | Está tudo na mesa. *Bom proveito!* = Всё на столе. Приятного аппетита!

@@ -1,0 +1,236 @@
+@@ Человек
+
+### O corpo | Тело | 🦵 | u19
+o corpo = тело | Depois do treino dói-me o *corpo* todo. = После тренировки у меня болит всё тело.
+a perna = нога # вся нога, не стопа | Ele partiu a *perna* no futebol. = Он сломал ногу на футболе.
+o pé = стопа; нога (стопа) | Hoje vou a *pé* para o trabalho. = Сегодня я иду на работу пешком.
+o braço = рука # от плеча до кисти | Ela levantou o *braço* para falar. = Она подняла руку, чтобы что-то сказать.
+a mão = рука # кисть | Dá-me a *mão*, vamos atravessar a rua. = Дай мне руку, мы переходим улицу.
+o dedo = палец | Cortei o *dedo* na cozinha. = Я порезал палец на кухне.
+a unha = ноготь | Tens as *unhas* muito compridas. = У тебя очень длинные ногти.
+o joelho = колено | Dói-me o *joelho* quando subo as escadas. = У меня болит колено, когда я поднимаюсь по лестнице.
+o cotovelo = локоть | Bati com o *cotovelo* na porta. = Я ударился локтем о дверь.
+o ombro = плечо | Tenho uma dor no *ombro* direito. = У меня болит правое плечо.
+o pescoço = шея | Dormi mal e dói-me o *pescoço*. = Я плохо спал, и у меня болит шея.
+o peito = грудь | Sente alguma dor no *peito*? = Вы чувствуете боль в груди?
+a pele = кожа # у человека | A minha *pele* fica vermelha com o sol. = Моя кожа краснеет на солнце.
+o osso = кость | O cão enterrou um *osso* no jardim. = Собака закопала кость в саду.
+o sangue = кровь | Amanhã vou tirar *sangue* em jejum. = Завтра я сдаю кровь натощак.
+o coração = сердце | O meu *coração* bate muito depressa. = У меня очень быстро бьётся сердце.
+o cérebro = мозг | O *cérebro* precisa de descanso. = Мозгу нужен отдых.
+o estômago = желудок | Não bebas café com o *estômago* vazio. = Не пей кофе на пустой желудок.
+o pulmão = лёгкое # орган | Fumar faz mal aos *pulmões*. = Курить вредно для лёгких.
+o fígado = печень | O álcool faz mal ao *fígado*. = Алкоголь вредит печени.
+o músculo = мышца | Este exercício é bom para os *músculos* das costas. = Это упражнение полезно для мышц спины.
+o tornozelo = щиколотка | Torci o *tornozelo* na calçada. = Я подвернул щиколотку на мостовой.
+o pulso = запястье | Ela usa o relógio no *pulso* esquerdo. = Она носит часы на левом запястье.
+o rabo = хвост; попа | O gato está a mexer o *rabo*. = Кошка машет хвостом.
+
+### A cara | Лицо и внешность | 👃 | u16
+a cara = лицо | Vai lavar a *cara*, por favor. = Иди умойся, пожалуйста.
+a testa = лоб | Ela pôs a mão na *testa* da criança. = Она положила руку ребёнку на лоб.
+o nariz = нос | Tenho o *nariz* entupido. = У меня заложен нос.
+a boca = рот | Não fales com a *boca* cheia. = Не говори с полным ртом.
+o lábio = губа | Tenho os *lábios* secos por causa do frio. = У меня сухие губы от холода.
+a orelha = ухо # снаружи | O coelho tem as *orelhas* compridas. = У кролика длинные уши.
+o ouvido = ухо # внутри, слух | A criança tem uma infeção no *ouvido*. = У ребёнка воспаление уха.
+a bochecha = щека | A avó dá-me sempre um beijo na *bochecha*. = Бабушка всегда целует меня в щёку.
+o queixo = подбородок | Ele tem um corte no *queixo*. = У него порез на подбородке.
+a sobrancelha = бровь | Ele levantou a *sobrancelha*, mas não disse nada. = Он поднял бровь, но ничего не сказал.
+a pestana = ресница | Ela tem as *pestanas* muito compridas. = У неё очень длинные ресницы.
+a barba = борода | O meu pai tem *barba* branca. = У моего отца белая борода.
+o bigode = усы | O vizinho do primeiro andar tem *bigode*. = У соседа со второго этажа усы.
+a ruga = морщина | Já tenho algumas *rugas* à volta dos olhos. = У меня уже есть морщинки вокруг глаз.
+loiro / loira = светловолосый | A minha irmã é *loira* e eu não. = Моя сестра блондинка, а я нет.
+moreno / morena = смуглый; темноволосый | Ficaste *moreno* nas férias! = Ты загорел в отпуске!
+ruivo / ruiva = рыжий | A rapariga *ruiva* é a minha prima. = Рыжая девушка — моя двоюродная сестра.
+careca = лысый | O meu tio é *careca* desde os trinta anos. = Мой дядя лысый с тридцати лет.
+liso / lisa = прямой (о волосах); гладкий | Ela tem o cabelo *liso* e preto. = У неё прямые чёрные волосы.
+encaracolado / encaracolada = кудрявый | O bebé tem o cabelo *encaracolado*. = У малыша кудрявые волосы.
+magro / magra = худой | Estás muito *magro*, tens comido bem? = Ты очень худой, ты хорошо питаешься?
+gordo / gorda = толстый # о человеке или животном | O gato está *gordo* porque come demais. = Кот толстый, потому что слишком много ест.
+feio / feia = некрасивый | Este prédio é *feio*, mas a vista é linda. = Этот дом некрасивый, зато вид чудесный.
+parecido / parecida = похожий | És muito *parecido* com o teu pai. = Ты очень похож на своего отца.
+
+### Como é ela? | Характер | 🙃 | u16
+inteligente = умный | A filha dela é muito *inteligente*. = Её дочь очень умная.
+esperto / esperta = сообразительный | O miúdo é *esperto*, aprende depressa. = Мальчик сообразительный, быстро учится.
+estúpido / estúpida = глупый | Foi um erro *estúpido*, desculpa. = Это была глупая ошибка, извини.
+trabalhador / trabalhadora = трудолюбивый | Ela é muito *trabalhadora*, nunca para. = Она очень трудолюбивая, никогда не останавливается.
+preguiçoso / preguiçosa = ленивый | Ao domingo sou um bocado *preguiçoso*. = По воскресеньям я немного ленюсь.
+honesto / honesta = честный | Vou ser *honesto*: não gostei do filme. = Скажу честно: фильм мне не понравился.
+educado / educada = вежливый | O empregado foi muito *educado* connosco. = Официант был с нами очень вежлив.
+malcriado / malcriada = невоспитанный | Não sejas *malcriado* com a tua avó! = Не груби бабушке!
+teimoso / teimosa = упрямый | O meu marido é *teimoso* como um burro. = Мой муж упрямый как осёл.
+tímido / tímida = застенчивый | O Rui é *tímido* e fala pouco. = Руй застенчивый и мало говорит.
+corajoso / corajosa = смелый | Foste muito *corajosa* no dentista. = Ты очень смело держалась у стоматолога.
+generoso / generosa = щедрый | Ele é *generoso*, paga sempre o café a todos. = Он щедрый, всегда угощает всех кофе.
+egoísta = эгоистичный | Não sejas *egoísta*, partilha o bolo. = Не будь эгоистом, поделись пирогом.
+calmo / calma = спокойный # о человеке | Fica *calmo*, está tudo bem. = Успокойся, всё хорошо.
+divertido / divertida = весёлый | Os teus amigos são muito *divertidos*. = Твои друзья очень весёлые.
+engraçado / engraçada = забавный; смешной | Contou-me uma história muito *engraçada*. = Он рассказал мне очень смешную историю.
+sério / séria = серьёзный # о человеке | O professor parece *sério*, mas é simpático. = Преподаватель кажется серьёзным, но он милый.
+sensível = чувствительный | Tenho a pele muito *sensível*. = У меня очень чувствительная кожа.
+curioso / curiosa = любопытный | As crianças são sempre *curiosas*. = Дети всегда любопытны.
+amável = любезный | Muito obrigado, é muito *amável*. = Большое спасибо, вы очень любезны.
+maluco / maluca = сумасшедший | Estás *maluco*? Está a chover! = Ты с ума сошёл? Там дождь!
+chato / chata = скучный; надоедливый | Que filme tão *chato*! = Какой скучный фильм!
+ciumento / ciumenta = ревнивый | O namorado dela é muito *ciumento*. = Её парень очень ревнивый.
+o feitio = характер; нрав | Ela tem bom *feitio*, nunca se zanga. = У неё хороший характер, она никогда не злится.
+
+### As emoções | Чувства | 💛 | u29
+a alegria = радость | Que *alegria* ver-te aqui! = Какая радость видеть тебя здесь!
+a tristeza = грусть | Ouvi a notícia com muita *tristeza*. = Я услышал эту новость с большой грустью.
+a raiva = злость | Chorei de *raiva*. = Я плакал от злости.
+a vergonha = стыд; стеснение | Tenho *vergonha* de falar em público. = Я стесняюсь говорить на публике.
+a surpresa = сюрприз; удивление | Não digas nada, é uma *surpresa*. = Ничего не говори, это сюрприз.
+a esperança = надежда | Ainda tenho *esperança* de encontrar casa. = Я ещё надеюсь найти жильё.
+a paixão = страсть | A música é a minha grande *paixão*. = Музыка — моя большая страсть.
+o orgulho = гордость | Tenho muito *orgulho* em ti. = Я очень горжусь тобой.
+o alívio = облегчение | Que *alívio*, encontrei as chaves! = Какое облегчение, ключи нашлись!
+a solidão = одиночество | A *solidão* é difícil para os mais velhos. = Одиночество тяжело даётся пожилым.
+o sentimento = чувство | Não quero magoar os teus *sentimentos*. = Я не хочу ранить твои чувства.
+o humor = настроение; юмор | Hoje o chefe está de bom *humor*. = Сегодня начальник в хорошем настроении.
+assustado / assustada = испуганный | O cão ficou *assustado* com o barulho. = Собака испугалась шума.
+surpreendido / surpreendida = удивлённый | Fiquei *surpreendido* com o preço. = Цена меня удивила.
+aborrecido / aborrecida = скучающий; раздосадованный | Estou *aborrecido*, não tenho nada para fazer. = Мне скучно, нечего делать.
+desiludido / desiludida = разочарованный | Ficou *desiludida* com o resultado. = Результат её разочаровал.
+envergonhado / envergonhada = смущённый | Ficou *envergonhado* e não disse nada. = Он смутился и ничего не сказал.
+confuso / confusa = растерянный; запутанный | Estou *confuso*, podes explicar outra vez? = Я запутался, можешь объяснить ещё раз?
+satisfeito / satisfeita = удовлетворённый; сытый | Estou muito *satisfeita* com o novo emprego. = Я очень довольна новой работой.
+apaixonado / apaixonada = влюблённый | Ele está *apaixonado* pela colega. = Он влюблён в коллегу.
+sozinho / sozinha = один, без других | Gosto de viajar *sozinho*. = Мне нравится путешествовать одному.
+assustar-se = испугаться | *Assustei-me* com o cão do vizinho. = Я испугался соседской собаки.
+aborrecer-se = скучать # от безделья | As crianças *aborrecem-se* em casa. = Дети скучают дома.
+zangar-se = сердиться | Não te *zangues* comigo. = Не сердись на меня.
+
+### Amor e amizade | Отношения | 💍 | u27
+o amor = любовь | Foi *amor* à primeira vista. = Это была любовь с первого взгляда.
+amar = любить # глубоко, всей душой | Sabes que te *amo*. = Ты знаешь, что я тебя люблю.
+o namorado / a namorada = парень (в паре); девушка (в паре) | A minha *namorada* é do Porto. = Моя девушка из Порту.
+namorar = встречаться (быть парой) | Eles *namoram* há dois anos. = Они встречаются уже два года.
+o noivo / a noiva = жених; невеста | A *noiva* chegou meia hora atrasada. = Невеста опоздала на полчаса.
+casar-se = пожениться | Eles *casaram-se* no verão passado. = Они поженились прошлым летом.
+o casamento = свадьба; брак | O *casamento* da minha prima é em maio. = Свадьба моей двоюродной сестры в мае.
+separar-se = расстаться | Os pais dele *separaram-se* quando ele era pequeno. = Его родители расстались, когда он был маленьким.
+o divórcio = развод | O *divórcio* foi difícil para todos. = Развод дался всем тяжело.
+divorciado / divorciada = разведённый | Sou *divorciado* e tenho dois filhos. = Я разведён, у меня двое детей.
+viúvo / viúva = вдовец; вдова | A vizinha do terceiro andar é *viúva*. = Соседка с четвёртого этажа — вдова.
+o casal = пара (муж и жена) | O *casal* do lado é muito simpático. = Пара по соседству очень милая.
+o beijo = поцелуй | Dá um *beijo* à avó. = Поцелуй бабушку.
+o abraço = объятие | Um *abraço* e até breve! = Обнимаю, до скорого!
+abraçar = обнимать | Ela *abraçou* a mãe no aeroporto. = Она обняла маму в аэропорту.
+a amizade = дружба | A nossa *amizade* tem vinte anos. = Нашей дружбе двадцать лет.
+a confiança = доверие | Entre nós há muita *confiança*. = Мы очень доверяем друг другу.
+confiar = доверять | Podes *confiar* em mim. = Ты можешь мне доверять.
+a discussão = ссора; спор | Tivemos uma *discussão* por causa do dinheiro. = Мы поссорились из-за денег.
+discutir = спорить; обсуждать | Não quero *discutir* contigo. = Я не хочу с тобой спорить.
+perdoar = прощать | *Perdoa-me*, foi sem querer. = Прости меня, я нечаянно.
+o segredo = секрет | Posso contar-te um *segredo*? = Можно рассказать тебе секрет?
+o parente = родственник | Tenho *parentes* no Brasil. = У меня есть родственники в Бразилии.
+juntos / juntas = вместе | Vamos jantar *juntos* amanhã? = Поужинаем завтра вместе?
+
+### Parentes e gerações | Родня и возраст | 👵 | u05
+o bebé = младенец; малыш | O *bebé* já dorme a noite toda. = Малыш уже спит всю ночь.
+a criança = ребёнок # общее слово | Esta *criança* tem cinco anos. = Этому ребёнку пять лет.
+o rapaz = парень # молодой человек | Quem é aquele *rapaz* alto? = Кто тот высокий парень?
+a rapariga = девушка # молодая женщина | A *rapariga* da receção fala inglês. = Девушка на ресепшене говорит по-английски.
+o homem = мужчина | Está um *homem* à porta. = У двери стоит мужчина.
+a pessoa = человек # любого пола | A Ana é uma *pessoa* muito calma. = Ана — очень спокойный человек.
+a gente = люди; мы (разг.) | Há muita *gente* na praia. = На пляже много людей.
+o adulto / a adulta = взрослый | Dois *adultos* e uma criança, por favor. = Два взрослых и один детский, пожалуйста.
+o idoso / a idosa = пожилой человек | Este lugar é para *idosos*. = Это место для пожилых людей.
+o avô = дедушка | O meu *avô* tem oitenta anos. = Моему дедушке восемьдесят лет.
+a avó = бабушка | A *avó* faz o melhor arroz-doce. = Бабушка делает лучший рисовый десерт.
+o neto / a neta = внук; внучка | Eles têm três *netos*. = У них трое внуков.
+o tio / a tia = дядя; тётя | A minha *tia* mora em Coimbra. = Моя тётя живёт в Коимбре.
+o primo / a prima = двоюродный брат; двоюродная сестра | O meu *primo* trabalha num banco. = Мой двоюродный брат работает в банке.
+o sobrinho / a sobrinha = племянник; племянница | A minha *sobrinha* faz anos hoje. = У моей племянницы сегодня день рождения.
+o sogro / a sogra = свёкор, тесть; свекровь, тёща | A minha *sogra* vem almoçar no domingo. = Моя тёща придёт обедать в воскресенье.
+o cunhado / a cunhada = брат супруга; сестра супруга | O meu *cunhado* tem um restaurante. = У брата моей жены ресторан.
+o gémeo / a gémea = близнец | Eles são *gémeos*, mas não são parecidos. = Они близнецы, но не похожи.
+a idade = возраст | Que *idade* tem o seu filho? = Сколько лет вашему сыну?
+jovem = молодой # о человеке | Ela ainda é muito *jovem*. = Она ещё очень молодая.
+nascer = родиться | *Nasci* em Moscovo. = Я родился в Москве.
+crescer = расти | As crianças *crescem* tão depressa! = Дети так быстро растут!
+morrer = умереть | O meu avô *morreu* no ano passado. = Мой дедушка умер в прошлом году.
+o aniversário = день рождения; годовщина | Feliz *aniversário*! = С днём рождения!
+
+@@ Здоровье
+
+### Os sintomas | Симптомы | 🤧 | u19
+o sintoma = симптом | Quando começaram os *sintomas*? = Когда начались симптомы?
+doer = болеть (о части тела) | *Dói-me* muito a cabeça. = У меня сильно болит голова.
+a gripe = грипп | Fiquei em casa com *gripe*. = Я остался дома с гриппом.
+constipado / constipada = простуженный | Estou *constipado* desde sábado. = Я простужен с субботы.
+espirrar = чихать | O gato faz-me *espirrar*. = От кота я чихаю.
+tossir = кашлять | Passei a noite a *tossir*. = Я кашлял всю ночь.
+respirar = дышать | *Respire* fundo, por favor. = Дышите глубже, пожалуйста.
+vomitar = рвать (о рвоте) | A criança *vomitou* duas vezes. = Ребёнка вырвало два раза.
+a náusea = тошнота | Tenho *náuseas* de manhã. = По утрам меня тошнит.
+a tontura = головокружение | Levantei-me e senti *tonturas*. = Я встал, и у меня закружилась голова.
+desmaiar = потерять сознание | Ela *desmaiou* por causa do calor. = Она упала в обморок из-за жары.
+a alergia = аллергия | Tenho *alergia* ao marisco. = У меня аллергия на морепродукты.
+alérgico / alérgica = аллергик; с аллергией | É *alérgico* a algum medicamento? = У вас есть аллергия на какое-нибудь лекарство?
+a comichão = зуд | Esta camisola dá-me *comichão*. = Этот свитер кусается.
+a ferida = рана | É preciso limpar a *ferida*. = Рану нужно промыть.
+a queimadura = ожог | A *queimadura* ainda dói. = Ожог ещё болит.
+a infeção = инфекция; воспаление | O dentista disse que é uma *infeção*. = Стоматолог сказал, что это воспаление.
+inchado / inchada = опухший | Tenho o pé *inchado*. = У меня опухла нога.
+a fraqueza = слабость | Sinto muita *fraqueza* nas pernas. = Я чувствую сильную слабость в ногах.
+pálido / pálida = бледный | Estás *pálido*, queres sentar-te? = Ты бледный, хочешь присесть?
+piorar = становиться хуже | Se *piorar*, volte cá. = Если станет хуже, приходите снова.
+a doença = болезнь | É uma *doença* rara. = Это редкая болезнь.
+saudável = здоровый | O bebé nasceu *saudável*. = Малыш родился здоровым.
+
+### No hospital | Больница | 🏥 | u20
+o hospital = больница | Ela está no *hospital* desde ontem. = Она в больнице со вчерашнего дня.
+as urgências = приёмный покой; скорая помощь (в больнице) | Esperámos cinco horas nas *urgências*. = Мы прождали в приёмном покое пять часов.
+a sala de espera = комната ожидания; зал ожидания | A *sala de espera* está cheia. = Зал ожидания полон.
+o médico / a médica = врач | A *médica* já o vai chamar. = Врач вас сейчас вызовет.
+o enfermeiro / a enfermeira = медбрат; медсестра | O *enfermeiro* mediu-me a tensão. = Медбрат измерил мне давление.
+o doente = пациент; больной # существительное | O *doente* do quarto dez já acordou. = Пациент из десятой палаты уже проснулся.
+a operação = операция | A *operação* correu bem. = Операция прошла хорошо.
+operar = оперировать | Vão *operar* o meu pai na terça. = Во вторник моего отца будут оперировать.
+a análise = анализ | Fiz *análises* ao sangue. = Я сдал анализы крови.
+o raio-X = рентген | Precisa de fazer um *raio-X* ao pé. = Вам нужно сделать рентген стопы.
+a vacina = прививка; вакцина | Já tomaste a *vacina* da gripe? = Ты уже сделал прививку от гриппа?
+a injeção = укол | O meu filho tem medo de *injeções*. = Мой сын боится уколов.
+o tratamento = лечение | O *tratamento* dura três meses. = Лечение длится три месяца.
+tratar = лечить; обращаться (с кем-то) | No hospital *trataram-me* muito bem. = В больнице ко мне отнеслись очень хорошо.
+curar = вылечить | O tempo *cura* quase tudo. = Время лечит почти всё.
+recuperar = восстанавливаться | Ele está a *recuperar* bem. = Он хорошо восстанавливается.
+a tensão = давление; напряжение | Tenho a *tensão* alta. = У меня высокое давление.
+grave = серьёзный # опасный, тяжёлый | Não é nada *grave*. = Ничего серьёзного.
+o gesso = гипс | Vou tirar o *gesso* na sexta. = В пятницу мне снимут гипс.
+o penso = пластырь; повязка | Põe um *penso* no dedo. = Заклей палец пластырем.
+a alta = выписка (из больницы) | O médico deu-lhe *alta* hoje. = Врач сегодня его выписал.
+a cadeira de rodas = инвалидная коляска | Há entrada para *cadeira de rodas*? = Есть вход для инвалидной коляски?
+o dentista / a dentista = стоматолог | Tenho *dentista* às nove. = В девять мне к стоматологу.
+a máscara = маска | É obrigatório usar *máscara* aqui. = Здесь обязательно носить маску.
+
+### Em forma | Спорт | ⚽ | u20
+o desporto = спорт | Que *desporto* praticas? = Каким спортом ты занимаешься?
+o exercício = упражнение | Faço *exercício* três vezes por semana. = Я занимаюсь спортом три раза в неделю.
+o ginásio = спортзал | O *ginásio* abre às sete. = Спортзал открывается в семь.
+treinar = тренироваться | *Treinamos* todas as terças. = Мы тренируемся каждый вторник.
+o treino = тренировка | Depois do *treino* bebo muita água. = После тренировки я пью много воды.
+nadar = плавать | Aprendi a *nadar* em criança. = Я научился плавать в детстве.
+a piscina = бассейн | A *piscina* municipal está fechada. = Муниципальный бассейн закрыт.
+a corrida = пробежка; забег | Vou dar uma *corrida* junto ao rio. = Пойду пробегусь вдоль реки.
+a caminhada = прогулка пешком; поход | Fizemos uma *caminhada* de dez quilómetros. = Мы прошли пешком десять километров.
+o futebol = футбол | Ele vê *futebol* todos os domingos. = Он смотрит футбол каждое воскресенье.
+a bola = мяч | Passa a *bola*! = Пасуй!
+o jogo = игра; матч | A que horas é o *jogo*? = Во сколько матч?
+o jogador / a jogadora = игрок | É o melhor *jogador* da equipa. = Это лучший игрок команды.
+o golo = гол | Que grande *golo*! = Какой гол!
+vencer = побеждать | O Benfica *venceu* por dois a zero. = «Бенфика» победила со счётом два-ноль.
+a vitória = победа | Foi uma *vitória* difícil. = Это была трудная победа.
+a derrota = поражение | Ninguém gosta da *derrota*. = Никто не любит проигрывать.
+empatar = сыграть вничью | Eles *empataram* um a um. = Они сыграли один-один.
+o adepto / a adepta = болельщик | Os *adeptos* cantaram até ao fim. = Болельщики пели до самого конца.
+o estádio = стадион | O *estádio* fica perto do metro. = Стадион рядом с метро.
+o campeão / a campeã = чемпион | Somos *campeões*! = Мы чемпионы!
+o peso = вес | Tenho de perder *peso*. = Мне надо сбросить вес.
+emagrecer = худеть | *Emagreci* cinco quilos. = Я похудел на пять килограммов.
+engordar = толстеть | O pão não *engorda* tanto como dizem. = От хлеба не толстеют так, как говорят.

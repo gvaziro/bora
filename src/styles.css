@@ -312,3 +312,23 @@ mark { background: none; color: var(--red); font-weight: 650; text-decoration: u
 .form.block input { background: var(--bg); } .words .ctx { font-style: normal; font-size: .86rem; opacity: .85; }
 @media (max-width: 420px) { .seg button { font-size: .9rem; } }
 @media (min-width: 560px) { .verb-table .forms { grid-template-columns: repeat(5, 1fr); } }
+
+/* наборы слов */
+.pack-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 4px; }
+.pack-chips button { min-height: 40px; padding: 6px 13px; border-radius: 12px; box-shadow: inset 0 0 0 1.500px var(--line); color: var(--ink); font-size: .95rem; }
+.pack-chips .done { color: var(--muted); }
+.list .story-row.next .unit-name b { color: var(--blue-ink); }
+.pack-details { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 0 16px; margin-top: 8px; }
+.pack-details summary { padding: 13px 0; cursor: pointer; list-style: none; } .pack-details summary::-webkit-details-marker { display: none; }
+.pack-details summary b { display: block; font-weight: 600; } .pack-details small { color: var(--muted); }
+.pack-details .words { box-shadow: none; margin: 0 -16px 8px; border-top: 1px solid var(--line); border-radius: 0; }
+.ctx b { font-weight: 650; }
+.body .quote { width: 100%; max-width: 460px; text-align: left; }
+
+/* рассказ на время */
+.timer { position: relative; display: grid; place-items: center; margin: 4px auto; } .timer b { position: absolute; font-size: 2.4rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.talk-list { width: 100%; text-align: left; } .talk-list .say { flex: none; }
+.keys { display: flex; flex-direction: column; gap: 8px; color: var(--muted); }
+.tape { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 6px; text-align: left; } .tape audio { width: 100%; }
+.list .unit-icon { font-size: 1.5rem; } .list .unit-name b { color: var(--ink); }
+.pack-group { display: flex; flex-direction: column; gap: 10px; }
