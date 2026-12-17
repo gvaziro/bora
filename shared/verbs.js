@@ -50,7 +50,51 @@ const IRREGULAR = {
   preferir: { eu: 'prefir' },
   conseguir: { eu: 'consig' },
   subir: { pres: w('subo sobes sobe subimos sobem') },
+  haver: { pres: w('hei hás há havemos hão'), perf: w('houve houveste houve houvemos houveram'), conj: w('haja hajas haja hajamos hajam') },
+  valer: { eu: 'valh' },
+  medir: { eu: 'meç' },
+  impedir: { eu: 'impeç' },
+  despedir: { eu: 'despeç' },
+  servir: { eu: 'sirv' },
+  seguir: { eu: 'sig' },
+  repetir: { eu: 'repit' },
+  mentir: { eu: 'mint' },
+  sugerir: { eu: 'sugir' },
+  refletir: { eu: 'reflit' },
+  divertir: { eu: 'divirt' },
+  gerir: { eu: 'gir' },
+  despir: { eu: 'disp' },
+  distinguir: { eu: 'disting' },
+  cobrir: { eu: 'cubr' },
+  descobrir: { eu: 'descubr' },
+  engolir: { eu: 'engul' },
+  tossir: { eu: 'tuss' },
+  fugir: { pres: w('fujo foges foge fugimos fogem') },
+  construir: { pres: w('construo constróis constrói construímos constroem') },
+  destruir: { pres: w('destruo destróis destrói destruímos destroem') },
+  proibir: { pres: w('proíbo proíbes proíbe proibimos proíbem'), conj: w('proíba proíbas proíba proibamos proíbam') },
+  odiar: { pres: w('odeio odeias odeia odiamos odeiam'), conj: w('odeie odeies odeie odiemos odeiem') },
+  doer: { pres: w('doo dóis dói doemos doem'), perf: w('doí doeste doeu doemos doeram'), imp: w('doía doías doía doíamos doíam') },
+  manter: { pres: w('mantenho manténs mantém mantemos mantêm'), perf: w('mantive mantiveste manteve mantivemos mantiveram'), imp: w('mantinha mantinhas mantinha mantínhamos mantinham') },
 };
+/** Целые семьи глаголов с общей особенностью: passear, rir, traduzir, substituir, propor. */
+function family(inf) {
+  const s = inf.slice(0, -2);
+  if (/ear$/.test(inf)) return { pres: [`${s}io`, `${s}ias`, `${s}ia`, `${s}amos`, `${s}iam`], conj: [`${s}ie`, `${s}ies`, `${s}ie`, `${s}emos`, `${s}iem`] };
+  if (/uzir$/.test(inf)) return { pres: [`${s}o`, `${s}es`, s, `${s}imos`, `${s}em`] };
+  if (/rir$/.test(inf) && /^(rir|sorrir)$/.test(inf)) return { pres: [`${s}io`, `${s}is`, `${s}i`, `${s}imos`, `${s}iem`], conj: [`${s}ia`, `${s}ias`, `${s}ia`, `${s}iamos`, `${s}iam`] };
+  if (/[^gq]uir$/.test(inf)) return {
+    pres: [`${s}o`, `${s}is`, `${s}i`, `${s}ímos`, `${s}em`], perf: [`${s}í`, `${s}íste`, `${s}iu`, `${s}ímos`, `${s}íram`], imp: [`${s}ía`, `${s}ías`, `${s}ía`, `${s}íamos`, `${s}íam`],
+    ip: [inf, `${s}íres`, inf, `${inf}mos`, `${s}írem`], fconj: [inf, `${s}íres`, inf, `${inf}mos`, `${s}írem`],
+  };
+  if (/.por$/.test(inf) && inf !== 'pôr') {
+    const p = inf.slice(0, -3);
+    return { pres: ['onho', 'ões', 'õe', 'omos', 'õem'].map((e) => `${p}p${e}`), perf: ['us', 'useste', 'ôs', 'usemos', 'useram'].map((e) => `${p}p${e}`), imp: ['unha', 'unhas', 'unha', 'únhamos', 'unham'].map((e) => `${p}p${e}`) };
+  }
+  return {};
+}
+/** Формы этого времени нельзя вывести из инфинитива по правилу. */
+export const oddTense = (inf, tense) => { const x = { ...family(inf), ...IRREGULAR[inf] }; return !!(x[tense] || (x.eu && tense === 'pres') || ((x.eu || x.pres) && tense === 'conj') || (tense === 'fconj' && x.perf) || (x.fut && /^(fut|cond)$/.test(tense))); };
 
 const END = {
   ar: { pres: w('o as a amos am'), perf: w('ei aste ou ámos aram'), imp: w('ava avas ava ávamos avam'), conj: w('e es e emos em') },
@@ -66,8 +110,8 @@ function join(stem, end) {
 }
 
 export function conjugate(inf) {
-  const x = IRREGULAR[inf] ?? {};
-  const kind = inf === 'pôr' ? 'er' : inf.slice(-2), stem = inf.slice(0, -2), E = END[kind];
+  const x = { ...family(inf), ...IRREGULAR[inf] };
+  const kind = /p[oô]r$/.test(inf) ? 'er' : inf.slice(-2), stem = inf.slice(0, -2), E = END[kind];
   const ar = kind === 'ar';
   // У глаголов на -er и -ir исходная «c» звучит как [s], поэтому перед o и a пишется ç.
   const soft = (s) => (ar ? s : s.replace(/c$/, 'ç').replace(/g$/, 'j'));
@@ -135,4 +179,20 @@ export function stressed(verb, tense, person, form) {
   if ((tense === 'pres' || tense === 'conj') && /emos$/.test(form)) return 'e';
   if (tense === 'imp' && /^er/.test(form)) return 'ɛ';
   return null;
+}
+
+// ——— неличные формы ———
+const PART = { fazer: 'feito', dizer: 'dito', ver: 'visto', escrever: 'escrito', descrever: 'descrito', abrir: 'aberto', cobrir: 'coberto', descobrir: 'descoberto', 'pôr': 'posto', propor: 'proposto', supor: 'suposto', vir: 'vindo', satisfazer: 'satisfeito', ganhar: 'ganho', pagar: 'pago', gastar: 'gasto' };
+/** Вторые, краткие причастия: entregue рядом с entregado. */
+const SHORT = { entregar: 'entregue', aceitar: 'aceite', prender: 'preso', morrer: 'morto', matar: 'morto', salvar: 'salvo', imprimir: 'impresso', acender: 'aceso', limpar: 'limpo', secar: 'seco', fritar: 'frito', encher: 'cheio' };
+export function participles(inf) {
+  const s = inf.slice(0, -2), reg = /ar$/.test(inf) ? `${s}ado` : /[aeu]ir$/.test(inf) && !/[gq]uir$/.test(inf) ? `${s}ído` : /[ao]er$/.test(inf) ? `${s}ído` : `${s}ido`;
+  return [...new Set([PART[inf] ?? reg, ...(SHORT[inf] ? [SHORT[inf]] : [])])];
+}
+export const gerund = (inf) => inf.replace(/r$/, 'ndo').replace('ôn', 'on');
+/** Прошедшее конъюнктива, «если бы»: fosse, tivesse. Строится от формы eles: tiveram, tivesse. */
+export function ifForms(inf) {
+  const b = conjugate(inf).perf[4].slice(0, -3), v = b.at(-1);
+  const acc = { a: 'á', i: 'í', 'í': 'í', e: inf === 'ser' || inf === 'ir' ? 'ô' : /er$/.test(inf) && !IRREGULAR[inf]?.perf ? 'ê' : 'é', o: 'ô' }[v] ?? v;
+  return [`${b}sse`, `${b}sses`, `${b}sse`, `${b.slice(0, -1)}${acc}ssemos`, `${b}ssem`];
 }

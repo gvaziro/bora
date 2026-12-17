@@ -15,7 +15,7 @@ export function emptyState() {
     hearts: { n: 5, t: 0 },
     ledger: {},
     quest: { day: '', ids: [] },
-    settings: { t: 0, goalMin: 15, hearts: true, speak: true, altVoice: true, sounds: true, theme: 'auto', onboarded: false, color: 'rosa', wear: {}, quick: false },
+    settings: { t: 0, goalMin: 15, hearts: true, speak: true, altVoice: true, sounds: true, theme: 'auto', onboarded: false, color: 'rosa', wear: {}, quick: false, haptic: true },
   };
 }
 

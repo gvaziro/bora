@@ -8,6 +8,7 @@ import type { Pack, Word } from '../lib/types';
 import { Icon } from './art';
 import { plural, Say, Strength, wordsN } from './common';
 import { Example } from './exercises';
+import { Pt } from './pt';
 import type { Session } from './player';
 
 type Start = (s: Session) => void;
@@ -15,7 +16,7 @@ type Start = (s: Session) => void;
 /** Строка слова с примером: в наборе и в справочнике. */
 export function PackWord({ word }: { word: Word }) {
   const { p } = useStore();
-  return <li><Say text={word.pt[0]} /><span class="w"><b lang="pt-PT">{word.pt.join(' / ')}</b><span>{ruOf(word)}</span><span lang="pt-PT" class="ctx"><Example word={word} /></span></span><Strength n={strength(p.cards[word.id])} /></li>;
+  return <li><Say text={word.pt[0]} /><span class="w"><b lang="pt-PT"><Pt text={word.pt.join(' / ')} ru={ruOf(word)} /></b><span>{ruOf(word)}</span><span lang="pt-PT" class="ctx"><Example word={word} /></span></span><Strength n={strength(p.cards[word.id])} /></li>;
 }
 
 function PackRow({ pack, onOpen }: { pack: Pack; onOpen: () => void }) {

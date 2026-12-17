@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { audioReady, deviceVoice, downloadAudio } from '../lib/audio';
 import { wordById } from '../lib/course';
 import { deal, grains, ITEMS, km, ownedCount, records, trip } from '../lib/game';
+import { buzz, hasHaptic } from '../lib/haptic';
 import { canRecognize, isIOS, standalone } from '../lib/speech';
 import { ACHIEVEMENTS, ApiError, dayKey, dayStats, exportFile, hasServer, importFile, learnedCount, metCount, PALETTES, resetProgress, setSettings, signIn, signOut, streak, syncNow, totals, useStore } from '../lib/store';
 import type { Progress } from '../lib/types';
@@ -73,10 +74,11 @@ function Settings({ onExit }: { onExit: () => void }) {
     <section class="block settings">
       <label>Цель на день<select value={set.goalMin} onChange={(e) => setSettings({ goalMin: Number((e.target as HTMLSelectElement).value) })}>{[5, 10, 15, 20, 30, 45].map((m) => <option key={m} value={m}>{m} минут</option>)}</select></label>
       <Toggle on={set.quick} set={(quick) => setSettings({ quick })} title="Сразу дальше" about="После верного ответа урок идёт сам, без кнопки" />
-      <Toggle on={set.hearts} set={(hearts) => setSettings({ hearts })} title="Сердечки" about="Сколько осталось к концу урока, столько зёрен в награду" />
+      <Toggle on={set.hearts} set={(hearts) => setSettings({ hearts })} title="Петух следит за уроком" about="Ошибки его злят, и он начинает ругаться. Чем он довольнее в конце, тем больше зёрен" />
       <Toggle on={set.speak} set={(speak) => setSettings({ speak })} title="Задания вслух" about={canRecognize() ? 'Речь распознаёт браузер, запись может уходить его разработчику' : 'Запись остаётся на устройстве'} />
       <Toggle on={set.altVoice} set={(altVoice) => setSettings({ altVoice })} title="Второй голос" about={deviceVoice() ? `Голос устройства: ${deviceVoice()!.name}` : 'На этом устройстве нет голоса для европейского португальского'} />
       <Toggle on={set.sounds} set={(sounds) => setSettings({ sounds })} title="Звуковые сигналы" />
+      {hasHaptic() && <Toggle on={set.haptic} set={(haptic) => { setSettings({ haptic }); if (haptic) buzz(20); }} title="Вибрация" about="Лёгкий толчок, когда касаешься слов и ответов" />}
     </section>
     <section class="block"><h3>{account ? `Профиль: ${account.name}` : 'Профиль на сервере'}</h3>
       {account ? <><p>{status}</p><div class="row wrap"><button type="button" class="btn small" onClick={() => void syncNow()}>Сохранить сейчас</button>{sync === 'login' && <button type="button" class="btn small" onClick={() => setAuth(true)}>Войти</button>}<button type="button" class="btn ghost small" onClick={() => void signOut()}>Выйти</button></div></>

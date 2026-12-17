@@ -9,6 +9,7 @@ import { dayKey, dayStats, dueCount, goldIn, isDone, metCount, nextLesson, nextP
 import type { LessonKind, Pack, Progress, SoundSet, Stage, Story, Unit } from '../lib/types';
 import { Chest, Flame, Galo, Grain, Icon, Ring, Tile } from './art';
 import { days, Dialog, plural, Say, Strength, TipBody, wordsN } from './common';
+import { Pt } from './pt';
 import { DialoguePlayer } from './exercises';
 import { BoxCall, BoxDialog, Goals, grainsN, StreakDialog, TalkingRooster } from './game';
 import { Auth, Swatches } from './me';
@@ -232,7 +233,7 @@ export function Reference() {
     {tab === 'words' && units.map((u) => {
       const w = u.words.filter((x) => hit(...x.pt, ...x.ru));
       return w.length > 0 && <section key={u.id}><h3><span lang="pt-PT">{u.title}</span> <small class="muted">{u.ru}</small></h3>
-        <ul class="words">{w.map((x) => { const s = strength(p.cards[x.id]); return <li key={x.id}><Say text={x.pt[0]} /><span class="w"><b lang="pt-PT">{x.pt.join(' / ')}</b><span>{ruOf(x)}{x.note ? ` (${x.note})` : ''}</span></span><Strength n={s} /></li>; })}</ul></section>;
+        <ul class="words">{w.map((x) => { const s = strength(p.cards[x.id]); return <li key={x.id}><Say text={x.pt[0]} /><span class="w"><b lang="pt-PT"><Pt text={x.pt.join(' / ')} ru={ruOf(x)} /></b><span>{ruOf(x)}{x.note ? ` (${x.note})` : ''}</span></span><Strength n={s} /></li>; })}</ul></section>;
     })}
     {tab === 'words' && packs.map((k) => {
       if (!find) return <PackDetails key={k.id} pack={k} />;
@@ -276,7 +277,7 @@ function Method() {
     <h3>Зачем здесь игра</h3>
     <p>Чтобы хотелось вернуться завтра. Для серии хватает одного урока: когда Duolingo отделил серию от дневной цели, через две недели с ним оставалось на 3,3% больше людей. <A href="https://blog.duolingo.com/improving-the-streak">Опыт Duolingo</A></p>
     <p>Пропуск прощается. В опыте с недельной целью люди с парой запасных дней справлялись чаще, чем люди со строгим планом. <A href="https://marketing.wharton.upenn.edu/wp-content/uploads/2016/10/Designing-More-Effective-Goals-by-Using-Emergency-Reserves-A-Field-Experiment.pdf">Исследование о запасных днях</A></p>
-    <p>Ошибки ничего не отнимают: сердечки, которые остались к концу урока, превращаются в зёрна. Чудес от игры не жди, по метаанализу она помогает учиться немного. Дело делают занятия, а не зёрна. <A href="https://opus.bibliothek.uni-augsburg.de/opus4/files/109056/109056.pdf">Sailer, Homner, 2020</A></p>
+    <p>Ошибки ничего не отнимают и не останавливают урок: петух злится и ругается, но после трёх верных ответов подряд отходит. Чудес от игры не жди, по метаанализу она помогает учиться немного. Дело делают занятия, а не зёрна. <A href="https://opus.bibliothek.uni-augsburg.de/opus4/files/109056/109056.pdf">Sailer, Homner, 2020</A></p>
     <h3>Честно о границах</h3>
     <p>Приложения хорошо дают слова и грамматику, а живую речь хуже. Курс доводит до уверенного A2 с основами B1. Чтобы заговорить свободно, с первых недель говори с людьми и слушай португальское радио. Звук здесь синтезированный, не запись носителя.</p>
   </div>;

@@ -11,8 +11,9 @@ const toF = (c: Card): FCard => ({
   last_review: new Date(c.lr), scheduled_days: Math.max(0, Math.round((c.due - c.lr) / DAY)), learning_steps: 0,
 } as FCard);
 
-export function rate(card: Card | undefined, misses: number, now = Date.now()): Card {
-  const g: Grade = misses === 0 ? Rating.Good : misses === 1 ? (card ? Rating.Again : Rating.Hard) : Rating.Again;
+/** hint: ответ верный, но слово подсмотрели, поэтому вернётся оно раньше обычного. */
+export function rate(card: Card | undefined, misses: number, now = Date.now(), hint = false): Card {
+  const g: Grade = misses === 0 ? (hint ? Rating.Hard : Rating.Good) : misses === 1 ? (card ? Rating.Again : Rating.Hard) : Rating.Again;
   const base = card ? toF(card) : ({ due: new Date(now), stability: 0, difficulty: 0, reps: 0, lapses: 0, state: State.New, scheduled_days: 0, learning_steps: 0 } as unknown as FCard);
   const { card: c } = f.next(base, new Date(now), g);
   return { due: startOfDay(+c.due), s: round(c.stability), d: round(c.difficulty), r: c.reps, l: c.lapses, st: c.state, lr: now };

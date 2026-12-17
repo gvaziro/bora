@@ -57,13 +57,15 @@ const LAYERS = ['back', 'feet', 'neck', 'eyes', 'head', 'wing', 'pet'];
 const layer = (id: string) => LAYERS.indexOf(itemById.get(id)?.slot ?? '');
 
 /** Галу: петушок из Барселуша, символ удачи. wear: надетые вещи. */
-export function Galo({ mood = 'ok', size = 120, wear = [] }: { mood?: 'ok' | 'happy' | 'sad'; size?: number; wear?: string[] }) {
+export type Mood = 'ok' | 'happy' | 'sad' | 'cry' | 'angry' | 'mad';
+/** face: только голова, крупно. */
+export function Galo({ mood = 'ok', size = 120, wear = [], face }: { mood?: Mood; size?: number; wear?: string[]; face?: boolean }) {
   const clip = useId(), skin = SKINS[wear.find((id) => id in SKINS) ?? ''];
   const on = wear.filter((id) => !(id in SKINS)).sort((a, b) => layer(a) - layer(b));
   const draw = (set: Record<string, () => JSX.Element>) => on.map((id) => set[id] && <g key={id}>{set[id]()}</g>);
   const look = skin && { '--galo': skin.c[0], '--g1': skin.c[1], '--g2': skin.c[2], '--g3': skin.c[3], '--leg': skin.leg ?? skin.c[2] };
   return (
-    <svg viewBox="0 -14 124 130" width={size} height={size} class={`galo ${mood}`} style={look as any} aria-hidden="true">
+    <svg viewBox={face ? '48 -8 66 66' : '0 -14 124 130'} width={size} height={size} class={`galo ${mood}`} style={look as any} aria-hidden="true">
       {draw(UNDER)}
       <g class="galo-tail">
         <path d="M38 78C10 78 4 50 14 30c4 14 12 20 22 24Z" class="g1" />
@@ -75,16 +77,23 @@ export function Galo({ mood = 'ok', size = 120, wear = [] }: { mood?: 'ok' | 'ha
       <path d={BODY} class="galo-body" />
       {skin?.art && <><clipPath id={clip}><path d={BODY} /></clipPath><g clip-path={`url(#${clip})`}>{skin.art()}</g></>}
       <path d="M71 19c-5-9 4-14 8-7 1-9 12-8 11 0 7-4 11 5 4 10Z" class="g-red" />
-      <path d="M94 34l14 5-14 5Z" fill="#f2b632" />
+      {mood === 'mad' && <path d={BODY} class="galo-body" style={{ fill: '#e2513a', opacity: 0.55 }} />}
+      {mood === 'mad' || mood === 'cry' ? <><path d="M93 37h9l-2 8-7 1Z" fill="#8d1f14" /><path d="M93 31l16 4-16 5Z" fill="#f2b632" /><path d="M93 44l12 3-12 3Z" fill="#e09f1f" /></>
+        : <path d={mood === 'sad' ? 'M94 35l13 7-13 3Z' : 'M94 34l14 5-14 5Z'} fill="#f2b632" />}
       <path d="M92 46c5 2 5 12 0 14-4-3-4-10 0-14Z" class="g-red" />
       {mood === 'happy' && !skin
         ? <path d="M78 34c2-4 7-4 9 0" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" />
         : mood === 'happy' ? <><circle cx="82" cy="33" r="6.500" fill="#fff" /><path d="M78.500 34.500c1.500-3.500 6-3.500 7.500 0" stroke="#15233f" stroke-width="2.600" stroke-linecap="round" fill="none" /></>
-        : <><circle cx="82" cy="33" r="5" fill="#fff" /><circle cx={mood === 'sad' ? 81 : 83.5} cy={mood === 'sad' ? 35 : 33} r="2.4" fill="#15233f" /></>}
+        : <><circle cx="82" cy="33" r={mood === 'mad' ? 6 : 5} fill="#fff" /><circle cx={mood === 'sad' || mood === 'cry' ? 81 : 83.5} cy={mood === 'sad' || mood === 'cry' ? 35 : 33} r={mood === 'mad' ? 1.8 : 2.4} fill="#15233f" /></>}
       <path d="M58 92c-9-7-13-12-9-18 3-4 8-2 9 2 1-4 6-6 9-2 4 6 0 11-9 18Z" class="g-red" />
       {(!skin || skin.dots) && <><g class="g2"><circle cx="74" cy="66" r="2.6" /><circle cx="82" cy="72" r="2.6" /><circle cx="78" cy="82" r="2.6" /><circle cx="42" cy="70" r="2.2" /></g>
         <path d="M66 54c6 4 14 4 20 0M68 60c5 3 11 3 16 0" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".85" /></>}
       {draw(WEAR)}
+      {/* Брови и слёзы рисуются последними: их видно и поверх очков. */}
+      {(mood === 'sad' || mood === 'cry') && <path d="M74 28.500l12-4" stroke="#15233f" stroke-width="2.800" stroke-linecap="round" />}
+      {(mood === 'angry' || mood === 'mad') && <path d={mood === 'mad' ? 'M72 23l17 8' : 'M74 25l14 5'} stroke="#15233f" stroke-width={mood === 'mad' ? 4 : 3.2} stroke-linecap="round" />}
+      {mood === 'cry' && <g class="tears" fill="#6fb7f2"><path d="M79 39c3 4 3 7 0 7s-3-3 0-7Z" /><path d="M85 43c3 4 3 7 0 7s-3-3 0-7Z" /></g>}
+      {mood === 'mad' && <g class="steam" fill="none" stroke="#b9b3c4" stroke-width="2.600" stroke-linecap="round"><path d="M62 20c-4-2-2-6-6-8" /><path d="M60 28c-5 0-4-4-9-4" /></g>}
     </svg>
   );
 }
@@ -142,9 +151,6 @@ export const Icon = ({ name, size = 22 }: { name: string; size?: number }) => (
 );
 export const Grain = ({ size = 22 }: { size?: number }) => (
   <svg viewBox="0 0 24 24" width={size} height={size} class="icon" aria-hidden="true"><path d="M12 2c5 4 7 8 7 12 0 5-3 8-7 8s-7-3-7-8c0-4 2-8 7-12Z" fill="#f6b73c" /><path d="M12 5c-2.500 3-3.500 6-3.500 9 0 2 .8 4 2 5" fill="none" stroke="#fff3cf" stroke-width="1.800" stroke-linecap="round" /></svg>
-);
-export const Heart = ({ full = true }: { full?: boolean }) => (
-  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21C5 15.500 2.500 12 2.500 8.200 2.500 5.300 4.700 3.500 7 3.500c2 0 3.800 1 5 3 1.200-2 3-3 5-3 2.300 0 4.500 1.800 4.500 4.700C21.500 12 19 15.500 12 21Z" fill={full ? '#d2452d' : 'none'} stroke="#d2452d" stroke-width="1.800" /></svg>
 );
 export const Flame = ({ on }: { on: boolean }) => (
   <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 2 3 4 1-2 2-5 1-9Z" fill={on ? '#f08a24' : 'var(--line)'} /><path d="M12 20a3 3 0 0 1-3-3c0-2 2-3 3-5 1 2 3 3 3 5a3 3 0 0 1-3 3Z" fill={on ? '#f2c94c' : 'var(--soft)'} /></svg>

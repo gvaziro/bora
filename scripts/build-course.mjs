@@ -320,22 +320,25 @@ for (const s of trip) if (!s.pt || !s.fact) fail(s.id, 'нужны фраза с
 
 // ——— гардероб петуха и его реплики ———
 const SLOTS = ['skin', 'head', 'eyes', 'neck', 'back', 'wing', 'feet', 'pet'];
-const wardrobe = { sets: [], items: [], says: [] };
+const wardrobe = { sets: [], items: [], says: [], moods: [] };
 {
-  let set = null, talk = false;
+  let set = null, talk = '';
   readFileSync('content/guarda-roupa.txt', 'utf8').split(/\r?\n/).forEach((raw, i) => {
     const line = raw.trim(), at = `guarda-roupa.txt:${i + 1}`;
     if (!line || line.startsWith('# ')) return;
     if (line.startsWith('### ')) {
       const [id, pt, ru] = line.slice(4).split(' | ');
-      talk = id === 'falas'; set = ru ? id : null;
+      talk = id === 'falas' || id === 'ralhos' ? id : ''; set = ru ? id : null;
       if (set) { wardrobe.sets.push({ id, pt, ru }); say(pt); }
       return;
     }
     if (talk) {
       const eq = line.lastIndexOf(' = ');
       if (eq < 0) return fail(at, 'нет « = »');
-      wardrobe.says.push({ pt: line.slice(0, eq), ru: line.slice(eq + 3) }); say(line.slice(0, eq));
+      const [, mood, pt] = line.slice(0, eq).match(/^(?:(\d) \| )?(.+)$/), ru = line.slice(eq + 3);
+      if (!mood === (talk === 'ralhos')) return fail(at, 'у ругани впереди нужен номер настроения');
+      if (mood) wardrobe.moods.push({ mood: Number(mood), pt, ru }); else wardrobe.says.push({ pt, ru });
+      say(pt);
       return;
     }
     const [id, slot, pt, ru, rarity, cost, how] = line.split(' | ');
@@ -347,8 +350,19 @@ const wardrobe = { sets: [], items: [], says: [] };
     say(pt);
   });
   for (const s of wardrobe.sets) if (wardrobe.items.filter((x) => x.set === s.id).length < 3 || wardrobe.items.filter((x) => x.prize === s.id).length !== 1) fail(s.id, 'в наборе нужны три вещи и одна расцветка');
+  for (const m of [0, 2, 3, 4, 5]) if (wardrobe.moods.filter((x) => x.mood === m).length < 4) fail('guarda-roupa.txt', `мало реплик для настроения ${m}`);
   for (let m = 1; m <= 12; m++) if (wardrobe.items.filter((x) => x.month === m).length !== 1) fail('guarda-roupa.txt', `нужна одна вещь месяца ${m}`);
 }
+
+// ——— слова вне списков: для перевода по касанию ———
+const extra = [];
+readFileSync('content/palavras-extra.txt', 'utf8').split(/\r?\n/).forEach((raw, i) => {
+  const line = raw.trim();
+  if (!line || line.startsWith('#')) return;
+  const bar = line.indexOf(' | '), eq = line.lastIndexOf(' = '), tag = line.slice(0, bar);
+  if (bar < 0 || eq < 0 || !/^(x|adv|name|v|a|n[mfb]p?|frase)$/.test(tag)) return fail(`palavras-extra.txt:${i + 1}`, 'нужно: вид | формы = перевод');
+  extra.push([tag, line.slice(bar + 3, eq), line.slice(eq + 3)]);
+});
 
 // ——— глаголы ———
 for (const v of VERBS) {
@@ -370,7 +384,7 @@ const examples = packs.flatMap((k) => k.words.map((w) => w.ex));
 const proper = names([...every((p) => p.pt, (l) => l.pt), ...examples.map((x) => x.pt)]), properRu = names([...every((p) => [p.ru], (l) => l.ru), ...examples.map((x) => x.ru)]);
 
 mkdirSync('src/generated', { recursive: true });
-writeFileSync('src/generated/course.json', JSON.stringify({ stages, packs, talks, trip, wardrobe, proper, properRu, sounds: pairs, stories }));
+writeFileSync('src/generated/course.json', JSON.stringify({ stages, packs, talks, trip, wardrobe, extra, proper, properRu, sounds: pairs, stories }));
 writeFileSync('scripts/audio-list.json', JSON.stringify([...audio].map(([key, text]) => ({ key, text, ...(vowels.has(key) ? { v: vowels.get(key) } : {}) })), null, 0));
 const n = (f) => stages.reduce((a, s) => a + s.units.reduce((b, u) => b + f(u), 0), 0);
 console.log(`этапов ${stages.length}, тем ${unitNo}, слов ${n((u) => u.words.length)}, фраз ${n((u) => u.phrases.length)}, упражнений ${n((u) => u.drills.length)}, реплик ${n((u) => u.dialogue.lines.length)}, наборов ${packs.length} (слов ${packs.reduce((a, k) => a + k.words.length, 0)}), историй ${stories.length}, тем для рассказа ${talks.length}, остановок ${trip.length}, вещей ${wardrobe.items.length}, глаголов ${VERBS.length}, аудио ${audio.size}`);

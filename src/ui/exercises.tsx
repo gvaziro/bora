@@ -2,6 +2,7 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { deviceVoice, fx, play, preload, stopAudio } from '../lib/audio';
 import { check, heard, normalize, sameWords } from '../lib/text';
+import { buzz } from '../lib/haptic';
 import { canRecognize, canRecord, listen, record } from '../lib/speech';
 import { ruOf, shuffle } from '../lib/lesson';
 import { wordById } from '../lib/course';
@@ -10,11 +11,12 @@ import type { Exercise, Line, Word } from '../lib/types';
 import { tenseById } from '../lib/verbs';
 import { Icon } from './art';
 import { Say, TipBody } from './common';
+import { openWord, painted, Pt, wordAt } from './pt';
 import { StoryText } from './stories';
 import { verbTitle } from './verbs';
 
-export type Result = { ok: boolean; title?: string; answer?: string; ru?: string; say?: string; note?: string; silent?: boolean; score?: number; given?: string; why?: string; spoken?: number; known?: boolean };
-export type ExProps<T extends Exercise['t']> = { ex: Extract<Exercise, { t: T }>; locked: boolean; submit: (r: Result) => void };
+export type Result = { ok: boolean; title?: string; answer?: string; ru?: string; say?: string; note?: string; silent?: boolean; score?: number; given?: string; why?: string; spoken?: number; known?: boolean; /** answer по-португальски, а это его перевод: слова ответа можно нажимать */ tr?: string };
+export type ExProps<T extends Exercise['t']> = { ex: Extract<Exercise, { t: T }>; locked: boolean; submit: (r: Result) => void; /** слово подсмотрели до ответа */ peek?: () => void };
 
 const NOTES = {
   accent: 'Верно, но посмотри на знаки над буквами:',
@@ -24,13 +26,18 @@ const NOTES = {
 const Check = ({ onClick, disabled, text = 'Проверить' }: { onClick: () => void; disabled?: boolean; text?: string }) => (
   <div class="foot"><button type="button" class="btn primary wide" disabled={disabled} onClick={onClick} data-enter>{text}</button></div>
 );
+/** Отклик на касание: толчок под пальцем и мягкая нота. n: каким по счёту встало слово. */
+const touch = (n = 0, off = false) => {
+  buzz(off ? 6 : 10);
+  if (getProgress().settings.sounds) { if (off) fx.untap(n); else fx.tap(n); }
+};
 /** Второй голос помогает привыкнуть к разным людям, а не к одному диктору. */
 const alt = () => getProgress().settings.altVoice && Math.random() < 0.35;
 
 /** Пример с выделенным словом. */
 export const Example = ({ word }: { word: Word }) => {
-  const { pt, at: [from, len] } = word.ex!;
-  return <>{pt.slice(0, from)}<b>{pt.slice(from, from + len)}</b>{pt.slice(from + len)}</>;
+  const { pt, ru, at } = word.ex!;
+  return <Pt text={pt} ru={ru} bold={at} />;
 };
 
 export function Intro({ ex, submit }: ExProps<'intro'>) {
@@ -41,14 +48,14 @@ export function Intro({ ex, submit }: ExProps<'intro'>) {
       <p class="task">Новое слово</p>
       <div class="word-card">
         <Say text={w.pt[0]} big />
-        <p class="pt-big" lang="pt-PT">{w.pt[0]}</p>
+        <p class="pt-big" lang="pt-PT"><Pt text={w.pt[0]} ru={ruOf(w)} /></p>
         {w.pt.length > 1 && <p class="muted" lang="pt-PT">{w.pt.slice(1).join(', ')}</p>}
         <p class="ru-big">{w.ru.join(', ')}</p>
         {w.note && <p class="note">{w.note}</p>}
         <Say text={w.pt[0]} slow />
       </div>
       {w.ex && <div class="row quote"><Say text={w.ex.pt} label="Послушать пример" /><div><p lang="pt-PT"><Example word={w} /></p><p class="muted small">{w.ex.ru}</p></div></div>}
-      <p class="muted">Повтори вслух два раза</p>
+      <p class="muted">Повтори вслух два раза{Object.keys(getProgress().lessons).length < 4 && '. А если коснуться любого португальского слова, откроется перевод и правило'}</p>
     </div>
     <div class="foot col"><button type="button" class="btn primary wide" data-enter onClick={() => submit({ ok: true, silent: true })}>Дальше</button>
       {ex.skippable && <button type="button" class="btn ghost wide" onClick={() => submit({ ok: true, silent: true, known: true })}>Уже знаю</button>}</div>
@@ -62,39 +69,41 @@ export function Tip({ ex, submit }: ExProps<'tip'>) {
   </>;
 }
 
-type OptionsProps = { options: string[]; picked: string | null; answer: string; locked: boolean; onPick: (o: string) => void; lang?: string };
-export function Options({ options, picked, answer, locked, onPick, lang }: OptionsProps) {
-  return <div class="options" role="group">{options.map((o, i) => (
-    <button type="button" key={o} lang={lang} data-key={i + 1} disabled={locked}
-      class={`option ${picked === o ? 'picked' : ''} ${locked && o === answer ? 'right' : ''} ${locked && picked === o && o !== answer ? 'wrong' : ''}`}
-      onClick={() => onPick(o)}><span class="num">{i + 1}</span><span>{o}</span></button>
-  ))}</div>;
+type OptionsProps = { options: string[]; picked: string | null; answer: string; locked: boolean; onPick: (o: string) => void; lang?: string; ru?: string };
+/** До ответа варианты выбирают, а после ответа португальские слова в них можно нажимать. ru: перевод верного. */
+export function Options({ options, picked, answer, locked, onPick, lang, ru }: OptionsProps) {
+  return <div class="options" role="group">{options.map((o, i) => {
+    const cls = `option ${picked === o ? 'picked' : ''} ${locked && o === answer ? 'right' : ''} ${locked && picked === o && o !== answer ? 'wrong' : ''}`;
+    return locked && lang ? <div key={o} lang={lang} class={cls}><span class="num">{i + 1}</span><span><Pt text={o} ru={o === answer ? ru : undefined} /></span></div>
+      : <button type="button" key={o} lang={lang} data-key={i + 1} disabled={locked} class={cls} onClick={() => onPick(o)}><span class="num">{i + 1}</span><span>{o}</span></button>;
+  })}</div>;
 }
 
 /** Что значит выбранный неверный вариант: тогда ошибка учит сразу двум словам. */
 function meaning(o: string): string | undefined {
   for (const { word } of wordById.values()) {
-    if (word.pt[0] === o) return `${o} значит «${ruOf(word)}».`;
-    if (ruOf(word) === o) return `«${o}» по-португальски ${word.pt[0]}.`;
+    if (word.pt[0] === o) return `{${o}} значит «${ruOf(word)}».`;
+    if (ruOf(word) === o) return `«${o}» по-португальски {${word.pt[0]}}.`;
   }
 }
-export function Choice({ ex, locked, submit }: ExProps<'choice'>) {
+export function Choice({ ex, locked, submit, peek }: ExProps<'choice'>) {
   const [pick, setPick] = useState<string | null>(null);
   const voice = useMemo(alt, []);
   useEffect(() => { if (ex.dir !== 'ru-pt') void play(ex.say, { alt: voice }); }, []);
   const go = (o: string) => {
     setPick(o);
     if (ex.dir === 'ru-pt') void play(o);
-    submit({ ok: o === ex.answer, answer: ex.dir === 'ru-pt' ? ex.answer : `${ex.say} — ${ex.answer}`, say: ex.say, why: o === ex.answer ? undefined : meaning(o) });
+    const toPt = ex.dir === 'ru-pt', ok = o === ex.answer;
+    submit({ ok, answer: toPt ? ex.answer : ex.say, tr: toPt ? ex.prompt : ex.answer, ru: toPt || ok ? undefined : ex.answer, say: ex.say, why: o === ex.answer ? undefined : meaning(o) });
   };
   return <div class="body">
     <p class="task">{ex.dir === 'audio-ru' ? 'Что ты слышишь?' : ex.dir === 'ru-pt' ? 'Как это по-португальски?' : 'Что это значит?'}</p>
     <div class="prompt">
       {ex.dir === 'audio-ru' ? <div class="row"><Say text={ex.say} big alt={voice} /><Say text={ex.say} slow /></div>
-        : ex.dir === 'pt-ru' ? <><Say text={ex.say} /><p class="pt-big" lang="pt-PT">{ex.prompt}</p></>
+        : ex.dir === 'pt-ru' ? <><Say text={ex.say} /><p class="pt-big" lang="pt-PT"><Pt text={ex.prompt} ru={locked ? ex.answer : undefined} peek={locked ? undefined : peek} /></p></>
           : <p class="ru-big">{ex.prompt}</p>}
     </div>
-    <Options options={ex.options} picked={pick} answer={ex.answer} locked={locked} onPick={go} lang={ex.dir === 'ru-pt' ? 'pt-PT' : undefined} />
+    <Options options={ex.options} picked={pick} answer={ex.answer} locked={locked} onPick={go} ru={ex.prompt} lang={ex.dir === 'ru-pt' ? 'pt-PT' : undefined} />
   </div>;
 }
 
@@ -116,6 +125,8 @@ export function Match({ ex, submit }: ExProps<'match'>) {
       if (d.length === ex.pairs.length) setTimeout(() => submit({ ok: true, silent: true }), 450);
     } else {
       setBad(true);
+      buzz(45);
+      if (getProgress().settings.sounds) fx.untap(0);
       setTimeout(() => { setBad(false); setA(null); setB(null); }, 500);
     }
   };
@@ -123,8 +134,8 @@ export function Match({ ex, submit }: ExProps<'match'>) {
   return <div class="body">
     <p class="task">Найди пары</p>
     <div class="match">
-      <div>{left.map((t) => { const gone = done.includes(t); return <button type="button" key={t} lang="pt-PT" disabled={gone || bad} class={cls(a === t, gone)} onClick={() => { void play(t); pair(t, b); }}>{t}</button>; })}</div>
-      <div>{right.map((t) => { const gone = done.some((d) => ruFor(d) === t); return <button type="button" key={t} disabled={gone || bad} class={cls(b === t, gone)} onClick={() => pair(a, t)}>{t}</button>; })}</div>
+      <div>{left.map((t) => { const gone = done.includes(t); return <button type="button" key={t} lang="pt-PT" disabled={gone || bad} class={cls(a === t, gone)} onClick={() => { buzz(); void play(t); pair(t, b); }}>{t}</button>; })}</div>
+      <div>{right.map((t) => { const gone = done.some((d) => ruFor(d) === t); return <button type="button" key={t} disabled={gone || bad} class={cls(b === t, gone)} onClick={() => { if (a) buzz(); else touch(1); pair(a, t); }}>{t}</button>; })}</div>
     </div>
   </div>;
 }
@@ -149,7 +160,7 @@ function PtInput({ value, set, locked, onEnter, label, short }: InputProps) {
   };
   return <div class="pt-input">
     {short ? <input type="text" {...common} /> : <textarea rows={2} {...common} />}
-    <div class="letters">{LETTERS.map((l) => <button type="button" key={l} disabled={locked} tabIndex={-1} onPointerDown={(e) => e.preventDefault()} onClick={() => put(l)} aria-label={`Буква ${l}`}>{l}</button>)}</div>
+    <div class="letters">{LETTERS.map((l) => <button type="button" key={l} disabled={locked} tabIndex={-1} onPointerDown={(e) => e.preventDefault()} onClick={() => { touch(2); put(l); }} aria-label={`Буква ${l}`}>{l}</button>)}</div>
   </div>;
 }
 const GiveUp = ({ text, onGiveUp, onCheck, disabled }: { text: string; onGiveUp: () => void; onCheck: () => void; disabled: boolean }) => (
@@ -162,12 +173,12 @@ export function TypeIt({ ex, locked, submit }: ExProps<'type'>) {
     if (locked || !normalize(v)) return;
     const r = check(v, ex.answers, ex.strict);
     void play(r.best);
-    submit({ ok: r.ok, answer: r.best, note: r.note && NOTES[r.note], say: r.best, given: v });
+    submit({ ok: r.ok, answer: r.best, tr: ex.prompt, note: r.note && NOTES[r.note], say: r.best, given: v });
   };
   return <>
     <div class="body"><p class="task">Напиши по-португальски</p><div class="prompt"><p class="ru-big">{ex.prompt}</p></div>
       <PtInput value={v} set={setV} locked={locked} onEnter={go} label="Перевод" short={ex.answers[0].length < 28} /></div>
-    {!locked && <GiveUp text="Не знаю" disabled={!normalize(v)} onCheck={go} onGiveUp={() => { void play(ex.answers[0]); submit({ ok: false, title: 'Запомни:', answer: ex.answers[0], say: ex.answers[0] }); }} />}
+    {!locked && <GiveUp text="Не знаю" disabled={!normalize(v)} onCheck={go} onGiveUp={() => { void play(ex.answers[0]); submit({ ok: false, title: 'Запомни:', answer: ex.answers[0], tr: ex.prompt, say: ex.answers[0] }); }} />}
   </>;
 }
 
@@ -178,17 +189,17 @@ export function Dictation({ ex, locked, submit }: ExProps<'dictation'>) {
   const go = () => {
     if (locked || !normalize(v)) return;
     const r = check(v, ex.answers);
-    submit({ ok: r.ok, answer: r.best, ru: ex.ru, note: r.note && NOTES[r.note], say: r.best, given: v });
+    submit({ ok: r.ok, answer: r.best, ru: ex.ru, tr: ex.ru, note: r.note && NOTES[r.note], say: r.best, given: v });
   };
   return <>
     <div class="body"><p class="task">Напиши, что слышишь</p>
       <div class="prompt"><div class="row"><Say text={text} big /><Say text={text} slow /></div></div>
       <PtInput value={v} set={setV} locked={locked} onEnter={go} label="Диктант" /></div>
-    {!locked && <GiveUp text="Не разобрать" disabled={!normalize(v)} onCheck={go} onGiveUp={() => submit({ ok: false, title: 'Вот что было сказано:', answer: text, ru: ex.ru, say: text })} />}
+    {!locked && <GiveUp text="Не разобрать" disabled={!normalize(v)} onCheck={go} onGiveUp={() => submit({ ok: false, title: 'Вот что было сказано:', answer: text, ru: ex.ru, tr: ex.ru, say: text })} />}
   </>;
 }
 
-export function Build({ ex, locked, submit }: ExProps<'build'>) {
+export function Build({ ex, locked, submit, peek }: ExProps<'build'>) {
   const [used, setUsed] = useState<number[]>([]);
   const toRu = ex.dir === 'pt-ru';
   useEffect(() => { if (ex.dir !== 'ru-pt') void play(ex.say); }, []);
@@ -196,16 +207,16 @@ export function Build({ ex, locked, submit }: ExProps<'build'>) {
   const go = () => {
     const r = toRu ? { ok: ex.answers.some((a) => sameWords(a, text)), best: ex.answers[0] } : check(text, ex.answers);
     if (!toRu) void play(r.best);
-    submit({ ok: r.ok, answer: r.best, ru: ex.dir === 'audio-pt' ? ex.prompt : undefined, say: ex.say, given: toRu ? undefined : text });
+    submit({ ok: r.ok, answer: r.best, ru: ex.dir === 'audio-pt' ? ex.prompt : undefined, tr: toRu ? undefined : ex.prompt, say: ex.say, given: toRu ? undefined : text });
   };
   const lang = toRu ? undefined : 'pt-PT';
   return <>
     <div class="body"><p class="task">{ex.dir === 'audio-pt' ? 'Собери то, что слышишь' : toRu ? 'Собери перевод' : 'Собери фразу по-португальски'}</p>
       <div class="prompt">{ex.dir === 'audio-pt' ? <div class="row"><Say text={ex.say} big /><Say text={ex.say} slow /></div>
-        : toRu ? <><Say text={ex.say} /><p class="pt-mid" lang="pt-PT">{ex.prompt}</p></>
+        : toRu ? <><Say text={ex.say} /><p class="pt-mid" lang="pt-PT"><Pt text={ex.prompt} ru={locked ? ex.answers[0] : undefined} peek={locked ? undefined : peek} /></p></>
           : <p class="ru-big">{ex.prompt}</p>}</div>
-      <div class="answer-line" lang={lang} aria-label="Твой ответ">{used.map((i) => <button type="button" key={i} class="chip" disabled={locked} onClick={() => setUsed(used.filter((x) => x !== i))}>{ex.tiles[i]}</button>)}</div>
-      <div class="bank" lang={lang}>{ex.tiles.map((t, i) => <button type="button" key={i} class={`chip ${used.includes(i) ? 'spent' : ''}`} disabled={locked || used.includes(i)} onClick={() => setUsed([...used, i])}>{t}</button>)}</div>
+      <div class="answer-line" lang={lang} aria-label="Твой ответ">{used.map((i, n) => <button type="button" key={i} class="chip in" disabled={locked && toRu} onClick={() => { if (locked) return openWord({ text, i: wordAt(text, used.slice(0, n).reduce((a, x) => a + ex.tiles[x].length + 1, 0)), ru: ex.prompt }); touch(used.indexOf(i), true); setUsed(used.filter((x) => x !== i)); }}>{ex.tiles[i]}</button>)}</div>
+      <div class="bank" lang={lang}>{ex.tiles.map((t, i) => <button type="button" key={i} class={`chip ${used.includes(i) ? 'spent' : ''}`} disabled={locked || used.includes(i)} onClick={() => { touch(used.length); setUsed([...used, i]); }}>{t}</button>)}</div>
     </div>
     {!locked && <Check disabled={!used.length} onClick={go} />}
   </>;
@@ -218,25 +229,30 @@ export function Gap({ ex, locked, submit }: ExProps<'gap'>) {
   const full = ex.text.replace('___', fill(ex.answer));
   const ru = ex.ru || (ex.verb && verbTitle(ex.verb.inf));
   const tense = ex.verb && tenseById.get(ex.verb.tense)!;
-  const [a, b] = ex.text.split('___');
   const done = (val: string) => {
     if (locked || !normalize(val)) return;
     setV(val);
     const r = check(val, [ex.answer], true);
     void play(ex.say);
-    submit({ ok: r.ok, answer: full, ru, note: r.note && NOTES[r.note], say: ex.say, given: ex.text.replace('___', fill(val.trim())), why: r.ok ? undefined : ex.mean?.[val] });
+    submit({ ok: r.ok, answer: full, ru, tr: ru, note: r.note && NOTES[r.note], say: ex.say, given: ex.text.replace('___', fill(val.trim())), why: r.ok ? undefined : ex.mean?.[val] });
   };
   const shown = v && (!ex.typed || locked) ? v : ' ';
   return <>
     <div class="body"><p class="task">{ex.typed ? 'Впиши пропущенное' : ex.label}</p>
-      <div class="prompt col"><p class="pt-mid" lang="pt-PT">{a}<span class={`slot ${v ? 'full' : ''}`}>{shown}</span>{b}</p>
+      <div class="prompt col"><p class="pt-mid" lang="pt-PT"><Pt text={ex.text} ru={ex.verb ? undefined : ru} slot={<span class={`slot ${v ? 'full' : ''}`}>{shown}</span>} /></p>
         {ex.verb ? <><p><b lang="pt-PT">{ex.verb.inf}</b> <span class="muted">{ru!.split(': ')[1]}</span></p><p class="hint"><span lang="pt-PT">{tense!.pt}</span>, {tense!.ru}</p></>
           : <><p class="muted">{ru}</p>{ex.hint && <p class="hint">{ex.hint}</p>}</>}</div>
       {ex.typed ? <PtInput value={v} set={setV} locked={locked} onEnter={() => done(v)} label="Пропущенное слово" short />
         : <Options options={ex.options} picked={v || null} answer={ex.answer} locked={locked} onPick={done} lang="pt-PT" />}
     </div>
-    {ex.typed && !locked && <GiveUp text="Не знаю" disabled={!normalize(v)} onCheck={() => done(v)} onGiveUp={() => { void play(ex.say); submit({ ok: false, title: 'Запомни:', answer: full, ru, say: ex.say }); }} />}
+    {ex.typed && !locked && <GiveUp text="Не знаю" disabled={!normalize(v)} onCheck={() => done(v)} onGiveUp={() => { void play(ex.say); submit({ ok: false, title: 'Запомни:', answer: full, ru, tr: ru, say: ex.say }); }} />}
   </>;
+}
+
+/** Фраза, а после записи голоса она же, но с отметками: что расслышалось, а что нет. */
+export function Heard({ pt, ru, words }: { pt: string; ru: string; words: { w: string; hit: boolean }[] | null }) {
+  const x = words && painted(words.map((w) => ({ w: w.w, c: w.hit ? 'hit' : 'miss' })));
+  return <Pt text={x?.text ?? pt} ru={ru} cls={x?.cls} />;
 }
 
 export function Speak({ ex, submit, skipAll }: ExProps<'speak'> & { skipAll: () => void }) {
@@ -264,7 +280,7 @@ export function Speak({ ex, submit, skipAll }: ExProps<'speak'> & { skipAll: () 
     }
     const best = r.texts.map((t) => heard(t, ex.pt)).sort((x, y) => y.score - x.score)[0];
     setWords(best.words); setTries(tries + 1);
-    if (best.score >= 0.7) submit({ ok: true, title: best.score === 1 ? 'Отлично сказано!' : 'Хорошо, тебя поймут!', answer: ex.pt, ru: ex.ru, say: ex.pt });
+    if (best.score >= 0.7) submit({ ok: true, title: best.score === 1 ? 'Отлично сказано!' : 'Хорошо, тебя поймут!', answer: ex.pt, ru: ex.ru, tr: ex.ru, say: ex.pt });
     else setMsg('Понятно не всё. Послушай ещё раз и повтори слова, выделенные красным.');
   };
   const startRec = async () => {
@@ -287,10 +303,10 @@ export function Speak({ ex, submit, skipAll }: ExProps<'speak'> & { skipAll: () 
   return <>
     <div class="body center"><p class="task">Скажи вслух</p>
       <div class="prompt col"><div class="row"><Say text={ex.pt} /><Say text={ex.pt} slow /></div>
-        <p class="pt-mid" lang="pt-PT">{words ? words.map((x, i) => <span key={i} class={x.hit ? 'hit' : 'miss'}>{x.w} </span>) : ex.pt}</p><p class="muted">{ex.ru}</p></div>
+        <p class="pt-mid" lang="pt-PT"><Heard pt={ex.pt} ru={ex.ru} words={words} /></p><p class="muted">{ex.ru}</p></div>
       {mode === 'review' ? <div class="col">
         <button type="button" class="btn" onClick={() => void compare()}><Icon name="play" /> Образец, потом я</button>
-        <div class="row"><button type="button" class="btn ghost" onClick={() => setMode('idle')}>Ещё раз</button><button type="button" class="btn primary" onClick={() => submit({ ok: true, title: 'Записано', answer: ex.pt, ru: ex.ru })}>Похоже</button></div>
+        <div class="row"><button type="button" class="btn ghost" onClick={() => setMode('idle')}>Ещё раз</button><button type="button" class="btn primary" onClick={() => submit({ ok: true, title: 'Записано', answer: ex.pt, ru: ex.ru, tr: ex.ru })}>Похоже</button></div>
       </div> : <button type="button" class={`mic ${mode === 'rec' ? 'on' : ''}`} onClick={tap} aria-label={mode === 'rec' ? 'Остановить' : 'Говорить'}><Icon name={mode === 'rec' ? 'stop' : 'mic'} size={38} /></button>}
       <p class="muted live" aria-live="polite">{mode === 'rec' ? live || 'Слушаю…' : msg || (mode === 'idle' ? 'Нажми и говори' : 'Сравни себя с образцом')}</p>
     </div>
@@ -302,9 +318,9 @@ type LinesProps = { a?: string; lines: Line[]; showText: boolean; showRu?: boole
 export function DialogueLines({ a, lines, showText, showRu, now, onTap }: LinesProps) {
   const first = a ?? lines[0]?.who;
   return <ol class="lines">{lines.map((l, i) => <li key={i} class={`${l.who === first ? 'a' : 'b'} ${now === i ? 'now' : ''}`}>
-    <button type="button" onClick={() => onTap(i)} aria-label={`Реплика ${i + 1}, послушать`}>
-      <span class="who">{l.who}</span><span lang="pt-PT" class={showText ? '' : 'blur'} aria-hidden={!showText}>{l.pt}</span>{showRu && <span class="ru">{l.ru}</span>}
-    </button></li>)}</ol>;
+    <div class="line" onClick={() => onTap(i)}>
+      <button type="button" class="who" aria-label={`${l.who}, послушать реплику ${i + 1}`}><Icon name="sound" size={15} /> {l.who}</button><span lang="pt-PT" class={showText ? '' : 'blur'} aria-hidden={!showText}>{showText ? <Pt text={l.pt} ru={l.ru} /> : l.pt}</span>{showRu && <span class="ru">{l.ru}</span>}
+    </div></li>)}</ol>;
 }
 
 export function DialoguePlayer({ lines }: { lines: Line[] }) {
@@ -374,10 +390,10 @@ export function Quiz({ ex, locked, submit }: ExProps<'quiz'>) {
 export function Reply({ ex, locked, submit }: ExProps<'reply'>) {
   const [pick, setPick] = useState<string | null>(null);
   useEffect(() => { const l = ex.before.at(-1); if (l) void play(l.pt); }, []);
-  const go = (o: string) => { setPick(o); void play(ex.line.pt); submit({ ok: o === ex.line.pt, answer: ex.line.pt, ru: ex.line.ru, say: ex.line.pt }); };
+  const go = (o: string) => { setPick(o); void play(ex.line.pt); submit({ ok: o === ex.line.pt, answer: ex.line.pt, ru: ex.line.ru, tr: ex.line.ru, say: ex.line.pt }); };
   return <div class="body"><p class="task">Какой ответ подходит?</p>
     <DialogueLines lines={ex.before} showText onTap={(i) => void play(ex.before[i].pt)} />
-    <Options options={ex.options} picked={pick} answer={ex.line.pt} locked={locked} lang="pt-PT" onPick={go} /></div>;
+    <Options options={ex.options} picked={pick} answer={ex.line.pt} ru={ex.line.ru} locked={locked} lang="pt-PT" onPick={go} /></div>;
 }
 
 const SPEED_LEN = 60;
@@ -400,6 +416,7 @@ export function Speed({ ex, submit }: ExProps<'speed'>) {
     if (flash || over) return;
     const ok = o === it.ru;
     setFlash({ o, ok });
+    buzz(ok ? 10 : 45);
     if (ok) { setScore(score + 1); if (getProgress().settings.sounds) fx.right(); }
     setTimeout(() => { setFlash(null); setI(i + 1); }, ok ? 160 : 800);
   };

@@ -1,6 +1,7 @@
 import { Fragment } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { fx, preload, silence, stopAudio } from '../lib/audio';
+import { fx, play, preload, silence, stopAudio } from '../lib/audio';
+import { buzz } from '../lib/haptic';
 import { lessonCards, lessonId, makeLesson, makePack, makeReview, makeRole, makeSpeaking, makeStageTest, makeStory, makeTalk, partId, partWords, shuffle, speedItems, storyId } from '../lib/lesson';
 import { makeVerbs } from '../lib/verbs';
 import { explain, marks } from '../lib/explain';
@@ -8,13 +9,14 @@ import { known, rate } from '../lib/srs';
 import { course, stageOf, unitById, unitIndex, units, wordById } from '../lib/course';
 import { normalize } from '../lib/text';
 import { addDay, dayKey, dayStats, getProgress, nextLesson, nextPart, storyRead, streak, takeFresh, unitDone, update, useStore } from '../lib/store';
-import { boxes, buy, fixQuests, GOLD_GIFT, km, quests, records, settle, trip, week, weekPart, wish } from '../lib/game';
+import { boxes, buy, feel, fixQuests, GOLD_GIFT, km, moodGrains, quests, records, settle, trip, week, weekPart, wish } from '../lib/game';
 import { canRecognize, canRecord } from '../lib/speech';
 import type { Card, DayStats, Exercise, LessonKind, Pack, Stage, Story, Talk, Tense, Unit } from '../lib/types';
-import { Chest, Galo, Grain, Heart, Icon, Tile } from './art';
-import { days, Dialog, plural, Say, TipBody, toast, wordsN } from './common';
-import { Bar, BoxDialog, Confetti, Count, gift, grainsN, newStops, Postcard, QuestRow, Rooster, Week } from './game';
+import { Chest, Galo, Grain, Icon, Tile } from './art';
+import { days, Dialog, plural, Rich, Say, TipBody, toast, wordsN } from './common';
+import { Bar, BoxDialog, Confetti, Count, gift, grainsN, newStops, Postcard, QuestRow, Rooster, scold, Temper, Week, type Scold } from './game';
 import * as X from './exercises';
+import { painted, Pt } from './pt';
 import { Role } from './role';
 import { TalkView } from './talk';
 import { TenseForms, VerbTable } from './verbs';
@@ -32,7 +34,6 @@ export type Session =
   | { mode: 'test'; stage: Stage };
 
 const TEST_ERRORS = 4;
-const HEARTS = 3; // сколько сердечек останется к концу урока, столько зёрен в награду
 
 function make(s: Session): Exercise[] {
   const p = getProgress();
@@ -64,7 +65,7 @@ function soundsOf(e: Exercise): string[] {
   }
 }
 
-type End = { xp: number; right: number; total: number; ms: number; fresh: number; passed?: boolean; grains: number; combo: number; from: number; first: boolean; healed: boolean; got: ReturnType<typeof settle>; moved: string[]; record: string };
+type End = { xp: number; right: number; total: number; ms: number; fresh: number; passed?: boolean; grains: number; combo: number; from: number; first: boolean; healed: boolean; got: ReturnType<typeof settle>; moved: string[]; record: string; mood: number };
 
 /** Под каким именем занятие записано в пройденных. Если оно там уже есть, это повтор. */
 const idOf = (s: Session) => s.mode === 'lesson' ? lessonId(s.unit, s.kind) : s.mode === 'pack' ? partId(s.pack, s.part) : s.mode === 'story' ? storyId(s.story) : s.mode === 'talk' ? s.talk.id : null;
@@ -83,14 +84,15 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
   const [fb, setFb] = useState<X.Result | null>(null);
   const [ask, setAsk] = useState(false);
   const [combo, setCombo] = useState(0);
-  const [lives, setLives] = useState(HEARTS);
+  const [temper, setTemper] = useState({ mood: 0, run: 0 });
+  const [said, setSaid] = useState<Scold | null>(null);
   const [end, setEnd] = useState<End | null>(null);
   const [rule, setRule] = useState<string | null>(null);
   const scroll = useRef<HTMLDivElement>(null);
-  const stat = useRef({ right: 0, total: 0, misses: {} as Record<string, number>, seen: new Set<string>(), known: new Set<string>(), ms: 0, mark: Date.now(), spoken: 0, speed: 0, combo: 0, best: 0, gold: 0 });
+  const stat = useRef({ right: 0, total: 0, misses: {} as Record<string, number>, seen: new Set<string>(), known: new Set<string>(), hints: new Set<string>(), ms: 0, mark: Date.now(), spoken: 0, speed: 0, combo: 0, best: 0, gold: 0 });
   const ex = queue[at];
   const test = session.mode === 'test';
-  const useHearts = (session.mode === 'lesson' || session.mode === 'pack') && p.settings.hearts;
+  const moody = ['lesson', 'pack', 'review', 'verbs', 'story'].includes(session.mode) && p.settings.hearts;
   const errors = stat.current.total - stat.current.right;
 
   useEffect(() => {
@@ -127,7 +129,7 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
     addDay({ ms: s.ms, ...day, ...gain, xp, combo: s.best });
     const got = settle();
     const moved = quests(getProgress(), today).filter((q) => q.have !== had.find((x) => x.id === q.id)?.have).map((q) => q.id);
-    setEnd({ ...rest, ...gain, xp, right: s.right, total: s.total, ms: s.ms, combo: s.best, from, got, moved, record, first: was.lessons + was.reviews === 0 && streak(getProgress()).today, healed: !!streak(before).rescue && !streak(getProgress()).rescue });
+    setEnd({ ...rest, ...gain, xp, mood: moody ? temper.mood : 0, right: s.right, total: s.total, ms: s.ms, combo: s.best, from, got, moved, record, first: was.lessons + was.reviews === 0 && streak(getProgress()).today, healed: !!streak(before).rescue && !streak(getProgress()).rescue });
   };
 
   const finish = () => {
@@ -150,7 +152,7 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
       if (!c) fresh++;
       // Верный ответ раньше срока расписание не меняет: иначе зубрёжка раздувает интервалы.
       if (c && !miss && c.due > now) continue;
-      cards[id] = rate(c, miss, now);
+      cards[id] = rate(c, miss, now, s.hints.has(id));
     }
     const id = idOf(session);
     // Пройденное повторять можно сколько угодно, но новое приносит больше: иначе выгодно гонять один лёгкий урок.
@@ -163,7 +165,7 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
               : session.mode === 'talk' ? 15
                 : session.mode === 'role' ? 5 + s.spoken : s.spoken;
     const xp = old ? Math.ceil(full / 2) : full;
-    const grains = old ? 1 : isLesson ? 2 + (pr.settings.hearts ? lives : HEARTS) : session.mode === 'story' || session.mode === 'talk' ? 4 : session.mode === 'speed' ? 2 : 3;
+    const grains = old ? 1 : isLesson ? 2 + moodGrains(temper.mood) : session.mode === 'story' || session.mode === 'talk' ? 4 : session.mode === 'speed' ? 2 : 3;
     // История, роль и глаголы тоже занятие: день засчитывается в серию.
     const other = session.mode === 'story' ? { lessons: 1 } : session.mode === 'verbs' || session.mode === 'role' || session.mode === 'talk' ? { reviews: s.total || 3 } : {};
 
@@ -177,11 +179,12 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
     }, { fresh });
   };
 
-  const quick = useRef(0), nextRef = useRef(() => {});
+  const quick = useRef(0), nextRef = useRef(() => {}), voice = useRef<object | null>(null);
   const next = () => {
-    clearTimeout(quick.current); quick.current = 0;
+    clearTimeout(quick.current); quick.current = 0; voice.current = null;
     stopAudio();
     setFb(null);
+    setSaid(null);
     stat.current.mark = Date.now();
     if (at + 1 >= queue.length || (test && errors > TEST_ERRORS)) finish();
     else setAt(at + 1);
@@ -198,7 +201,6 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
       if ('options' in copy) copy.options = shuffle(copy.options);
       q = [...queue, copy];
     }
-    if (useHearts && !ex.again) setLives(Math.max(0, lives - 1));
     setQueue(q);
   };
 
@@ -225,8 +227,19 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
     if (ex.t !== 'speak' && !ex.again) { s.combo = r.ok ? s.combo + 1 : 0; s.best = Math.max(s.best, s.combo); setCombo(s.combo); }
     const golden = r.ok && ex.key === gold;
     if (golden) s.gold = GOLD_GIFT;
-    if (getProgress().settings.sounds) { if (golden) fx.coin(); else if (r.ok) fx.right(s.combo); else fx.wrong(); }
-    if (!r.ok && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(60);
+    // Настроение считается всегда: от него зависят зёрна, даже если петуха в уроке спрятали.
+    const felt = ex.t === 'speak' || test ? temper : feel(temper, r.ok);
+    const line = !moody || felt.mood === temper.mood && r.ok ? null : !r.ok ? scold(felt.mood) : temper.mood >= 4 ? scold(0) : null;
+    setTemper(felt);
+    setSaid(line);
+    const sounds = getProgress().settings.sounds;
+    if (sounds) { if (golden) fx.coin(); else if (r.ok) fx.right(s.combo); else if (moody && felt.mood >= 4) fx.grumble(felt.mood > 4); else fx.wrong(); }
+    buzz(r.ok ? 14 : moody && felt.mood > 4 ? [50, 50, 50, 50, 110] : 60);
+    // Злой петух ругается вслух, но сначала даёт дослушать верный ответ.
+    if (line && sounds && (r.ok || felt.mood >= 4)) {
+      const my = voice.current = {};
+      setTimeout(() => void silence().then(() => setTimeout(() => { if (voice.current === my && !document.querySelector('dialog[open]')) void play(line.pt); }, 350)), 500);
+    }
     setFb(r);
     if (r.ok && getProgress().settings.quick && !r.note) {
       // Даём дочитать перевод и дослушать фразу.
@@ -249,7 +262,7 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
   });
-  useEffect(() => () => { clearTimeout(quick.current); quick.current = 0; stopAudio(); }, []);
+  useEffect(() => () => { clearTimeout(quick.current); quick.current = 0; voice.current = null; stopAudio(); }, []);
 
   if (end) return <EndView session={session} end={end} onExit={onExit} onNext={onNext} />;
   if (!ex) return <div class="session"><div class="scroll"><div class="body center"><Galo /><p>Здесь пока нечего тренировать. Сначала пройди пару уроков.</p></div></div><div class="foot"><button type="button" class="btn primary wide" onClick={onExit}>Назад</button></div></div>;
@@ -263,7 +276,7 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
     setAt(at + 1);
   };
   const view = () => {
-    const c = { locked: !!fb, submit };
+    const c = { locked: !!fb, submit, peek: () => { if (ex.card) stat.current.hints.add(ex.card); } };
     switch (ex.t) {
       case 'intro': return <X.Intro ex={ex} {...c} />;
       case 'tip': return <X.Tip ex={ex} {...c} />;
@@ -287,6 +300,7 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
   // Разбор ошибки: что именно не совпало, почему и где об этом прочитать.
   const found = fb && !fb.ok && fb.given && fb.answer && normalize(fb.given) ? explain(fb.given, fb.answer) : null;
   const diff = fb && !fb.ok && fb.given && fb.answer ? marks(fb.given, fb.answer) : null;
+  const right = fb?.answer && fb.tr !== undefined ? painted(diff ? diff.map((m) => ({ w: m.w, glue: m.glue, c: m.ok ? '' : 'mark' })) : [{ w: fb.answer, c: '' }]) : null;
   const verb = ex.t === 'gap' ? ex.verb : undefined;
   const why = fb?.why ?? found?.text;
   // В грамматическом задании правило своё, иначе показываем только уже пройденную тему.
@@ -298,16 +312,16 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
       <button type="button" class="icon-btn" aria-label="Выйти из урока" onClick={() => (stat.current.total || stat.current.spoken ? setAsk(true) : onExit())}><Icon name="close" /></button>
       <div class="bar" role="progressbar" aria-label="Прогресс урока" aria-valuenow={at} aria-valuemin={0} aria-valuemax={queue.length}><i style={{ width: `${(at / queue.length) * 100}%` }} /></div>
       {combo >= 3 && <span class="combo" key={combo} aria-label={`Верных подряд: ${combo}`}>×{combo}</span>}
-      {useHearts && <span class="hearts" aria-label={`Сердечек: ${lives}`}>{[0, 1, 2].map((i) => <Heart key={i} full={i < lives} />)}</span>}
-      {test && <span class="hearts">ошибок {errors} из {TEST_ERRORS}</span>}
+      {moody && <Temper mood={temper.mood} say={said} id={ex.key} />}
+      {test && <span class="count">ошибок {errors} из {TEST_ERRORS}</span>}
     </header>
     {fb?.ok && combo > 0 && combo % 5 === 0 && <div class="cheer" key={`c${combo}`} role="status"><b>{combo} подряд!</b></div>}
     <div class={`scroll ${ex.key === gold ? 'golden' : ''}`} ref={scroll}>{ex.key === gold && <p class="golden-tag"><Icon name="star" size={18} /> Золотое задание: +{grainsN(GOLD_GIFT)}</p>}{ex.again && <p class="again">Ещё раз то, где была ошибка</p>}<Fragment key={ex.key}>{view()}</Fragment></div>
     {fb && <div class={`sheet ${fb.ok ? 'ok' : 'bad'}`} role="status"><div class="sheet-in">
       <div class="sheet-text"><b>{fb.title ?? (fb.ok ? fb.note ?? 'Верно!' : 'Правильно так:')}{fb.ok && ex.key === gold && <span class="gain"> +{GOLD_GIFT} <Grain size={18} /></span>}</b>
-        {fb.answer && (!fb.ok || fb.note || fb.ru || fb.title) && <p class="ans">{fb.say && <Say text={fb.say} />}<span>{diff ? diff.map((m, i) => <Fragment key={i}>{i > 0 && !m.glue && ' '}{m.ok ? m.w : <mark>{m.w}</mark>}</Fragment>) : fb.answer}</span></p>}
+        {fb.answer && (!fb.ok || fb.note || fb.ru || fb.title || ex.t === 'type') && <p class="ans">{fb.say && <Say text={fb.say} />}<span lang={right ? 'pt-PT' : undefined}>{right ? <Pt text={right.text} ru={fb.tr} cls={right.cls} /> : fb.answer}</span></p>}
         {fb.ru && !(verb && !fb.ok) && <p class="small">{fb.ru}</p>}
-        {why && <p class="why">{why}</p>}
+        {why && <p class="why"><Rich text={why} /></p>}
         {!fb.ok && verb && <TenseForms inf={verb.inf} tense={verb.tense} on={verb.person} />}
         {!fb.ok && (verb || ruleUnit) && <button type="button" class="rule-link" onClick={() => setRule(verb ? verb.inf : ruleUnit!)}>{verb ? 'Все времена этого глагола' : 'Открыть правило'}</button>}</div>
       <button type="button" class={`btn wide ${fb.ok ? 'go' : 'stop'}`} onClick={next}>Дальше</button></div></div>}
@@ -339,8 +353,9 @@ function EndView({ session, end, onExit, onNext }: { session: Session; end: End;
   const tale = session.mode === 'pack' && part === undefined ? course.stories.find((x) => x.packs?.includes(session.pack.id) && !storyRead(p, x)) : undefined;
   const onward = !failed && nx && session.mode !== 'test' && session.mode !== 'pack';
   return <div class="session end">{!failed && <Confetti />}<div class="scroll"><div class="body center">
-    {whole ? <div class="panel end-panel">{[0, 1, 2, 3, 4, 5].map((i) => <div key={i} class="tile done" style={{ animationDelay: `${i * 90}ms` }}><Tile stage={course.stages.indexOf(stageOf(unit))} n={unitIndex.get(unit.id)!} /></div>)}</div> : <Rooster mood={failed ? 'ok' : 'happy'} size={140} />}
+    {whole ? <div class="panel end-panel">{[0, 1, 2, 3, 4, 5].map((i) => <div key={i} class="tile done" style={{ animationDelay: `${i * 90}ms` }}><Tile stage={course.stages.indexOf(stageOf(unit))} n={unitIndex.get(unit.id)!} /></div>)}</div> : <Rooster mood={failed ? 'ok' : end.mood >= 4 ? 'angry' : end.mood > 1 ? 'ok' : 'happy'} size={140} />}
     <h1>{title}</h1>
+    {end.mood >= 4 && !failed && <p class="muted">Петух ещё дуется. Но урок засчитан, а следующий раз точно будет легче.</p>}
     {failed && <p>Ошибок больше {TEST_ERRORS}. Начни этап по порядку: знакомые уроки пройдёшь быстро.</p>}
     {end.passed && <p>Все темы этапа открыты. Его слова появятся в повторении в ближайшие две недели, чтобы проверить, что ты их помнишь.</p>}
     <dl class="stats">

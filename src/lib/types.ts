@@ -31,10 +31,11 @@ export type DayStats = { xp: number; ms: number; lessons: number; reviews: numbe
 export type Palette = 'rosa' | 'azul' | 'lavanda' | 'menta' | 'pessego';
 export type Slot = 'skin' | 'head' | 'eyes' | 'neck' | 'back' | 'wing' | 'feet' | 'pet';
 export type Settings = {
-  t: number; goalMin: number; hearts: boolean; speak: boolean; altVoice: boolean;
+  t: number; goalMin: number; hearts: boolean /* петух следит за уроком; раньше здесь были сердечки */; speak: boolean; altVoice: boolean;
   sounds: boolean; theme: 'auto' | 'light' | 'dark'; onboarded: boolean;
   color: Palette; wear: Partial<Record<Slot, string>>;
   quick: boolean; // после верного ответа сразу дальше
+  haptic: boolean; // вибрация под пальцем
   wish?: string; // вещь, на которую ученик копит
 };
 /** Слово, которое ученик записал сам. ctx: предложение, из которого оно взято. */

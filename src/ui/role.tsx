@@ -5,7 +5,7 @@ import { heard } from '../lib/text';
 import { getProgress } from '../lib/store';
 import { Icon } from './art';
 import { Say } from './common';
-import { DialogueLines, type ExProps } from './exercises';
+import { DialogueLines, Heard, type ExProps } from './exercises';
 
 const ROUNDS = ['', 'Реплики перед глазами', 'Только первые буквы', 'Только смысл по-русски'];
 const times: number[] = []; // секунды прошлых кругов этого диалога
@@ -76,8 +76,8 @@ export function Role({ ex, submit }: ExProps<'role'>) {
     <div class="body"><p class="task">{mine ? 'Твоя реплика' : 'Слушай'}</p>
       {past.length > 0 && <DialogueLines lines={past} a={lines[0].who} showText now={mine ? -1 : past.length - 1} onTap={(n) => void play(past[n].pt)} />}
       {mine && <div class="my-turn">
-        {ex.round < 3 && <p class="pt-mid" lang="pt-PT">{words ? words.map((x, n) => <span key={n} class={x.hit ? 'hit' : 'miss'}>{x.w} </span>) : ex.round === 1 ? line.pt : firstLetters(line.pt)}</p>}
-        {ex.round === 3 && words && <p class="pt-mid" lang="pt-PT">{words.map((x, n) => <span key={n} class={x.hit ? 'hit' : 'miss'}>{x.w} </span>)}</p>}
+        {ex.round < 3 && <p class="pt-mid" lang="pt-PT">{words || ex.round === 1 ? <Heard pt={line.pt} ru={line.ru} words={words} /> : firstLetters(line.pt)}</p>}
+        {ex.round === 3 && words && <p class="pt-mid" lang="pt-PT"><Heard pt={line.pt} ru={line.ru} words={words} /></p>}
         <p class={ex.round === 3 ? 'ru-big' : 'muted'}>{line.ru}</p>
         {(msg || rec) && <p class="muted small" aria-live="polite">{rec ? live || 'Слушаю…' : msg}</p>}
       </div>}</div>

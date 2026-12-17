@@ -2,19 +2,44 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { fx, play } from '../lib/audio';
 import { course } from '../lib/course';
-import { activeDays, BOX, boxes, buy, buyIce, canIce, deal, DEALS, grains, ICE_COST, itemById, ITEMS, km, makeDeal, month, MONTHS, openBox, outfit, owned, ownedCount, mixUp, pieces, QUEST_GIFT, quests, RARITY, SETS, SEVEN, SLOTS, STAKE, stopsAt, trip, wear, week, WEEK, type Box, type Kind, type Loot } from '../lib/game';
+import { buzz } from '../lib/haptic';
+import { activeDays, BOX, boxes, buy, buyIce, CALM, canIce, deal, DEALS, grains, ICE_COST, itemById, ITEMS, km, makeDeal, month, moodGrains, MONTHS, MOODS, openBox, outfit, owned, ownedCount, mixUp, pieces, QUEST_GIFT, quests, RARITY, SETS, SEVEN, SLOTS, STAKE, stopsAt, trip, wear, week, WEEK, type Box, type Kind, type Loot } from '../lib/game';
 import { ACHIEVEMENTS, addOwn, dayKey, findOwn, getProgress, setSettings, streak, useStore } from '../lib/store';
 import type { Item, Progress, Slot, Stop } from '../lib/types';
-import { Chest, Flame, Galo, Grain, Icon } from './art';
+import { Chest, Flame, Galo, Grain, Icon, type Mood } from './art';
 import { days, Dialog, plural, Say, toast } from './common';
+import { Pt } from './pt';
 import { Scene } from './scenes';
 
 export const grainsN = (n: number) => `${n} ${plural(n, 'зерно', 'зерна', 'зёрен')}`;
 
 /** Петух в том, что на нём сейчас надето. */
-export function Rooster({ mood, size }: { mood?: 'ok' | 'happy' | 'sad'; size?: number }) {
+export function Rooster({ mood, size, face }: { mood?: Mood; size?: number; face?: boolean }) {
   const { p } = useStore();
-  return <Galo mood={mood} size={size} wear={outfit(p)} />;
+  return <Galo mood={mood} size={size} face={face} wear={outfit(p)} />;
+}
+
+export const FACES: Mood[] = ['happy', 'ok', 'sad', 'cry', 'angry', 'mad'];
+export type Scold = { pt: string; ru: string };
+const lastSaid: Record<number, string> = {};
+/** Что скажет петух при таком настроении. Два раза подряд одно и то же не повторяет. */
+export function scold(mood: number): Scold | null {
+  const list = course.wardrobe.moods.filter((x) => x.mood === mood && x.pt !== lastSaid[mood]);
+  const x = list[Math.floor(Math.random() * list.length)];
+  if (x) lastSaid[mood] = x.pt;
+  return x ?? null;
+}
+/** Голова петуха в уроке: по ней видно, сколько было ошибок. */
+export function Temper({ mood, say, id }: { mood: number; say: Scold | null; id: string }) {
+  const [tip, setTip] = useState(false);
+  const [shut, setShut] = useState('');
+  useEffect(() => { setTip(false); if (!say) return; const t = setTimeout(() => setShut(id), 7000); return () => clearTimeout(t); }, [id, say]);
+  const open = tip || (say && shut !== id);
+  return <div class={`temper m${mood}`}>
+    <button type="button" class="face" aria-label={`Петух ${MOODS[mood]}`} onClick={() => { if (say && !open) { setShut(''); void play(say.pt); } else setTip(!tip); }}><span key={mood} class="face-in"><Rooster face size={44} mood={FACES[mood]} /></span></button>
+    {open && (tip || !say ? <div class="bubble down" role="status"><b>Петух {MOODS[mood]}</b><small>{mood ? `Ошибки его злят, а ${CALM} верных ответа подряд успокаивают.` : 'Ошибок почти нет, он гордится тобой.'} В конце урока: +{grainsN(moodGrains(mood))}</small></div>
+      : <div class="bubble down say-line" role="status" onClick={() => void play(say.pt)}><b lang="pt-PT"><Pt text={say.pt} ru={say.ru} /></b><small>{say.ru}</small></div>)}
+  </div>;
 }
 
 export const Bar = ({ value, label }: { value: number; label?: string }) => <div class="bar" role="img" aria-label={label}><i style={{ width: `${Math.max(0, Math.min(1, value)) * 100}%` }} /></div>;
@@ -38,7 +63,7 @@ export function TripStrip({ onOpen }: { onOpen: () => void }) {
 export function Postcard({ stop }: { stop: Stop }) {
   return <article class="postcard"><Scene name={stop.scene} />
     <div class="postcard-in"><div class="row between"><h3><span lang="pt-PT">{stop.name}</span> <small class="muted">{stop.ru}</small></h3><Say text={stop.name} /></div>
-      <div class="row quote"><Say text={stop.pt} /><span><span lang="pt-PT">{stop.pt}</span><br /><small class="muted">{stop.tr}</small></span></div>
+      <div class="row quote"><Say text={stop.pt} /><span><span lang="pt-PT"><Pt text={stop.pt} ru={stop.tr} /></span><br /><small class="muted">{stop.tr}</small></span></div>
       <p class="small">{stop.fact}</p></div></article>;
 }
 
@@ -101,7 +126,7 @@ export function BoxDialog({ onClose }: { onClose: () => void }) {
     if (!loot) return onClose();
     setGot(loot); setStep('shake');
     if (snd) fx.rattle();
-    navigator.vibrate?.([40, 60, 40, 60, 80]);
+    buzz([40, 60, 40, 60, 80]);
   };
   useEffect(() => {
     if (step !== 'shake' || !got) return;
@@ -131,7 +156,7 @@ export function BoxDialog({ onClose }: { onClose: () => void }) {
 
 // ——— петух отвечает на касание ———
 let said = -1;
-export function TalkingRooster({ size, mood, shown }: { size: number; mood?: 'ok' | 'happy' | 'sad'; shown?: string[] }) {
+export function TalkingRooster({ size, mood, shown }: { size: number; mood?: Mood; shown?: string[] }) {
   const { p } = useStore();
   const [say, setSay] = useState<{ pt: string; ru: string; n: number } | null>(null);
   useEffect(() => { if (!say) return; const t = setTimeout(() => setSay(null), 4500); return () => clearTimeout(t); }, [say]);

@@ -223,3 +223,15 @@ export function settle() {
   if (b && b.done >= b.n) { post(b.key.replace('bet:', 'win:'), b.back); got.push({ text: `Уговор на ${b.n} дней выполнен`, n: b.back }); }
   return got;
 }
+
+// ——— настроение петуха в уроке ———
+export const MOODS = ['доволен', 'спокоен', 'расстроен', 'плачет', 'злится', 'в ярости'];
+export const CALM = 3; // столько верных ответов подряд, и петух отходит на шаг
+/** Ошибка портит настроение на шаг, каждые три верных ответа подряд возвращают шаг обратно. */
+export function feel(now: { mood: number; run: number }, ok: boolean): { mood: number; run: number } {
+  if (!ok) return { mood: Math.min(MOODS.length - 1, now.mood + 1), run: 0 };
+  const run = now.run + 1;
+  return run % CALM || !now.mood ? { mood: now.mood, run } : { mood: now.mood - 1, run };
+}
+/** Прибавка к зёрнам за урок: чем довольнее петух в конце, тем больше. */
+export const moodGrains = (mood: number) => Math.max(0, 3 - mood);

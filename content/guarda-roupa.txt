@@ -148,3 +148,35 @@ Quem canta seus males espanta. = Кто поёт, тот беду прогоня
 Não me faças cócegas! = Не щекочи меня!
 Cuidado com as penas! = Осторожно, перья!
 Que dia tão bonito! = Какой чудесный день!
+
+# Что петух говорит в уроке: настроение | фраза = перевод.
+# 2 расстроен, 3 плачет, 4 злится, 5 в ярости, 0 оттаял после трёх верных ответов подряд.
+### ralhos
+2 | Ai, ai, ai… = Ой-ой-ой…
+2 | Então? Eu acreditava em ti. = Ну что же ты? А я в тебя верил.
+2 | Que pena. Estava tão contente. = Как жаль. А я так радовался.
+2 | Custa-me ver isto. = Больно на это смотреть.
+3 | Partes-me o coração! = Ты разбиваешь мне сердце!
+3 | Não me faças isto! = Не поступай так со мной!
+3 | Estou quase a chorar. = Я сейчас заплачу.
+3 | Assim nunca chego a casa. = Так я никогда до дома не доберусь.
+4 | Outra vez? Não acredito! = Опять? Глазам не верю!
+4 | Estás a brincar comigo? = Ты издеваешься?
+4 | Estás a dormir ou quê? = Ты там спишь, что ли?
+4 | Mas o que é isto? = Это ещё что такое?
+4 | Abre os olhos! = Глаза разуй!
+4 | Usa a cabeça! = Головой думай!
+5 | Fogo, que desastre! = Блин, ну и позорище!
+5 | Chiça, já chega! = Чёрт, да хватит уже!
+5 | Raios te partam! = Да чтоб тебя! Дословно: разрази тебя гром
+5 | Vai dar banho ao cão! = Иди отсюда! Дословно: иди мой собаку
+5 | Vai pentear macacos! = Отвали! Дословно: иди причёсывай обезьян
+5 | Que grande nabo! = Ну и бестолочь! Дословно: вот это репа
+5 | Cabeça de alho chocho! = Дырявая башка! Дословно: голова из гнилого чеснока
+5 | Estou farto disto! = Меня это достало!
+5 | Que porcaria é esta? = Что это за дрянь?
+5 | Nem um pinto erra tanto! = Даже цыплёнок столько не ошибается!
+0 | Até que enfim! = Ну наконец-то!
+0 | Está bem, está bem. Continua. = Ладно, ладно. Продолжай.
+0 | Vês? Afinal sabes. = Вот видишь? Всё-таки умеешь.
+0 | Assim já gosto! = Вот это другое дело!

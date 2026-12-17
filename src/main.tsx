@@ -8,6 +8,7 @@ import { Toasts } from './ui/common';
 import { Me } from './ui/me';
 import { Home, Practice, Reference, Welcome } from './ui/screens';
 import { SessionView, type Session } from './ui/player';
+import { WordSheet } from './ui/word';
 
 const TABS = [['home', 'Путь', 'path'], ['practice', 'Практика', 'practice'], ['ref', 'Справочник', 'book'], ['me', 'Профиль', 'user']] as const;
 
@@ -41,13 +42,13 @@ function App() {
   useLayoutEffect(() => { if (!session) scrollTo(0, scrolls[`${at.tab}/${at.sub}`] ?? 0); }, [at.tab, at.sub, !session]);
   useEffect(() => { busy = !!session || !p.settings.onboarded; refresh(); });
   const due = dueCount(p);
-  if (session) return <><SessionView key={session.n} session={session.s} onExit={exit} onNext={(s) => setSession({ s, n: Date.now() })} /><Toasts /></>;
+  if (session) return <><SessionView key={session.n} session={session.s} onExit={exit} onNext={(s) => setSession({ s, n: Date.now() })} /><WordSheet /><Toasts /></>;
   if (!p.settings.onboarded) return <><Welcome start={start} /><Toasts /></>;
   return <div class="app">
     <main>{at.tab === 'practice' ? <Practice start={start} sub={at.sub} go={go} back={back} /> : at.tab === 'ref' ? <Reference /> : at.tab === 'me' ? <Me sub={at.sub} go={go} back={back} /> : <Home start={start} go={go} />}</main>
     <nav class="nav" aria-label="Разделы"><span class="logo"><Galo size={42} /> Bora</span>
       {TABS.map(([id, title, icon]) => <button type="button" key={id} aria-current={at.tab === id ? 'page' : undefined} onClick={() => go(id)}><Icon name={icon} size={24} />{title}{id === 'practice' && due > 0 && <span class="dot" aria-label={`Ждут повторения: ${due}`}>{due > 99 ? '99+' : due}</span>}</button>)}</nav>
-    <Toasts />
+    <WordSheet /><Toasts />
   </div>;
 }
 

@@ -15,6 +15,8 @@ let finish: (() => void) | null = null;
 // Записи есть для всего курса, но не для слов, которые ученик добавил сам.
 let all: Set<string> | null = null;
 const recorded = () => (all ??= new Set([...units.flatMap(allAudioOf), ...soundAudio(), ...storyAudio(), ...tripAudio(), ...wardrobeAudio(), ...verbAudio(), ...packAudio(), ...talkAudio()].map((t) => t.trim())));
+/** Есть живая запись, а не голос устройства. */
+export const hasClip = (text: string) => recorded().has(text.trim());
 export const canSay = (text: string) => !!text && (recorded().has(text.trim()) || !!deviceVoice());
 
 const blobs = new Map<string, Promise<string>>();
@@ -34,6 +36,7 @@ export const preload = (texts: string[]) => texts.filter((t) => recorded().has(t
 export function unlockAudio() {
   if (unlocked) return;
   unlocked = true;
+  try { ctx ??= new AudioContext(); void ctx.resume(); } catch { /* без сигналов тоже можно */ } // заранее, чтобы первое касание не опоздало
   el.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
   el.play().catch(() => { unlocked = false; });
 }
@@ -117,7 +120,17 @@ function tone(notes: [number, number, number][], type: OscillatorType = 'sine', 
     }
   } catch { /* без звука тоже можно */ }
 }
+/** Щипок, похожий на маримбу: мягкое начало, короткий звонкий призвук, быстрое затухание. */
+function pluck(f: number, vol: number) {
+  tone([[f, 0, 0.22]], 'sine', vol);
+  tone([[f * 3.98, 0, 0.05]], 'sine', vol * 0.35);
+}
+const SCALE = [0, 2, 4, 7, 9]; // пентатоника: любые ноты подряд звучат складно
 export const fx = {
+  /** Касание слова. n: каким по счёту оно встало во фразу, с каждым словом нота выше. */
+  tap: (n = 0) => { const i = Math.min(n, 11); pluck(523.25 * 2 ** ((SCALE[i % 5] + 12 * Math.floor(i / 5)) / 12), 0.13); },
+  /** Слово вернулось на место. */
+  untap: (n = 0) => { const i = Math.min(n, 11); pluck(261.63 * 2 ** ((SCALE[i % 5] + 12 * Math.floor(i / 5)) / 12), 0.1); },
   /** combo: чем длиннее цепочка верных ответов, тем выше звук. */
   right: (combo = 0) => { const k = 2 ** (Math.min(combo, 12) / 12); tone([[660 * k, 0, 0.12], [988 * k, 0.09, 0.22]]); },
   coin: () => tone([[1319, 0, 0.08], [1760, 0.07, 0.25]], 'sine', 0.09),
@@ -126,6 +139,8 @@ export const fx = {
   open: (rarity = 1) => tone([523, 659, 784, 1047, 1319, 1568].slice(0, 2 + rarity).map((f, i) => [f, i * 0.09, 0.3] as [number, number, number]).concat(rarity > 2 ? [[2093, 0.55, 0.7], [2637, 0.62, 0.8]] : []), 'sine', 0.1),
   crow: () => tone([[440, 0, 0.09], [587, 0.09, 0.09], [880, 0.18, 0.3], [700, 0.42, 0.22]], 'triangle', 0.07),
   wrong: () => tone([[220, 0, 0.18], [175, 0.12, 0.25]], 'triangle'),
+  /** Петух сердится. mad: уже в ярости. */
+  grumble: (mad = false) => tone(mad ? [[392, 0, 0.09], [294, 0.07, 0.1], [392, 0.16, 0.09], [247, 0.23, 0.12], [165, 0.34, 0.3]] : [[262, 0, 0.1], [208, 0.09, 0.12], [156, 0.2, 0.26]], 'sawtooth', mad ? 0.06 : 0.045),
   done: () => tone([[523, 0, 0.18], [659, 0.12, 0.18], [784, 0.24, 0.18], [1047, 0.36, 0.4]]),
 };
 

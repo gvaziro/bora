@@ -1,7 +1,8 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { canSay, play } from '../lib/audio';
 import { Icon } from './art';
+import { Pt } from './pt';
 
 export function Say({ text, big, slow, alt, label }: { text: string; big?: boolean; slow?: boolean; alt?: boolean; label?: string }) {
   const [on, setOn] = useState(false);
@@ -18,11 +19,11 @@ export function Say({ text, big, slow, alt, label }: { text: string; big?: boole
   return <button type="button" class={`say ${big ? 'big' : ''} ${on ? 'on' : ''}`} onClick={go} aria-label={label ?? (slow ? 'Послушать медленно' : 'Послушать')}><Icon name={slow ? 'slow' : 'sound'} size={big ? 34 : 20} /></button>;
 }
 
-/** Мини-разметка подсказок: **жирный** и {португальский с озвучкой}. */
+/** Мини-разметка подсказок: **жирный** и {португальский: касание озвучит и переведёт}. */
 export function Rich({ text }: { text: string }) {
   return <>{text.split(/(\*\*[^*]+\*\*|\{[^}]+\})/).map((part, i) => {
     if (part.startsWith('**')) return <b key={i}>{part.slice(2, -2)}</b>;
-    if (part.startsWith('{')) { const t = part.slice(1, -1); return <button type="button" key={i} lang="pt-PT" class="pt-chip" onClick={() => void play(t)}>{t}</button>; }
+    if (part.startsWith('{')) { const t = part.slice(1, -1); return <span key={i} lang="pt-PT" class="pt-chip"><Pt text={t} say={t} /></span>; }
     return part;
   })}</>;
 }
@@ -56,7 +57,7 @@ export function Toasts() {
 
 export function Dialog({ onClose, children, label }: { onClose: () => void; children: ComponentChildren; label: string }) {
   const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => { ref.current?.showModal(); }, []);
+  useLayoutEffect(() => { ref.current?.showModal(); }, []);
   return <dialog ref={ref} class="dialog" aria-label={label} onClose={onClose} onClick={(e) => { if (e.target === ref.current) ref.current?.close(); }}><div class="dialog-in">{children}</div></dialog>;
 }
 

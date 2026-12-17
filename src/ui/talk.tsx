@@ -7,6 +7,7 @@ import type { Talk } from '../lib/types';
 import { Icon, Ring } from './art';
 import { Say } from './common';
 import type { ExProps } from './exercises';
+import { Pt } from './pt';
 import type { Session } from './player';
 
 export const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -24,7 +25,7 @@ export function Talks({ start, onExit }: { start: (s: Session) => void; onExit: 
   </div>;
 }
 
-const List = ({ items, ru = true }: { items: Talk['points']; ru?: boolean }) => <ul class="words talk-list">{items.map((x) => <li key={x.pt}><Say text={x.pt} /><span class="w"><b lang="pt-PT">{x.pt}</b>{ru && <span>{x.ru}</span>}</span></li>)}</ul>;
+const List = ({ items, ru = true }: { items: Talk['points']; ru?: boolean }) => <ul class="words talk-list">{items.map((x) => <li key={x.pt}><Say text={x.pt} /><span class="w"><b lang="pt-PT"><Pt text={x.pt} ru={x.ru} /></b>{ru && <span>{x.ru}</span>}</span></li>)}</ul>;
 
 /** План, три круга с обратным отсчётом и сравнение записей. */
 export function TalkView({ ex, submit }: ExProps<'talk'>) {
