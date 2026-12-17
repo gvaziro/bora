@@ -1,0 +1,504 @@
+@@ Работа и свобода | B1 | Собеседование, офис, письма, конъюнктив и свободный разговор
+
+=== Procuro emprego | Ищу работу | 💼
+goal: Рассказать о профессии и опыте
+[words]
+o emprego = работа (место)
+a empresa = компания
+a experiência = опыт
+o currículo = резюме
+o salário = зарплата
+a vaga = вакансия
+o horário = график; расписание
+a equipa = команда
+desempregado / desempregada = безработный
+tempo inteiro = полный день
+contratar = нанимать
+candidatar-se = подавать заявку
+a entrevista = собеседование; интервью
+o chefe / a chefe = начальник; начальница
+[phrases]
+Trabalho na área de informática. = Я работаю в сфере IT.
+Tenho cinco anos de experiência. = У меня пять лет опыта.
+Estou à procura de emprego. / Procuro emprego. / Estou à procura de trabalho. = Я ищу работу.
+Enviei o meu currículo ontem. = Вчера я отправил своё резюме.
+Candidatei-me a uma vaga no Porto. = Я подал заявку на вакансию в Порту.
+Qual é o horário de trabalho? = Какой график работы?
+Trabalho nesta empresa há três anos. = Я работаю в этой компании три года.
+Antes trabalhava num banco. = Раньше я работал в банке.
+Posso trabalhar a partir de casa? / Posso trabalhar de casa? = Можно работать из дома?
+O salário é bruto ou líquido? = Зарплата до или после вычета налогов?
+Quando posso começar? = Когда я могу начать?
+É um contrato a tempo inteiro. = Это договор на полный день.
+[tip] Há, desde, durante: сколько времени
+{há} + настоящее | {Trabalho aqui há três anos.} (и сейчас работаю)
+{há} + прошедшее | {Saí do banco há um ano.} (год назад)
+{desde} + точка начала | {Trabalho aqui desde 2022.}
+{durante} + завершённый срок | {Trabalhei lá durante dois anos.}
+О профессии говорят без артикля: {Sou engenheiro}, {Sou professora}. Артикль нужен, если есть уточнение: {Sou uma boa professora.}
+О контракте:
+- {recibos verdes} — работа на себя по счетам, как самозанятый.
+- {subsídio de férias}, {subsídio de Natal} — 13-я и 14-я зарплаты, по закону положены наёмным работникам.
+- {líquido} — на руки, {bruto} — до налогов.
+[drills]
+Trabalho aqui ___ três anos. | há; desde; durante = Я работаю здесь уже три года.
+Trabalho aqui ___ janeiro. | desde; há; durante = Я работаю здесь с января.
+Morei em Faro ___ dois anos e depois mudei-me para Lisboa. | durante; desde; há = Я прожил в Фару два года, а потом переехал в Лиссабон.
+Candidatei-me ___ uma vaga. | a; em; por = Я подал заявку на вакансию.
+Estou à procura ___ emprego. | de; do; por = Я ищу работу.
+Antes ___ num banco. (trabalhar, eu) | trabalhava; trabalhavas; trabalho = Раньше я работал в банке.
+Sou ___. (мужчина) | engenheiro; engenharia; engenheiros = Я инженер.
+Trabalho ___ área de informática. | na; da; à = Я работаю в сфере IT.
+[dialogue] Разговор со знакомым
+Rui: Então, como vai a procura de emprego? = Ну, как идут поиски работы?
+Ivan: Enviei dez currículos e só recebi duas respostas. = Я отправил десять резюме и получил только два ответа.
+Rui: É normal. Em que área procuras? = Это нормально. В какой сфере ищешь?
+Ivan: Informática. Tenho seis anos de experiência. = IT. У меня шесть лет опыта.
+Rui: A minha empresa está a contratar! Queres que fale com o meu chefe? = Моя компания как раз нанимает! Хочешь, я поговорю с начальником?
+Ivan: A sério? Seria ótimo! = Серьёзно? Было бы отлично!
+Rui: Manda-me o teu currículo hoje. = Пришли мне своё резюме сегодня.
+[quiz]
+Сколько ответов получил Иван? | два; десять; ни одного
+Сколько у него опыта? | шесть лет; два года; десять лет
+Что сделает Rui? | поговорит с начальником; напишет резюме; уволится
+
+=== A entrevista | Собеседование | 🤝
+goal: Пройти собеседование на португальском
+[words]
+o ponto forte = сильная сторона
+o desafio = вызов; задача
+responsável = ответственный
+a formação = образование; обучение
+o curso = курс; учёба в вузе
+aprender = учиться; выучить
+melhorar = улучшать
+a disponibilidade = доступность; готовность
+o objetivo = цель
+conseguir = удаваться; смочь
+resolver = решать (проблему)
+o projeto = проект
+a carreira = карьера
+a mudança = перемена; переезд
+[phrases]
+Fale-me um pouco de si. = Расскажите немного о себе.
+Quais são os seus pontos fortes? = Какие у вас сильные стороны?
+Aprendo depressa e gosto de trabalhar em equipa. = Я быстро учусь и люблю работать в команде.
+Tirei o curso de Economia. = Я окончил экономический факультет.
+Porque quer trabalhar connosco? = Почему вы хотите работать у нас?
+Gostaria de crescer na empresa. / Gostava de crescer na empresa. = Мне хотелось бы расти в компании.
+Consegui resolver o problema. = Мне удалось решить проблему.
+Estou à procura de novos desafios. = Я ищу новые вызовы.
+Qual é a sua disponibilidade? / Quando pode começar? = Когда вы готовы приступить?
+Posso começar já no próximo mês. = Могу начать уже в следующем месяце.
+O meu português ainda não é perfeito, mas melhora todos os dias. = Мой португальский пока не идеален, но становится лучше с каждым днём.
+Tem alguma pergunta para nós? = У вас есть к нам вопросы?
+[tip] Condicional: «хотел бы, мог бы»
+Окончания добавляются к инфинитиву:
+eu | {gostaria}
+tu | {gostarias}
+ele, ela | {gostaria}
+nós | {gostaríamos}
+eles, elas | {gostariam}
+Исключения: {faria}, {diria}, {traria}.
+- На собеседовании уместны {Gostaria de…}, {Poderia…?}, {Seria possível…?}
+- В обычной речи вместо него часто имперфект: {Gostava de ir}, {Podias ajudar-me?} Смысл тот же, тон проще.
+**Conseguir** и **poder**: {Não posso} — мне нельзя или я занят, {Não consigo} — пробую, но не получается.
+[drills]
+Eu ___ de trabalhar convosco. (gostar, condicional) | gostaria; gostarias; gostariam = Мне хотелось бы работать с вами.
+Nós ___ ajudar. (poder, condicional) | poderíamos; poderiam; poderia = Мы могли бы помочь.
+___ possível mudar a data? (ser, condicional) | Seria; Serias; Seriam = Можно ли было бы перенести дату?
+O que ___ no meu lugar? (fazer, tu, condicional) | farias; fazerias; faria = Что бы ты сделал на моём месте?
+Não ___ abrir o ficheiro. (пробую, не выходит) | consigo; posso; sei = У меня не получается открыть файл.
+Fale-me um pouco de ___. (вы) | si; mim; ti = Расскажите немного о себе.
+Estou à procura ___ novos desafios. | de; a; por = Я ищу новые вызовы.
+Trabalho bem ___ equipa. | em; na; de = Я хорошо работаю в команде.
+[dialogue] Собеседование
+Diretora: Bom dia, Ivan. Fale-me um pouco de si. = Доброе утро, Иван. Расскажите немного о себе.
+Ivan: Bom dia. Sou programador e trabalho há seis anos na área. = Доброе утро. Я программист и работаю в этой сфере шесть лет.
+Diretora: Porque quer mudar de emprego? = Почему вы хотите сменить работу?
+Ivan: Gostaria de aprender mais e de trabalhar numa equipa maior. = Мне хотелось бы узнать больше и работать в более крупной команде.
+Diretora: E como está o seu português? = А как ваш португальский?
+Ivan: Ainda cometo erros, mas consigo falar com os clientes. = Я ещё делаю ошибки, но могу общаться с клиентами.
+Diretora: Muito bem. Quando poderia começar? = Очень хорошо. Когда вы могли бы начать?
+Ivan: No dia um de março. = Первого марта.
+[quiz]
+Сколько лет Иван работает программистом? | шесть; два; десять
+Почему он меняет работу? | хочет учиться и большую команду; мало платят; далеко от дома
+Когда он может начать? | первого марта; завтра; через полгода
+
+=== No escritório | В офисе | 🖥️
+goal: Участвовать во встречах и решать рабочие вопросы
+[words]
+a reunião = совещание; встреча
+o colega / a colega = коллега
+a tarefa = задача
+o relatório = отчёт
+o cliente / a cliente = клиент
+o ficheiro = файл
+o ecrã = экран
+o rato = мышь
+guardar = сохранять; хранить
+partilhar = делиться
+adiar = откладывать; переносить
+tratar de = заниматься; улаживать
+urgente = срочный
+pronto / pronta = готовый
+[phrases]
+A reunião foi adiada para quinta. = Совещание перенесли на четверг.
+Podes partilhar o ecrã? = Можешь показать экран?
+Vou tratar disso já. = Я сейчас этим займусь.
+O relatório tem de estar pronto até sexta. = Отчёт должен быть готов к пятнице.
+É urgente? = Это срочно?
+É melhor falarmos com o cliente. = Нам лучше поговорить с клиентом.
+Obrigado por me ajudares. / Obrigada por me ajudares. = Спасибо, что помогаешь мне.
+Não consigo abrir o ficheiro. = У меня не получается открыть файл.
+Alguém tem dúvidas? = У кого-нибудь есть вопросы?
+Antes de saíres, fecha a janela. = Перед тем как уйдёшь, закрой окно.
+Quem é que fica com esta tarefa? = Кто возьмёт эту задачу?
+Vamos fazer uma pausa para café. = Давайте сделаем перерыв на кофе.
+[tip] Личный инфинитив: гордость португальского
+Инфинитив в португальском умеет показывать, кто действует. Такое есть почти только здесь.
+eu | {falar}
+tu | {falares}
+ele, ela | {falar}
+nós | {falarmos}
+eles, elas | {falarem}
+Он стоит после предлогов и безличных фраз, когда важно, кто именно:
+- {É melhor falarmos com ele.} — лучше нам поговорить.
+- {Antes de saíres, liga-me.} — перед тем как уйдёшь.
+- {Obrigado por virem!} — спасибо, что пришли.
+- {Para eles perceberem} — чтобы они поняли.
+Он часто избавляет от конъюнктива, поэтому его так любят в речи.
+Офисные слова Португалии: {ficheiro}, {ecrã}, {rato}. В Бразилии это arquivo, tela, mouse.
+[drills]
+É melhor ___ com o cliente. (nós, falar) | falarmos; falamos; falarem = Нам лучше поговорить с клиентом.
+Antes de ___, fecha a janela. (tu, sair) | saíres; sais; saírem = Перед уходом закрой окно.
+Obrigado por ___! (vocês, vir) | virem; vêm; vieram = Спасибо, что пришли!
+É importante eles ___ a tempo. (chegar) | chegarem; chegam; chegar = Важно, чтобы они пришли вовремя.
+Vou tratar ___. (de + isso) | disso; de isso; nisso = Я этим займусь.
+O relatório tem de estar pronto ___ sexta. | até; desde; durante = Отчёт должен быть готов к пятнице.
+A reunião foi ___ para quinta. (adiar) | adiada; adiado; adiar = Совещание перенесли на четверг.
+Trouxe isto para nós ___. (ver) | vermos; vemos; verem = Я принёс это, чтобы мы посмотрели.
+[dialogue] Понедельник в офисе
+Ana: Bom dia! A reunião é às dez, certo? = Доброе утро! Совещание в десять, верно?
+Ivan: Foi adiada para as onze e meia. O cliente pediu. = Его перенесли на половину двенадцатого. Клиент попросил.
+Ana: Ótimo, assim tenho tempo para acabar o relatório. = Отлично, тогда я успею закончить отчёт.
+Ivan: Precisas de ajuda? = Нужна помощь?
+Ana: Podes ver os números antes de eu enviar? = Можешь посмотреть цифры, прежде чем я отправлю?
+Ivan: Claro, partilha o ficheiro comigo. = Конечно, поделись со мной файлом.
+Ana: Obrigada por me ajudares! = Спасибо, что помогаешь!
+[quiz]
+Во сколько теперь совещание? | в 11:30; в 10:00; в 12:30
+Кто попросил перенести? | клиент; Ана; начальник
+Что проверит Иван? | цифры в отчёте; письмо клиенту; договор
+
+=== Com os melhores cumprimentos | Письма и звонки | ✉️
+goal: Написать официальное письмо и поговорить по телефону
+[words]
+o assunto = тема; вопрос
+o anexo = вложение
+em anexo = во вложении
+agradecer = благодарить
+solicitar = запрашивать
+informar = сообщать
+a resposta = ответ
+o pedido = просьба; заказ
+confirmar = подтверждать
+lamentar = сожалеть
+exmo. senhor = уважаемый господин # полностью: excelentíssimo
+os cumprimentos = приветствия; с уважением (в письме)
+o recado = сообщение (передать)
+desligar = вешать трубку; выключать
+[phrases]
+Venho por este meio solicitar uma informação. = Настоящим прошу предоставить информацию.
+Envio em anexo os documentos. = Направляю документы во вложении.
+Agradeço desde já a sua atenção. = Заранее благодарю за внимание.
+Fico a aguardar a sua resposta. / Aguardo a sua resposta. = Жду вашего ответа.
+Com os melhores cumprimentos = С наилучшими пожеланиями
+Lamento, mas não é possível. = Сожалею, но это невозможно.
+Poderia confirmar a data? / Podia confirmar a data? = Не могли бы вы подтвердить дату?
+Queria falar com a doutora Silva, por favor. = Я бы хотел поговорить с доктором Силвой, пожалуйста.
+Quer deixar recado? = Хотите оставить сообщение?
+Um momento, não desligue. = Минутку, не вешайте трубку.
+Ligo mais tarde, então. = Тогда я позвоню позже.
+Acho que me enganei no número. = Кажется, я ошибся номером.
+[tip] Каркас официального письма
+1. Обращение: {Exmo. Senhor} (мужчине), {Exma. Senhora} (женщине), {Exmos. Senhores} (в организацию). Мягче: {Caro João}, {Cara Ana}, {Bom dia, Ana}.
+2. Цель: {Venho por este meio solicitar…} или проще {Gostaria de saber se…}
+3. Вложение: {Envio em anexo…}
+4. Ожидание ответа: {Fico a aguardar a sua resposta.}
+5. Прощание: {Com os melhores cumprimentos}, нейтрально {Cumprimentos}, друзьям {Abraço} или {Beijinhos}.
+- Португальцы ценят титулы: {Doutor}, {Doutora}, {Engenheiro}. Так обращаются к людям с высшим образованием.
+- По телефону отвечают {Estou?} или {Estou, sim?}, а не «Alô».
+[drills]
+Envio ___ anexo os documentos. | em; no; de = Направляю документы во вложении.
+Fico ___ aguardar a sua resposta. | a; de; para = Жду вашего ответа.
+Com os melhores ___. | cumprimentos; comprimentos; obrigados = С наилучшими пожеланиями.
+Um momento, não ___. (desligar) | desligue; desliga; desligues = Минутку, не вешайте трубку.
+___ confirmar a data? (poder, condicional) | Poderia; Podes; Poder = Не могли бы вы подтвердить дату?
+Agradeço ___ já a sua atenção. | desde; de; até = Заранее благодарю за внимание.
+Quer ___ recado? | deixar; deixe; deixa = Хотите оставить сообщение?
+Gostaria de saber ___ é possível. | se; que; porque = Хотелось бы узнать, возможно ли это.
+[dialogue] Звонок в компанию
+Rececionista: Empresa Atlântico, bom dia. Em que posso ajudar? = Компания «Атлантику», доброе утро. Чем могу помочь?
+Olga: Bom dia. Queria falar com o engenheiro Costa, por favor. = Доброе утро. Я бы хотела поговорить с инженером Коштой.
+Rececionista: Quem devo anunciar? = Как вас представить?
+Olga: Olga Petrova. É sobre o contrato. = Ольга Петрова. Это по поводу договора.
+Rececionista: Lamento, mas ele está numa reunião. Quer deixar recado? = Сожалею, но он на совещании. Хотите оставить сообщение?
+Olga: Sim, por favor. Diga-lhe que enviei os documentos por e-mail. = Да, пожалуйста. Передайте ему, что я отправила документы по электронной почте.
+Rececionista: Com certeza. Tenha um bom dia! = Конечно. Хорошего дня!
+[quiz]
+По какому вопросу звонит Ольга? | договор; вакансия; счёт
+Где инженер Кошта? | на совещании; в отпуске; на обеде
+Что он должен узнать? | документы отправлены; встреча отменена; договор подписан
+
+=== Estudar cá | Учёба | 🎓
+goal: Записаться на курс и говорить об учёбе
+[words]
+a universidade = университет
+a aula = урок; занятие
+o exame = экзамен
+a nota = оценка
+inscrever-se = записываться
+a propina = плата за обучение # в Бразилии это «взятка»!
+a bolsa = стипендия
+o trabalho de casa = домашнее задание
+a dúvida = вопрос; сомнение
+passar = сдавать (экзамен); проходить
+reprovar = проваливать (экзамен)
+praticar = практиковать
+o conhecimento = знание
+a língua = язык
+[phrases]
+Inscrevi-me num curso de português. = Я записался на курс португальского.
+Quando começam as aulas? = Когда начинаются занятия?
+Passei no exame! = Я сдал экзамен!
+Tenho uma dúvida. = У меня вопрос.
+Quanto mais pratico, melhor falo. = Чем больше практикуюсь, тем лучше говорю.
+As propinas são caras? = Обучение дорогое?
+Estou a estudar para o exame de amanhã. = Я готовлюсь к завтрашнему экзамену.
+A professora que dá esta aula é do Porto. = Преподавательница, которая ведёт этот урок, из Порту.
+É o livro de que te falei. = Это книга, о которой я тебе говорил.
+Pode explicar outra vez? = Можете объяснить ещё раз?
+Tive uma boa nota. / Tirei uma boa nota. = Я получил хорошую оценку.
+Continuo a aprender todos os dias. = Я продолжаю учиться каждый день.
+[tip] Который, где, чей
+{que} — «который» почти во всех случаях: {O livro que comprei}, {A professora que fala russo}.
+С предлогом предлог идёт вперёд:
+{de que} | {O livro de que te falei}
+{com quem} | {A colega com quem trabalho}
+{onde} | {A cidade onde moro}
+{cujo}, {cuja} | чей (книжное): {O aluno cujo pai é médico}
+- **Continuar a** + инфинитив: продолжать. **Deixar de** + инфинитив: перестать. {Deixei de fumar.}
+- {Quanto mais… mais…} — «чем больше… тем больше».
+Экзамены по португальскому как иностранному проводит CAPLE при Лиссабонском университете: CIPLE (A2), DEPLE (B1), DIPLE (B2).
+[drills]
+O livro ___ comprei é ótimo. | que; quem; onde = Книга, которую я купил, отличная.
+A cidade ___ moro é pequena. | onde; que; quem = Город, где я живу, маленький.
+A colega com ___ trabalho é russa. | quem; cujo; onde = Коллега, с которой я работаю, русская.
+O filme ___ que te falei. | de; em; com = Фильм, о котором я тебе говорил.
+Deixei ___ fumar. | de; a; em = Я бросил курить.
+Continuo ___ estudar. | a; de; em = Я продолжаю учиться.
+___ mais pratico, melhor falo. | Quanto; Como; Tanto = Чем больше практикуюсь, тем лучше говорю.
+Passei ___ exame! | no; o; ao = Я сдал экзамен!
+[dialogue] После экзамена
+Professora: Então, Olga, como correu o exame? = Ну, Ольга, как прошёл экзамен?
+Olga: Acho que bem! A parte oral foi a mais difícil. = Думаю, хорошо! Самой трудной была устная часть.
+Professora: De que é que falaram? = О чём вы говорили?
+Olga: Da cidade onde moro e do meu trabalho. = О городе, где я живу, и о моей работе.
+Professora: Vai ver que passou. Continua a ter aulas? = Вот увидите, вы сдали. Продолжаете заниматься?
+Olga: Claro! Quanto mais aprendo, mais gosto. = Конечно! Чем больше учу, тем больше нравится.
+[quiz]
+Что было самым трудным? | устная часть; письмо; аудирование
+О чём говорила Ольга? | о городе и работе; о семье; о погоде
+Бросит ли она занятия? | нет; да
+
+=== Espero que sim! | Конъюнктив: желания | 🌠
+goal: Выражать желания, просьбы и сомнения
+[words]
+desejar = желать
+esperar que = надеяться, что
+duvidar = сомневаться
+é preciso que = нужно, чтобы
+é possível que = возможно, что
+oxalá = хоть бы; дай бог
+para que = чтобы
+embora = хотя
+sugerir = предлагать
+permitir = разрешать
+a saúde = здоровье
+a sorte = удача; везение
+o sonho = мечта; сон
+viver = жить
+[phrases]
+Espero que corra tudo bem. = Надеюсь, всё пройдёт хорошо.
+Quero que venhas comigo. = Я хочу, чтобы ты пошёл со мной.
+É preciso que assine aqui. = Нужно, чтобы вы подписали здесь.
+Oxalá não chova! = Хоть бы не было дождя!
+Duvido que ele saiba. = Сомневаюсь, что он знает.
+Talvez eu vá amanhã. = Может быть, я пойду завтра.
+Não acho que seja boa ideia. / Não acho que seja uma boa ideia. = Не думаю, что это хорошая идея.
+Embora seja caro, vale a pena. = Хотя это дорого, оно того стоит.
+Que tenhas muita sorte! = Желаю тебе большой удачи!
+Falo devagar para que percebas. = Я говорю медленно, чтобы ты понял.
+É possível que eles cheguem tarde. = Возможно, они приедут поздно.
+Espero que estejas bem. = Надеюсь, у тебя всё хорошо.
+[tip] Presente do conjuntivo
+По-русски мы говорим «хочу, чтобы ты пришёл». Португальский вместо «чтобы» меняет форму глагола.
+Берём форму «eu», убираем -o и ставим «перевёрнутую» гласную:
+falo → | {fale}, {fales}, {fale}, {falemos}, {falem}
+como → | {coma}, {comas}, {coma}, {comamos}, {comam}
+tenho → | {tenha}, {tenhas}, {tenha}, {tenhamos}, {tenham}
+Неправильные: {seja} (ser), {esteja} (estar), {vá} (ir), {saiba} (saber), {queira} (querer), {dê} (dar), {haja} (haver).
+Ты это уже умеешь: вежливый императив {fale}, {beba}, {vá} и есть конъюнктив.
+Когда нужен:
+- желание: {Quero que…}, {Espero que…}
+- сомнение: {Duvido que…}, {Não acho que…}, {Talvez…}
+- необходимость: {É preciso que…}
+- после слов: {para que}, {embora}, {antes que}
+Если действующее лицо одно, хватит инфинитива: {Quero ir.}
+[drills]
+Espero que ___ bem. (estar, tu) | estejas; estás; esteja = Надеюсь, у тебя всё хорошо.
+Quero que ___ comigo. (vir, tu) | venhas; vens; venha = Я хочу, чтобы ты пошёл со мной.
+Talvez ___ amanhã. (chover) | chova; chove; choveu = Может быть, завтра будет дождь.
+É preciso que nós ___ com ele. (falar) | falemos; falamos; falam = Нужно, чтобы мы поговорили с ним.
+Duvido que ele ___ a verdade. (dizer) | diga; diz; dizer = Сомневаюсь, что он говорит правду.
+Embora ___ caro, vou comprar. (ser) | seja; é; sê = Хотя это дорого, я куплю.
+Acho que ele ___ razão. (ter) | tem; tenha; tenhas = Думаю, он прав.
+Quero ___ contigo. (ir) | ir; vá; que vou = Я хочу пойти с тобой.
+[dialogue] Новый год
+Ana: Meia-noite! Bom ano, pessoal! = Полночь! С Новым годом, друзья!
+Rui: Bom ano! O que desejas para este ano? = С Новым годом! Чего ты желаешь себе в этом году?
+Ana: Espero que todos tenham saúde. E tu, Olga? = Надеюсь, все будут здоровы. А ты, Ольга?
+Olga: Quero que os meus pais venham viver para cá. = Я хочу, чтобы мои родители переехали сюда жить.
+Rui: Oxalá venham! E tu, Ivan? = Дай бог, приедут! А ты, Иван?
+Ivan: Espero que o meu chefe me dê mais férias! = Надеюсь, начальник даст мне побольше отпуска!
+Ana: Duvido que isso aconteça! = Сомневаюсь, что такое случится!
+[quiz]
+Чего хочет Ольга? | чтобы приехали родители; больше отпуска; новую работу
+Чего хочет Иван? | больше отпуска; здоровья; зарплату
+Верит ли Ана в желание Ивана? | нет; да
+
+=== Se puder | Если и когда | 🔮
+goal: Говорить об условиях и возможностях
+[words]
+se = если
+quando = когда
+a possibilidade = возможность
+a lotaria = лотерея
+ganhar = зарабатывать; выигрывать
+poupar = экономить; копить
+gastar = тратить
+quem me dera = вот бы мне
+assim que / logo que = как только
+logo que / assim que = сразу как только
+caso = в случае если
+a não ser que = если только не
+comprar casa = купить жильё
+mudar de ideias = передумать
+[phrases]
+Se puder, vou à festa. = Если смогу, приду на вечеринку.
+Quando chegares, liga-me. = Когда приедешь, позвони мне.
+Se tiveres tempo, passa por cá. = Если будет время, заходи.
+Se eu fosse rico, viajava pelo mundo. / Se eu fosse rico, viajaria pelo mundo. = Если бы я был богат, я бы путешествовал по миру.
+Faz como quiseres. = Делай как хочешь.
+Assim que souber, digo-te. / Logo que souber, digo-te. = Как только узнаю, скажу тебе.
+Se não chover, vamos à praia. = Если не будет дождя, пойдём на пляж.
+O que farias se ganhasses a lotaria? / O que fazias se ganhasses a lotaria? = Что бы ты сделал, если бы выиграл в лотерею?
+Se precisares de ajuda, diz. = Если понадобится помощь, скажи.
+Quem me dera ter férias agora! = Вот бы мне сейчас отпуск!
+Quando formos a Lisboa, visitamos-te. = Когда поедем в Лиссабон, навестим тебя.
+Se eu soubesse, dizia-te. = Если бы я знал, я бы тебе сказал.
+[tip] Два «если»: реальное и нереальное
+**Реальное будущее**: se, quando, assim que + futuro do conjuntivo. Берём прошедшее «eles», убираем -am:
+tiveram → | {tiver}, {tiveres}, {tiver}, {tivermos}, {tiverem}
+foram → | {for}, {fores}, {for}, {formos}, {forem}
+puderam → | {puder}, {puderes}, {puder}, {pudermos}, {puderem}
+{Se tiver tempo, vou.} {Quando chegares, liga-me.}
+У правильных глаголов форма совпадает с личным инфинитивом: {falar}, {falares}, {falarmos}.
+**Нереальное**: se + imperfeito do conjuntivo, а во второй части condicional или imperfeito:
+{Se eu fosse rico, viajava.} | Если бы я был богат, путешествовал бы.
+{Se tivesse tempo, ia.} | Если бы было время, пошёл бы.
+- В русском после «если» и «когда» обычное будущее, поэтому руки тянутся написать «quando chegas». Правильно {quando chegares}.
+[drills]
+Se ___ tempo, liga-me. (ter, tu) | tiveres; tens; terás = Если будет время, позвони мне.
+Quando ___ a casa, descanso. (chegar, eu) | chegar; chego; chegarei = Когда приду домой, отдохну.
+Se eu ___ rico, comprava uma casa. (ser) | fosse; for; era = Если бы я был богат, купил бы дом.
+Faz como ___. (querer, tu) | quiseres; queres; queiras = Делай как хочешь.
+Se não ___, vamos à praia. (chover) | chover; chove; chuva = Если не будет дождя, пойдём на пляж.
+Assim que ___, digo-te. (saber, eu) | souber; sei; saberei = Как только узнаю, скажу тебе.
+Se eu ___, ajudava-te. (poder) | pudesse; puder; posso = Если бы я мог, я бы тебе помог.
+Quando nós ___ ao Porto, vamos ver o rio. (ir) | formos; vamos; fomos = Когда поедем в Порту, пойдём смотреть реку.
+[dialogue] Мечты о доме
+Olga: Se ganhássemos a lotaria, o que fazias? = Если бы мы выиграли в лотерею, что бы ты сделал?
+Marido: Comprava uma casa perto do mar. = Купил бы дом у моря.
+Olga: Com jardim? = С садом?
+Marido: Claro! E tu deixavas de trabalhar? = Конечно! А ты бы бросила работать?
+Olga: Não, mas trabalhava menos. = Нет, но работала бы меньше.
+Marido: Se pouparmos bem, talvez consigamos em cinco anos. = Если будем хорошо копить, может, получится за пять лет.
+Olga: Quando tivermos a casa, fazemos uma grande festa! = Когда у нас будет дом, устроим большой праздник!
+[quiz]
+Что купил бы муж? | дом у моря; машину; квартиру в центре
+Бросила бы Ольга работу? | нет, но работала бы меньше; да; нет, работала бы больше
+Что они сделают, когда купят дом? | праздник; ремонт; сад
+
+=== Falar à vontade | Свободный разговор | 🎉
+goal: Связно говорить на любую тему и не останавливаться
+[words]
+à vontade = свободно; непринуждённо
+no entanto = однако
+aliás = более того; к слову
+ou seja = то есть
+quer dizer = значит; я имею в виду
+por exemplo = например
+em geral = в общем
+sobretudo = прежде всего; особенно
+apesar de = несмотря на
+a cultura = культура
+habituar-se = привыкать
+sentir falta de = скучать по; не хватать
+valer a pena = стоить того
+orgulhoso / orgulhosa = гордый
+[phrases]
+Como é que se chama aquela coisa para abrir garrafas? = Как называется та штука, чтобы открывать бутылки?
+Quer dizer, depende. = Ну то есть, зависит.
+Já me habituei à vida aqui. = Я уже привык к здешней жизни.
+Apesar da chuva, gosto do inverno. = Несмотря на дождь, я люблю зиму.
+Vale a pena aprender português. = Португальский стоит учить.
+Sinto falta dos meus amigos. / Tenho saudades dos meus amigos. = Мне не хватает моих друзей.
+Estou orgulhoso de ti! / Estou orgulhosa de ti! / Tenho orgulho em ti! = Я горжусь тобой!
+No entanto, ainda tenho muito para aprender. = Однако мне ещё многому нужно научиться.
+Se tivesse de escolher, ficava em Portugal. / Se tivesse de escolher, ficaria em Portugal. = Если бы пришлось выбирать, я бы остался в Португалии.
+Em geral, as pessoas são simpáticas. = В общем, люди приятные.
+Ou seja, tudo mudou. = То есть всё изменилось.
+Esteja à vontade! = Чувствуйте себя как дома!
+[tip] Как не замолчать посреди фразы
+Свободная речь — это не знание всех слов, а умение обойти незнакомое.
+**Описывай**: {Aquela coisa para…} (та штука, чтобы…), {É uma espécie de…} (это что-то вроде…), {O contrário de…} (противоположность…).
+**Тяни время**: {Deixa-me pensar…}, {Como é que se diz…}, {Quer dizer…}, {Pois…}
+**Поправляй себя**: {Ou seja…}, {Aliás…}
+**Возвращай вопрос**: {E tu, o que achas?}
+Связки для длинного рассказа: {primeiro}, {depois}, {entretanto} (тем временем), {no entanto}, {por fim}.
+Что дальше: смотри португальские новости и сериалы на {RTP Play}, слушай радио {Antena 1}, а главное, не переходи на английский в кафе.
+[drills]
+___ da chuva, gosto do inverno. | Apesar; Embora; No entanto = Несмотря на дождь, я люблю зиму.
+___ chova, vou sair. | Embora; Apesar; Por isso = Хотя идёт дождь, я выйду.
+É caro. No ___, vale a pena. | entanto; tanto; contrário = Это дорого. Однако оно того стоит.
+Já me habituei ___ vida aqui. | à; a; na = Я уже привык к здешней жизни.
+Sinto falta ___ meus amigos. | dos; de; aos = Мне не хватает моих друзей.
+Vale a ___ esperar. | pena; penha; preço = Стоит подождать.
+Estou orgulhosa ___ ti. | de; com; em = Я горжусь тобой.
+É uma ___ de pão com queijo. | espécie; especial; exemplo = Это что-то вроде хлеба с сыром.
+[dialogue] Два года спустя
+Rui: Olga, já estás cá há dois anos! Como te sentes? = Ольга, ты здесь уже два года! Как ты себя чувствуешь?
+Olga: Em casa! No início foi difícil, sobretudo a língua. = Как дома! Сначала было трудно, особенно язык.
+Rui: E agora falas à vontade. = А теперь ты свободно говоришь.
+Olga: Quer dizer, ainda cometo erros, mas já não tenho medo. = Ну, я ещё делаю ошибки, но уже не боюсь.
+Rui: De que é que sentes mais falta? = Чего тебе больше всего не хватает?
+Olga: Da minha família. No entanto, se tivesse de escolher outra vez, vinha para cá. = Моей семьи. Однако, если бы пришлось снова выбирать, я бы приехала сюда.
+Rui: Estamos muito orgulhosos de ti! = Мы тобой очень гордимся!
+Olga: Obrigada, malta. Bora beber um café? = Спасибо, ребята. Пойдём выпьем кофе?
+[quiz]
+Сколько Ольга живёт в Португалии? | два года; год; пять лет
+Что было труднее всего сначала? | язык; работа; погода
+Боится ли она делать ошибки? | уже нет; да, очень

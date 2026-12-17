@@ -1,0 +1,482 @@
+@@ Первые шаги | A1 | Поздороваться, представиться, заказать кофе и не потеряться
+
+=== Olá! | Приветствия | 👋
+goal: Поздороваться, поблагодарить и попрощаться
+[words]
+olá = привет
+bom dia = доброе утро # говорят до обеда
+boa tarde = добрый день # после обеда и до темноты
+boa noite = добрый вечер; спокойной ночи # и при встрече, и при прощании
+tudo bem? = как дела?
+obrigado / obrigada = спасибо # мужчина говорит с -o на конце, женщина с -a
+por favor / se faz favor = пожалуйста (просьба)
+de nada = не за что
+sim = да
+não = нет; не
+adeus = до свидания
+até logo = до скорого
+até amanhã = до завтра
+[phrases]
+Olá, tudo bem? = Привет, как дела?
+Tudo bem, obrigado. / Tudo bem, obrigada. = Всё хорошо, спасибо.
+Bom dia! Tudo bem? = Доброе утро! Как дела?
+Sim, tudo bem. E tu? = Да, всё хорошо. А ты?
+Um café, por favor. / Um café, se faz favor. = Один кофе, пожалуйста.
+Não, obrigado. / Não, obrigada. = Нет, спасибо.
+Obrigado e até amanhã! / Obrigada e até amanhã! = Спасибо и до завтра!
+Boa noite e até amanhã. = Спокойной ночи и до завтра.
+Adeus, até logo! = До свидания, до скорого!
+De nada, até logo! = Не за что, до скорого!
+[tip] Как звучит европейский португальский
+Он звучит не так, как бразильский: гласные «съедаются», много шипящих. Для русского уха это удобно, у нас тоже есть редукция.
+- **s на конце слова** звучит как «ш»: {dois}, {obrigados}.
+- **Безударное o** обычно звучит как «у»: {bonito}, {amigo}. В начале слова остаётся «о»: {obrigado}.
+- **Безударное e** почти исчезает: {noite}, {de nada}.
+- **ão** — носовой звук, похож на «áун» без чёткого «н»: {não}, {pão}.
+- **nh** = «нь», **lh** = «ль»: {amanhã}, {mulher}.
+Приветствие зависит от времени: до обеда {bom dia}, потом {boa tarde}, когда темно {boa noite}.
+[drills]
+___ dia! Tudo bem? | Bom; Boa; Bem = Доброе утро! Как дела?
+___ tarde, um café, por favor. | Boa; Bom; Bem = Добрый день, один кофе, пожалуйста.
+___ noite e até amanhã. | Boa; Bom; Tudo = Спокойной ночи и до завтра.
+Tudo ___, obrigado. | bem; bom; boa = Всё хорошо, спасибо.
+Um café, por ___. | favor; nada; logo = Один кофе, пожалуйста.
+Obrigada! — De ___. | nada; favor; logo = Спасибо! — Не за что.
+Adeus, ___ amanhã! | até; de; por = До свидания, до завтра!
+[dialogue] Утро в подъезде
+Ana: Olá, bom dia! = Привет, доброе утро!
+Rui: Bom dia! Tudo bem? = Доброе утро! Как дела?
+Ana: Tudo bem, obrigada. E tu? = Всё хорошо, спасибо. А ты?
+Rui: Tudo bem. Um café? = Всё хорошо. Кофе?
+Ana: Não, obrigada. Até logo! = Нет, спасибо. До скорого!
+Rui: Até logo! = До скорого!
+[quiz]
+Какое время суток в диалоге? | утро; вечер; ночь
+Что Rui предлагает Ане? | кофе; чай; помощь
+Ана соглашается? | нет; да
+
+=== Quem és tu? | Знакомство | 🙋
+goal: Назвать имя, страну и город
+[words]
+eu = я
+tu = ты
+ele = он
+ela = она
+chamo-me = меня зовут
+o nome = имя
+russo / russa = русский (о человеке)
+português / portuguesa = португалец; португальский
+de onde? = откуда?
+moro em = я живу в
+falo = я говорю
+um pouco = немного
+muito prazer = очень приятно
+[phrases]
+Chamo-me Ana. / O meu nome é Ana. = Меня зовут Ана.
+Como te chamas? = Как тебя зовут?
+Eu sou o Pedro. Muito prazer! = Я Педру. Очень приятно!
+De onde és? = Откуда ты?
+Sou da Rússia. = Я из России.
+Tu és português? = Ты португалец?
+Não, não sou português. Sou russo. = Нет, я не португалец. Я русский.
+Moro em Lisboa. = Я живу в Лиссабоне.
+Ela mora no Porto. = Она живёт в Порту.
+Falo um pouco de português. = Я немного говорю по-португальски.
+Qual é o teu nome? = Какое у тебя имя?
+Ele é de Lisboa. = Он из Лиссабона.
+[tip] Глагол ser и пропуск «я»
+В русском мы говорим «я Ана», а в португальском нужен глагол **ser** (быть).
+eu | {sou}
+tu | {és}
+ele, ela | {é}
+nós | {somos}
+eles, elas | {são}
+- Местоимение обычно опускают, по глаголу и так понятно: {Sou russo.}
+- Отрицание: {não} перед глаголом. {Não sou português.}
+- С именами ставят артикль: {Eu sou o Pedro}, {Ela é a Ana}.
+- Города обычно без артикля: {em Lisboa}. Но Порту с артиклем: {no Porto}.
+[drills]
+Eu ___ a Ana. | sou; és; é = Я Ана.
+Tu ___ português? | és; sou; é = Ты португалец?
+Ela ___ de Lisboa. | é; és; sou = Она из Лиссабона.
+Nós ___ russos. | somos; são; sou = Мы русские.
+Eles ___ do Porto. | são; somos; é = Они из Порту.
+Como ___ chamas? | te; me; se = Как тебя зовут?
+___ onde és? | De; Em; Do = Откуда ты?
+Ela mora ___ Porto. | no; em; na = Она живёт в Порту.
+[dialogue] На вечеринке
+Pedro: Olá! Eu sou o Pedro. Como te chamas? = Привет! Я Педру. Как тебя зовут?
+Olga: Chamo-me Olga. Muito prazer! = Меня зовут Ольга. Очень приятно!
+Pedro: De onde és, Olga? = Откуда ты, Ольга?
+Olga: Sou da Rússia, mas moro em Lisboa. = Я из России, но живу в Лиссабоне.
+Pedro: Falas bem português! = Ты хорошо говоришь по-португальски!
+Olga: Obrigada! Falo um pouco. E tu, és de Lisboa? = Спасибо! Немного говорю. А ты из Лиссабона?
+Pedro: Não, sou do Porto. = Нет, я из Порту.
+[quiz]
+Где живёт Ольга? | в Лиссабоне; в Порту; в России
+Откуда Педру? | из Порту; из Лиссабона; из Бразилии
+Как Ольга говорит по-португальски? | немного; совсем не говорит; как носитель
+
+=== No café | В кафе | ☕
+goal: Заказать кофе и еду, попросить счёт
+[words]
+o café = кофе; кафе # в Португалии так называют эспрессо
+o galão = кофе с молоком в стакане
+o chá = чай
+a água = вода
+o pão = хлеб
+o pastel de nata = паштел-де-ната
+a tosta mista = горячий бутерброд с ветчиной и сыром
+o sumo de laranja = апельсиновый сок
+o leite = молоко
+queria = я хотел бы; я хотела бы
+a conta = счёт
+mais alguma coisa? = что-нибудь ещё?
+com = с
+sem = без
+[phrases]
+Queria um café, por favor. = Я бы хотел кофе, пожалуйста.
+Queria um chá sem açúcar. = Я бы хотел чай без сахара.
+Um galão e uma tosta mista, por favor. = Кофе с молоком и горячий бутерброд, пожалуйста.
+Mais alguma coisa? = Что-нибудь ещё?
+É só isso, obrigado. / É só isso, obrigada. / É tudo, obrigado. / É tudo, obrigada. = Это всё, спасибо.
+Uma água sem gás, por favor. = Воду без газа, пожалуйста.
+A conta, por favor. = Счёт, пожалуйста.
+Um café com leite, por favor. = Кофе с молоком, пожалуйста.
+Queria dois pastéis de nata. = Я бы хотел два паштел-де-ната.
+Tem sumo de laranja? = У вас есть апельсиновый сок?
+[tip] Род и артикли: o / a, um / uma
+В португальском два рода: мужской и женский. Учи слово сразу с артиклем.
+определённый | {o café}, {a conta}
+неопределённый | {um café}, {uma água}
+- Слова на **-o** обычно мужские, на **-a** женские: {o sumo}, {a tosta}.
+- {O chá} и {o dia} мужские, хотя кончаются на -a. У слов на **-e** род запоминай: {o leite}, {a noite}.
+- Вместо «я хочу» в кафе говорят {queria}. Это вежливо, как «я бы хотел».
+- {Um café} в Лиссабоне часто называют {uma bica}, в Порту {um cimbalino}.
+[drills]
+Queria ___ café, por favor. | um; uma; a = Я бы хотел кофе, пожалуйста.
+Queria ___ água sem gás. | uma; um; o = Я бы хотел воду без газа.
+___ conta, por favor. | A; O; Um = Счёт, пожалуйста.
+___ pão é bom. | O; A; Uma = Хлеб хороший.
+Um chá ___ açúcar, por favor. | sem; com; de = Чай без сахара, пожалуйста.
+Um café ___ leite. | com; sem; em = Кофе с молоком.
+Mais ___ coisa? | alguma; algum; uma = Что-нибудь ещё?
+Queria ___ tosta mista. | uma; um; o = Я бы хотел горячий бутерброд.
+[dialogue] Завтрак в пастеларии
+Empregado: Bom dia! Diga, por favor. = Доброе утро! Слушаю вас.
+Olga: Bom dia! Queria um galão e um pastel de nata. = Доброе утро! Я бы хотела кофе с молоком и паштел-де-ната.
+Empregado: Muito bem. Mais alguma coisa? = Очень хорошо. Что-нибудь ещё?
+Olga: Sim, uma água sem gás, por favor. = Да, воду без газа, пожалуйста.
+Empregado: Com certeza. = Конечно.
+Olga: Obrigada. E a conta, por favor. = Спасибо. И счёт, пожалуйста.
+Empregado: São quatro euros. = Четыре евро.
+[quiz]
+Что Ольга заказала к кофе? | паштел-де-ната; тост; хлеб с маслом
+Какую воду она попросила? | без газа; с газом; горячую
+Сколько она платит? | четыре евро; два евро; десять евро
+
+=== Não percebo | Спасательные фразы | 🆘
+goal: Попросить повторить, говорить медленнее и помочь
+[words]
+desculpe = извините # на «вы»
+não percebo = не понимаю
+não sei = не знаю
+pode repetir? = можете повторить?
+mais devagar = помедленнее
+o que é isto? = что это?
+como se diz? = как сказать?
+inglês = английский
+ajudar = помогать
+com licença = разрешите пройти
+não faz mal = ничего страшного
+claro = конечно
+[phrases]
+Desculpe, não percebo. = Извините, я не понимаю.
+Pode repetir, por favor? = Можете повторить, пожалуйста?
+Pode falar mais devagar? = Можете говорить помедленнее?
+Fala inglês? = Вы говорите по-английски?
+Como se diz isto em português? = Как это сказать по-португальски?
+Não falo bem português. = Я плохо говорю по-португальски.
+Pode ajudar-me, por favor? / Pode ajudar, por favor? = Можете мне помочь, пожалуйста?
+Desculpa, não sei. = Извини, я не знаю.
+Claro, não faz mal! = Конечно, ничего страшного!
+O que é isto? = Что это?
+Com licença, por favor. = Разрешите пройти, пожалуйста.
+Estou a aprender português. / Estou a estudar português. = Я учу португальский.
+[tip] Ты или вы: tu, você, o senhor
+- С друзьями, детьми, ровесниками: **tu**. {Falas inglês?}
+- С незнакомыми: глагол в 3-м лице, без местоимения. {Fala inglês?}
+- Очень вежливо: {o senhor} к мужчине, {a senhora} к женщине. {A senhora fala inglês?}
+- Слово **você** в Португалии может звучать грубовато. Лучше просто опустить его.
+- Поэтому «извини» {desculpa}, а «извините» {desculpe}.
+Не бойся фразы {Estou a aprender português}. После неё люди говорят медленнее и не переходят на английский.
+[drills]
+___, não percebo. (незнакомцу) | Desculpe; Desculpa; Obrigado = Извините, я не понимаю.
+___ repetir, por favor? (незнакомцу) | Pode; Podes; Posso = Можете повторить, пожалуйста?
+___ inglês? (другу) | Falas; Fala; Falo = Ты говоришь по-английски?
+A senhora ___ inglês? | fala; falas; falo = Вы говорите по-английски?
+Pode falar mais ___? | devagar; bem; pouco = Можете говорить помедленнее?
+Como se ___ isto em português? | diz; fala; dizem = Как это сказать по-португальски?
+Não ___ bem português. | falo; fala; falas = Я плохо говорю по-португальски.
+[dialogue] На улице
+Senhora: Desculpe, sabe onde fica a farmácia? = Извините, вы знаете, где аптека?
+Ivan: Desculpe, não percebo. Pode repetir? = Извините, я не понимаю. Можете повторить?
+Senhora: A farmácia. Sabe onde fica? = Аптека. Знаете, где она?
+Ivan: Ah! Não sei, desculpe. Estou a aprender português. = А! Не знаю, извините. Я учу португальский.
+Senhora: Não faz mal! Fala muito bem. = Ничего страшного! Вы очень хорошо говорите.
+Ivan: Obrigado! Pode falar mais devagar, por favor? = Спасибо! Можете говорить помедленнее, пожалуйста?
+Senhora: Claro! = Конечно!
+[quiz]
+Что ищет сеньора? | аптеку; кафе; банк
+Иван знает дорогу? | нет; да
+О чём Иван просит в конце? | говорить медленнее; говорить по-английски; повторить адрес
+
+=== A minha família | Семья | 👨‍👩‍👧
+goal: Рассказать о семье и возрасте
+[words]
+a família = семья
+a mãe = мама
+o pai = папа
+o filho = сын
+a filha = дочь
+o irmão = брат
+a irmã = сестра
+o marido = муж
+a mulher = жена; женщина
+os avós = бабушка и дедушка
+o gato = кошка; кот
+o cão = собака
+ter = иметь
+os anos = годы
+[phrases]
+Tenho um irmão e uma irmã. = У меня есть брат и сестра.
+A minha mãe chama-se Maria. = Мою маму зовут Мария.
+O meu pai é professor. = Мой папа учитель.
+Quantos anos tens? = Сколько тебе лет?
+Tenho trinta anos. = Мне тридцать лет.
+Tens filhos? = У тебя есть дети?
+Temos dois filhos. = У нас двое детей.
+Não tenho irmãos. = У меня нет братьев и сестёр.
+Este é o meu marido. = Это мой муж.
+Esta é a minha mulher. = Это моя жена.
+A nossa filha tem cinco anos. = Нашей дочери пять лет.
+O meu cão é muito velho. = Моя собака очень старая.
+[tip] Ter и «мой»
+Для «у меня есть» нужен глагол **ter** (иметь). Возраст тоже через ter: {Tenho trinta anos}, дословно «имею 30 лет».
+eu | {tenho}
+tu | {tens}
+ele, ela | {tem}
+nós | {temos}
+eles, elas | {têm}
+Притяжательные слова идут с артиклем и согласуются с предметом, а не с владельцем:
+мой | {o meu pai}, {a minha mãe}
+твой | {o teu irmão}, {a tua irmã}
+наш | {o nosso filho}, {a nossa filha}
+- «Его» и «её» ставят после слова: {o filho dele}, {o filho dela}.
+[drills]
+Eu ___ dois filhos. | tenho; tens; tem = У меня двое детей.
+Tu ___ irmãos? | tens; tenho; têm = У тебя есть братья или сёстры?
+A Ana ___ trinta anos. | tem; tens; têm = Ане тридцать лет.
+Nós ___ um gato. | temos; têm; tenho = У нас есть кот.
+A ___ mãe é russa. | minha; meu; meus = Моя мама русская.
+O ___ pai chama-se Carlos. | meu; minha; minhas = Моего папу зовут Карлуш.
+Como se chama a ___ irmã? | tua; teu; teus = Как зовут твою сестру?
+Quantos ___ tens? | anos; ano; filhos = Сколько тебе лет?
+[dialogue] Фотография
+Rui: Quem é esta senhora? = Кто эта женщина?
+Olga: É a minha mãe. Chama-se Irina. = Это моя мама. Её зовут Ирина.
+Rui: E este é o teu irmão? = А это твой брат?
+Olga: Não, é o meu marido! Tenho só uma irmã. = Нет, это мой муж! У меня только сестра.
+Rui: Desculpa! Vocês têm filhos? = Извини! У вас есть дети?
+Olga: Temos uma filha. Tem seis anos. = У нас дочь. Ей шесть лет.
+Rui: Que bonita família! = Какая красивая семья!
+[quiz]
+Кого Rui принял за брата? | мужа Ольги; отца Ольги; соседа
+Сколько лет дочери? | шесть; пять; десять
+Есть ли у Ольги брат? | нет, только сестра; да, один; да, двое
+
+=== Quanto custa? | Числа и деньги | 💶
+goal: Считать до ста и спрашивать цену
+[words]
+um / uma = один; одна
+dois / duas = два; две
+três = три
+quatro = четыре
+cinco = пять
+dez = десять
+vinte = двадцать
+cem = сто
+quanto custa? = сколько стоит?
+o euro = евро
+caro / cara = дорогой (о цене)
+barato / barata = дешёвый
+o cartão = карта
+o dinheiro = деньги; наличные
+[phrases]
+Quanto custa isto? = Сколько это стоит?
+Custa dez euros. = Это стоит десять евро.
+São vinte e cinco euros. = Двадцать пять евро.
+É muito caro! = Это очень дорого!
+É barato. = Это дёшево.
+Posso pagar com cartão? = Можно заплатить картой?
+Só aceitamos dinheiro. = Мы принимаем только наличные.
+Quanto é tudo? = Сколько всё вместе?
+Queria duas águas e três cafés. = Я бы хотел две воды и три кофе.
+Custa noventa e nove euros. = Это стоит девяносто девять евро.
+Tem troco de cinquenta euros? / Tem troco para cinquenta euros? = У вас есть сдача с пятидесяти евро?
+[tip] Числа от 1 до 100
+1–5 | {um}, {dois}, {três}, {quatro}, {cinco}
+6–10 | {seis}, {sete}, {oito}, {nove}, {dez}
+11–15 | {onze}, {doze}, {treze}, {catorze}, {quinze}
+16–20 | {dezasseis}, {dezassete}, {dezoito}, {dezanove}, {vinte}
+десятки | {trinta}, {quarenta}, {cinquenta}, {sessenta}, {setenta}, {oitenta}, {noventa}, {cem}
+- Между десятками и единицами ставится **e**: {vinte e um}, {trinta e cinco}.
+- 1 и 2 меняются по роду: {um café}, {uma água}, {dois cafés}, {duas águas}.
+- 16, 17 и 19 пишутся не так, как в Бразилии: {dezasseis}, {dezassete}, {dezanove}.
+[drills]
+Queria ___ águas, por favor. (2) | duas; dois; doze = Я бы хотел две воды, пожалуйста.
+Custa ___ euros. (16) | dezasseis; seis; sessenta = Это стоит шестнадцать евро.
+São trinta ___ dois euros. | e; a; com = Тридцать два евро.
+Custa ___ euros. (50) | cinquenta; quinze; cinco = Это стоит пятьдесят евро.
+Quanto ___ isto? | custa; custam; custo = Сколько это стоит?
+É muito ___! São cem euros. | caro; barato; dinheiro = Это очень дорого! Сто евро.
+Posso pagar ___ cartão? | com; de; em = Можно заплатить картой?
+Tenho ___ euros. (70) | setenta; sessenta; sete = У меня семьдесят евро.
+[dialogue] На рынке
+Ivan: Bom dia! Quanto custa este queijo? = Доброе утро! Сколько стоит этот сыр?
+Vendedora: Custa doze euros. = Двенадцать евро.
+Ivan: É um pouco caro. E este? = Немного дорого. А этот?
+Vendedora: Este é mais barato. São sete euros. = Этот дешевле. Семь евро.
+Ivan: Muito bem. Posso pagar com cartão? = Отлично. Можно заплатить картой?
+Vendedora: Desculpe, só dinheiro. = Извините, только наличные.
+Ivan: Não faz mal. Aqui tem dez euros. = Ничего страшного. Вот десять евро.
+Vendedora: E aqui tem o troco, três euros. Obrigada! = А вот сдача, три евро. Спасибо!
+[quiz]
+Сколько стоит первый сыр? | двенадцать евро; два евро; семь евро
+Как платит Иван? | наличными; картой; телефоном
+Какую сдачу он получил? | три евро; семь евро; десять евро
+
+=== Onde fica? | Дорога | 🧭
+goal: Спросить дорогу и понять ответ
+[words]
+onde fica? = где находится?
+a rua = улица
+à direita = направо; справа
+à esquerda = налево; слева
+em frente = прямо
+perto = близко
+longe = далеко
+aqui = здесь
+ali = там
+a casa de banho = туалет; ванная
+a farmácia = аптека
+o supermercado = супермаркет
+a estação = станция; вокзал
+ao lado de = рядом с
+[phrases]
+Desculpe, onde fica a estação? = Извините, где находится станция?
+Fica na segunda rua à direita. = На второй улице направо.
+É sempre em frente. = Всё время прямо.
+Onde é a casa de banho? / Onde fica a casa de banho? = Где туалет?
+A farmácia fica perto daqui. = Аптека недалеко отсюда.
+É longe? = Это далеко?
+Não, são cinco minutos a pé. = Нет, пять минут пешком.
+O supermercado fica ao lado do banco. = Супермаркет находится рядом с банком.
+Vire à esquerda, por favor. = Поверните налево, пожалуйста.
+Estou perdido. / Estou perdida. = Я заблудился.
+Estamos em casa. = Мы дома.
+O café fica em frente à estação. = Кафе находится напротив станции.
+[tip] Estar, ficar и слияние предлогов
+Где сейчас человек или вещь: **estar**. Где стоит здание или город: **ficar**.
+eu | {estou}
+tu | {estás}
+ele, ela | {está}
+nós | {estamos}
+eles, elas | {estão}
+Предлоги сливаются с артиклем:
+em + o, a | {no café}, {na rua}
+de + o, a | {do banco}, {da estação}
+a + o, a | {ao lado}, {à direita}
+- {em frente} «прямо», но {em frente à estação} «напротив станции».
+- В разговоре {estou} часто сокращают до «tou», а {está} до «tá».
+[drills]
+Eu ___ em casa. | estou; está; sou = Я дома.
+Onde ___ a farmácia? (ficar) | fica; fico; ficas = Где находится аптека?
+O Pedro está ___ café. | no; na; em = Педру в кафе.
+A Ana está ___ rua. | na; no; da = Ана на улице.
+Fica ao lado ___ estação. | da; do; na = Это рядом со станцией.
+Fica ao lado ___ supermercado. | do; da; no = Это рядом с супермаркетом.
+Tu ___ em Lisboa? | estás; está; és = Ты в Лиссабоне?
+É a primeira rua ___ direita. | à; a; na = Это первая улица направо.
+[dialogue] Где станция?
+Olga: Desculpe, onde fica a estação? = Извините, где находится станция?
+Senhor: A estação? É sempre em frente e depois à esquerda. = Станция? Всё время прямо, а потом налево.
+Olga: É longe? = Это далеко?
+Senhor: Não, são dez minutos a pé. = Нет, десять минут пешком.
+Olga: E há uma casa de banho perto daqui? = А туалет тут рядом есть?
+Senhor: Sim, no café ao lado da farmácia. = Да, в кафе рядом с аптекой.
+Olga: Muito obrigada! = Большое спасибо!
+[quiz]
+Куда повернуть после «прямо»? | налево; направо; никуда
+Сколько идти до станции? | десять минут; пять минут; час
+Где туалет? | в кафе рядом с аптекой; на станции; в супермаркете
+
+=== Que horas são? | Время и дни | 🕐
+goal: Назвать время, день недели и договориться о встрече
+[words]
+a hora = час
+o minuto = минута
+hoje = сегодня
+amanhã = завтра
+agora = сейчас
+a semana = неделя
+a segunda-feira = понедельник
+a terça-feira = вторник
+a quarta-feira = среда
+a quinta-feira = четверг
+a sexta-feira = пятница
+o sábado = суббота
+o domingo = воскресенье
+aberto / aberta = открытый
+fechado / fechada = закрытый
+[phrases]
+Que horas são? = Который час?
+São três horas. = Три часа.
+São dez e meia. = Половина одиннадцатого.
+É uma hora. = Час дня.
+Que dia é hoje? = Какой сегодня день?
+Hoje é segunda-feira. = Сегодня понедельник.
+A que horas abre? = Во сколько открывается?
+Abre às nove e fecha às sete. = Открывается в девять и закрывается в семь.
+Ao domingo está fechado. / Aos domingos está fechado. = По воскресеньям закрыто.
+Até sexta! = До пятницы!
+Amanhã às oito da manhã. = Завтра в восемь утра.
+A loja está aberta agora. = Магазин сейчас открыт.
+[tip] Часы и дни недели
+- «Который час»: {São duas horas}, но {É uma hora}, {É meio-dia}, {É meia-noite}.
+- Половина: {e meia}. {São dez e meia} это 10:30, а не 9:30.
+- Четверть: {São três e um quarto} (3:15), {É um quarto para as três} (2:45).
+- «Во сколько»: {às nove}, но {à uma}.
+Дни недели считают от воскресенья, поэтому понедельник «вторая ярмарка»: {segunda-feira}. В речи «feira» отбрасывают: {Até quinta!}
+- Один раз: {na sexta}. Каждую неделю: {à sexta}, {ao domingo}.
+[drills]
+___ três horas. | São; É; Está = Три часа.
+___ uma hora. | É; São; Está = Час дня.
+São dez e ___. (10:30) | meia; meio; quarto = Половина одиннадцатого.
+A loja abre ___ nove. | às; à; as = Магазин открывается в девять.
+O almoço é ___ uma. | à; às; a = Обед в час.
+Hoje é ___. (вторник) | terça-feira; quinta-feira; quarta-feira = Сегодня вторник.
+Amanhã é ___. (четверг) | quinta-feira; quarta-feira; sexta-feira = Завтра четверг.
+___ domingo está fechado. | Ao; Na; À = По воскресеньям закрыто.
+[dialogue] Встреча
+Rui: Olá, Ana! Um café na sexta? = Привет, Ана! Кофе в пятницу?
+Ana: Na sexta não posso. E no sábado? = В пятницу не могу. А в субботу?
+Rui: No sábado, sim! A que horas? = В субботу да! Во сколько?
+Ana: Às dez e meia, no café ao lado da estação. = В половине одиннадцатого, в кафе рядом со станцией.
+Rui: Está aberto ao sábado? = Оно открыто по субботам?
+Ana: Sim, abre às nove. = Да, открывается в девять.
+Rui: Muito bem. Até sábado! = Отлично. До субботы!
+[quiz]
+В какой день они встретятся? | в субботу; в пятницу; в воскресенье
+Во сколько? | в 10:30; в 9:30; в 9:00
+Во сколько открывается кафе? | в девять; в десять; в семь

@@ -1,0 +1,492 @@
+@@ Каждый день | A1 | Рассказать о своём дне, сходить в магазин и ресторан, снять жильё
+
+=== O meu dia | Мой день | 🌅
+goal: Рассказать, что делаешь в течение дня
+[words]
+trabalhar = работать
+estudar = учиться
+falar = говорить
+começar = начинать
+acabar = заканчивать
+almoçar = обедать
+jantar = ужинать
+chegar = приезжать; приходить
+de manhã = утром
+à tarde = днём; после обеда
+à noite = вечером
+sempre = всегда
+às vezes = иногда
+nunca = никогда
+[phrases]
+Trabalho num escritório. = Я работаю в офисе.
+Começo a trabalhar às nove. = Я начинаю работать в девять.
+Acabo às seis da tarde. = Я заканчиваю в шесть вечера.
+Onde trabalhas? = Где ты работаешь?
+Almoço sempre ao meio-dia e meia. = Я всегда обедаю в половине первого.
+À noite jantamos em casa. = Вечером мы ужинаем дома.
+Ele nunca chega a horas. = Он никогда не приходит вовремя.
+Às vezes trabalho em casa. = Иногда я работаю дома.
+Estudo português de manhã. = Утром я учу португальский.
+Os meus filhos estudam aqui. = Мои дети учатся здесь.
+Ela trabalha ao sábado? / Ela trabalha aos sábados? = Она работает по субботам?
+[tip] Глаголы на -ar в настоящем времени
+Самая большая группа. Убираем **-ar** и добавляем окончание:
+eu | {falo}, {trabalho}
+tu | {falas}, {trabalhas}
+ele, ela | {fala}, {trabalha}
+nós | {falamos}, {trabalhamos}
+eles, elas | {falam}, {trabalham}
+- «Начинать что-то делать»: {começar a} + инфинитив. {Começo a trabalhar às nove.}
+- {Nunca} перед глаголом уже даёт отрицание, второе «não» не нужно: {Ele nunca chega a horas.}
+- em + um = **num**, em + uma = **numa**: {num escritório}, {numa loja}.
+[drills]
+Eu ___ em casa às vezes. | trabalho; trabalha; trabalhas = Иногда я работаю дома.
+Tu ___ português? (estudar) | estudas; estuda; estudo = Ты учишь португальский?
+Ela ___ às nove. | começa; começas; começo = Она начинает в девять.
+Nós ___ ao meio-dia. | almoçamos; almoçam; almoço = Мы обедаем в полдень.
+Eles ___ muito bem. | falam; fala; falamos = Они очень хорошо говорят.
+Começo ___ trabalhar às oito. | a; de; em = Я начинаю работать в восемь.
+Trabalho ___ loja. (em + uma) | numa; num; no = Я работаю в магазине.
+Ele ___ chega a horas. | nunca; sempre; não nunca = Он никогда не приходит вовремя.
+[dialogue] Новый коллега
+Ana: Olá, Ivan! Trabalhas aqui? = Привет, Иван! Ты здесь работаешь?
+Ivan: Sim, começo hoje! E tu? = Да, начинаю сегодня! А ты?
+Ana: Eu trabalho aqui todos os dias, das nove às seis. = Я работаю здесь каждый день, с девяти до шести.
+Ivan: E onde almoças? = А где ты обедаешь?
+Ana: Às vezes no café, às vezes em casa. Moro perto. = Иногда в кафе, иногда дома. Я живу рядом.
+Ivan: Eu chego sempre cedo. Um café de manhã? = Я всегда прихожу рано. Кофе утром?
+Ana: Claro! Às oito e meia? = Конечно! В половине девятого?
+[quiz]
+До скольки работает Ана? | до шести; до пяти; до девяти
+Где она обедает? | в кафе или дома; всегда в офисе; в ресторане
+Во сколько они пьют кофе? | в 8:30; в 9:30; в 8:00
+
+=== No restaurante | Ресторан | 🍽️
+goal: Выбрать блюдо, заказать и сказать, что нравится
+[words]
+comer = есть (кушать)
+beber = пить
+a ementa / o menu = меню
+o peixe = рыба
+a carne = мясо
+o frango = курица
+a sopa = суп
+o arroz = рис
+as batatas fritas = картошка фри
+o vinho tinto = красное вино
+a cerveja = пиво
+a sobremesa = десерт
+gosto de = мне нравится
+delicioso / deliciosa = вкуснейший
+[phrases]
+Uma mesa para dois, por favor. = Столик на двоих, пожалуйста.
+Pode trazer a ementa? = Можете принести меню?
+O que recomenda? = Что вы посоветуете?
+Eu como peixe, mas não como carne. = Я ем рыбу, но не ем мясо.
+Gosto muito de bacalhau. = Мне очень нравится треска.
+Não gosto de cerveja. = Мне не нравится пиво.
+Queria o frango com arroz. = Я бы хотел курицу с рисом.
+O que queres beber? = Что ты хочешь пить?
+Bebemos um copo de vinho tinto. = Мы пьём бокал красного вина.
+A sopa está deliciosa! = Суп очень вкусный!
+Sou alérgico a marisco. / Sou alérgica a marisco. = У меня аллергия на морепродукты.
+Para sobremesa, queria uma mousse. = На десерт я бы хотел мусс.
+[tip] Глаголы на -er и «мне нравится»
+Окончания глаголов на **-er**:
+eu | {como}, {bebo}
+tu | {comes}, {bebes}
+ele, ela | {come}, {bebe}
+nós | {comemos}, {bebemos}
+eles, elas | {comem}, {bebem}
+Глагол {gostar} всегда с предлогом **de**: {Gosto de peixe.} С артиклем он сливается: {Gosto do vinho}, {Gosto da sopa}.
+- Хлеб, оливки и сыр на столе называются {couvert}. Они платные. Не хочешь, скажи: {Não queremos, obrigado.}
+- {O prato do dia} — блюдо дня, обычно самое выгодное.
+[drills]
+Eu não ___ carne. | como; come; comes = Я не ем мясо.
+O que ___ tu? | bebes; bebe; bebo = Что ты пьёшь?
+Nós ___ peixe à sexta. | comemos; comem; come = По пятницам мы едим рыбу.
+Eles ___ cerveja. | bebem; bebe; bebemos = Они пьют пиво.
+Gosto ___ bacalhau. | de; em; a = Мне нравится треска.
+Gosto muito ___ sopa da minha mãe. | da; do; de = Мне очень нравится суп моей мамы.
+A Ana ___ de vinho. | gosta; gosto; gostas = Ане нравится вино.
+Uma mesa ___ quatro, por favor. | para; por; de = Столик на четверых, пожалуйста.
+[dialogue] Ужин у моря
+Empregado: Boa noite! Já sabem o que querem? = Добрый вечер! Уже выбрали?
+Olga: Boa noite! O que recomenda? = Добрый вечер! Что вы посоветуете?
+Empregado: Hoje temos bacalhau com batatas. Está delicioso. = Сегодня у нас треска с картошкой. Очень вкусно.
+Olga: Muito bem, queria o bacalhau. = Отлично, я бы хотела треску.
+Rui: Eu não gosto de peixe. Queria o frango com arroz. = Я не люблю рыбу. Я бы хотел курицу с рисом.
+Empregado: E para beber? = А что будете пить?
+Rui: Uma garrafa de vinho tinto e uma água, por favor. = Бутылку красного вина и воду, пожалуйста.
+[quiz]
+Что посоветовал официант? | треску с картошкой; курицу с рисом; суп
+Почему Rui взял курицу? | не любит рыбу; это дешевле; у него аллергия
+Что они пьют? | красное вино и воду; пиво; белое вино
+
+=== No supermercado | Супермаркет | 🛒
+goal: Найти продукты и попросить нужное количество
+[words]
+a fruta = фрукты
+a maçã = яблоко
+os legumes = овощи
+o tomate = помидор
+o ovo = яйцо
+o queijo = сыр
+a manteiga = масло (сливочное)
+o azeite = оливковое масло
+o quilo = килограмм
+o pacote = пачка
+a garrafa = бутылка
+o saco = пакет; мешок
+a caixa = касса; коробка
+precisar de = нуждаться в
+[phrases]
+Preciso de ovos e manteiga. = Мне нужны яйца и масло.
+Um quilo de maçãs, por favor. = Килограмм яблок, пожалуйста.
+Onde estão os ovos? = Где яйца?
+Meio quilo de tomates. = Полкило помидоров.
+Quer um saco? / Precisa de um saco? / Precisa de saco? = Вам нужен пакет?
+Não preciso de saco, obrigado. / Não preciso de saco, obrigada. = Мне не нужен пакет, спасибо.
+Compramos fruta e legumes no mercado. = Мы покупаем фрукты и овощи на рынке.
+Queria duzentos gramas de queijo. = Я бы хотел двести граммов сыра.
+A caixa é ali à esquerda. = Касса там слева.
+Duas garrafas de azeite, por favor. = Две бутылки оливкового масла, пожалуйста.
+Tem cartão de cliente? = У вас есть карта клиента?
+Com contribuinte? = Чек с налоговым номером?
+[tip] Множественное число
+после гласной: +s | {ovo} → {ovos}
+после -r, -z: +es | {mulher} → {mulheres}
+-m → -ns | {homem} → {homens}
+-al → -ais | {jornal} → {jornais}
+-el → -éis | {pastel} → {pastéis}
+-ão → -ões (чаще всего) | {estação} → {estações}
+- Исключения: {pão} → {pães}, {irmão} → {irmãos}, {mão} → {mãos}.
+- Количество всегда через **de**: {um quilo de maçãs}, {um pacote de leite}.
+- На кассе спросят {Com contribuinte?} Это вопрос, вносить ли твой налоговый номер NIF в чек.
+[drills]
+Preciso ___ ovos. | de; a; em = Мне нужны яйца.
+Um quilo ___ maçãs. | de; das; com = Килограмм яблок.
+Queria dois ___, por favor. | pães; pãos; pões = Я бы хотел две булочки, пожалуйста.
+Há três ___ em Lisboa. (estação) | estações; estaçãos; estaçães = В Лиссабоне три вокзала.
+Tenho dois ___. | irmãos; irmões; irmães = У меня два брата.
+Queria três ___ de nata. | pastéis; pastels; pasteles = Я бы хотел три паштел-де-ната.
+Onde ___ os ovos? | estão; está; são = Где яйца?
+As ___ trabalham aqui. | mulheres; mulhers; mulherões = Женщины работают здесь.
+[dialogue] На кассе
+Caixa: Boa tarde! Tem cartão de cliente? = Добрый день! У вас есть карта клиента?
+Ivan: Não, não tenho. = Нет, у меня нет.
+Caixa: Quer um saco? = Вам нужен пакет?
+Ivan: Sim, preciso de um saco grande. = Да, мне нужен большой пакет.
+Caixa: Com contribuinte? = Чек с налоговым номером?
+Ivan: Sim, por favor. Posso pagar com cartão? = Да, пожалуйста. Можно заплатить картой?
+Caixa: Claro. São vinte e três euros e dez. = Конечно. Двадцать три евро десять.
+[quiz]
+Есть ли у Ивана карта клиента? | нет; да
+Какой пакет он взял? | большой; маленький; никакой
+Сколько он заплатил? | 23,10; 13,10; 33,00
+
+=== A casa | Дом и аренда | 🏠
+goal: Описать квартиру и поговорить об аренде
+[words]
+o apartamento = квартира
+o quarto = комната; спальня
+a cozinha = кухня
+a sala = гостиная
+a varanda = балкон
+o andar = этаж
+a renda = арендная плата
+o senhorio = арендодатель
+alugar / arrendar = снимать; сдавать
+a chave = ключ
+o elevador = лифт
+há = есть; имеется
+grande = большой
+pequeno / pequena = маленький
+[phrases]
+Procuro um apartamento para arrendar. / Estou à procura de um apartamento para arrendar. / Procuro um apartamento para alugar. = Я ищу квартиру в аренду.
+O apartamento tem dois quartos. = В квартире две спальни.
+Quanto é a renda? / Quanto custa a renda? / Qual é a renda? = Сколько стоит аренда?
+A renda é de oitocentos euros por mês. = Аренда восемьсот евро в месяц.
+Fica no terceiro andar. = Это на третьем этаже.
+Há elevador? / Tem elevador? = Лифт есть?
+Não há elevador no prédio. = В здании нет лифта.
+A cozinha é pequena, mas a sala é grande. = Кухня маленькая, но гостиная большая.
+Posso visitar o apartamento amanhã? / Posso ver o apartamento amanhã? = Можно посмотреть квартиру завтра?
+Há uma varanda ao lado da cozinha. = Рядом с кухней есть балкон.
+Aqui estão as chaves. = Вот ключи.
+A água e a luz estão incluídas? / Água e luz estão incluídas? = Вода и электричество входят в цену?
+[tip] Há или está? Буквы T0, T1, T2
+- **há** — «имеется», форма одна для всего: {Há um quarto}, {Há dois quartos}.
+- **está / fica** — где находится конкретная вещь: {A chave está na cozinha.}
+- **tem** — «в нём есть»: {O apartamento tem varanda.}
+В объявлениях пишут T0, T1, T2. Число значит количество спален: {T1} — гостиная и одна спальня, {T0} — студия.
+Первый этаж по-русски в Португалии называется {rés do chão}, а наш второй уже {primeiro andar}. В переводах этого урока счёт португальский: {terceiro andar} — «третий этаж», по-нашему четвёртый.
+При аренде просят {caução} (залог) и {fiador} (поручитель).
+[drills]
+___ um supermercado perto daqui? | Há; Está; É = Здесь рядом есть супермаркет?
+A chave ___ na cozinha. | está; há; é = Ключ на кухне.
+O apartamento ___ três quartos. | tem; há; está = В квартире три спальни.
+A sala é ___. | grande; grandes; grando = Гостиная большая.
+As cozinhas são ___. | pequenas; pequena; pequenos = Кухни маленькие.
+Fica no ___ andar. (2) | segundo; dois; segunda = Это на втором этаже.
+A renda é de mil euros ___ mês. | por; para; em = Аренда тысяча евро в месяц.
+Não ___ elevador. (haver) | há; está; são = Лифта нет.
+[dialogue] Звонок по объявлению
+Olga: Bom dia! O apartamento na Rua da Prata ainda está livre? = Доброе утро! Квартира на улице Прата ещё свободна?
+Senhorio: Sim, está. É um T2, no quarto andar. = Да. Это T2, две спальни, на четвёртом этаже.
+Olga: Há elevador? = Лифт есть?
+Senhorio: Há, sim. E tem uma varanda grande. = Есть, да. И большой балкон.
+Olga: Quanto é a renda? = Сколько стоит аренда?
+Senhorio: São novecentos euros por mês, com água incluída. = Девятьсот евро в месяц, вода включена.
+Olga: Posso visitar amanhã à tarde? = Можно посмотреть завтра после обеда?
+Senhorio: Claro. Às cinco? = Конечно. В пять?
+[quiz]
+Сколько спален в квартире? | две; одна; четыре
+Что включено в цену? | вода; свет; интернет
+Когда Ольга придёт? | завтра в пять; сегодня в пять; завтра утром
+
+=== Transportes | Транспорт | 🚋
+goal: Купить билет и доехать куда нужно
+[words]
+o comboio = поезд
+o autocarro = автобус
+o metro = метро
+o elétrico = трамвай
+o bilhete = билет
+a paragem = остановка
+ir = идти; ехать
+sair = выходить
+apanhar = садиться на (транспорт); ловить
+o aeroporto = аэропорт
+ida e volta = туда и обратно
+a linha = линия; путь
+atrasado / atrasada = опаздывающий
+o carro = машина
+[phrases]
+Vou de metro para o trabalho. = Я езжу на работу на метро.
+Queria um bilhete de ida e volta para o Porto. = Я бы хотел билет туда и обратно до Порту.
+A que horas sai o comboio? = Во сколько отправляется поезд?
+De que linha sai? = С какого пути отправляется?
+O autocarro está atrasado. = Автобус опаздывает.
+Este autocarro vai para o centro? = Этот автобус идёт в центр?
+Vamos apanhar o elétrico. = Давай сядем на трамвай.
+Onde é a paragem do autocarro? / Onde fica a paragem do autocarro? = Где автобусная остановка?
+Saio na próxima paragem. = Я выхожу на следующей остановке.
+Vamos a pé ou de carro? = Мы идём пешком или едем на машине?
+Como vais para o aeroporto? = Как ты едешь в аэропорт?
+[tip] Глагол ir и предлоги a, para, de
+eu | {vou}
+tu | {vais}
+ele, ela | {vai}
+nós | {vamos}
+eles, elas | {vão}
+- **a** — ненадолго: {Vou ao supermercado.}
+- **para** — надолго или конечная цель: {Vou para casa}, {Vou para o Porto.}
+- На чём едем, через **de**: {de metro}, {de comboio}, {de carro}. Но {a pé}.
+- {Vamos!} значит ещё и «давай», «пошли».
+Осторожно с бразильскими словами: поезд тут {comboio}, автобус {autocarro}, трамвай {elétrico}.
+[drills]
+Eu ___ de comboio. | vou; vai; vais = Я еду на поезде.
+Nós ___ para o Porto. | vamos; vão; vai = Мы едем в Порту.
+Eles ___ de carro. | vão; vamos; vai = Они едут на машине.
+Vou ___ metro para o trabalho. | de; em; a = Я езжу на работу на метро.
+Vamos ___ pé. | a; de; em = Мы идём пешком.
+Vou ___ supermercado e volto já. | ao; à; no = Я схожу в супермаркет и сразу вернусь.
+Vou ___ casa, até amanhã! | para; em; por = Я иду домой, до завтра!
+A que horas ___ o comboio? | sai; saio; sais = Во сколько отправляется поезд?
+[dialogue] На вокзале
+Ivan: Bom dia! Queria um bilhete para Coimbra. = Доброе утро! Я бы хотел билет до Коимбры.
+Funcionária: Só ida ou ida e volta? = Только туда или туда и обратно?
+Ivan: Ida e volta, por favor. A que horas sai o próximo comboio? = Туда и обратно, пожалуйста. Во сколько следующий поезд?
+Funcionária: Às onze e vinte, da linha três. = В одиннадцать двадцать, с третьего пути.
+Ivan: E a que horas chega a Coimbra? = А во сколько прибывает в Коимбру?
+Funcionária: À uma e um quarto. São trinta e oito euros. = В четверть второго. Тридцать восемь евро.
+Ivan: Muito obrigado! = Большое спасибо!
+[quiz]
+Какой билет купил Иван? | туда и обратно; только туда; проездной
+С какого пути поезд? | с третьего; с первого; с одиннадцатого
+Во сколько он прибывает? | в 13:15; в 12:45; в 11:20
+
+=== O tempo | Погода и «прямо сейчас» | 🌦️
+goal: Поговорить о погоде и о том, что происходит сейчас
+[words]
+o sol = солнце
+a chuva = дождь
+o vento = ветер
+o calor = жара
+o frio = холод
+chover = идти (о дожде)
+a praia = пляж
+o verão = лето
+o inverno = зима
+fazer = делать
+ver = видеть; смотреть
+ler = читать
+dormir = спать
+a música = музыка
+[phrases]
+Hoje está muito calor. / Hoje faz muito calor. = Сегодня очень жарко.
+Está a chover. = Идёт дождь.
+Que frio! = Как холодно!
+O que estás a fazer? = Что ты делаешь?
+Estou a ler um livro. = Я читаю книгу.
+Está sol, vamos à praia? = Солнечно, пойдём на пляж?
+No inverno chove muito no Porto. = Зимой в Порту много дождей.
+Ela está a dormir. = Она спит.
+Estamos a ver um filme. = Мы смотрим фильм.
+Tenho frio. / Estou com frio. = Мне холодно.
+Há muito vento na praia. = На пляже сильный ветер.
+Eles estão a ouvir música. = Они слушают музыку.
+[tip] Estar a + инфинитив
+То, что происходит прямо сейчас, строится так: **estar a + инфинитив**.
+{Estou a comer.} | Я ем (сейчас).
+{Como peixe à sexta.} | Я ем рыбу по пятницам (обычно).
+Это главное отличие от бразильского варианта, где говорят «estou comendo».
+О погоде:
+- {Está sol}, {Está calor}, {Está frio}, {Está vento} — про сейчас.
+- {Está a chover} — идёт дождь. {Chove muito} — часто идут дожди.
+- О себе говорят через ter: {Tenho frio}, {Tenho calor}, и так же {Tenho fome} (хочу есть), {Tenho sede} (хочу пить).
+[drills]
+Estou ___ ler um livro. | a; de; em = Я читаю книгу.
+O que ___ a fazer? (tu) | estás; está; és = Что ты делаешь?
+Eles estão a ___ música. | ouvir; ouvem; ouvindo = Они слушают музыку.
+___ a chover. | Está; É; Há = Идёт дождь.
+Eu ___ frio. | tenho; estou; sou = Мне холодно.
+Nós ___ a jantar. | estamos; somos; estão = Мы ужинаем.
+No verão ___ muito calor. (estar) | está; é; tem = Летом очень жарко.
+Ele está a ___. | dormir; dorme; dormindo = Он спит.
+[dialogue] Разговор по телефону
+Ana: Estou? Rui? = Алло? Руй?
+Rui: Olá, Ana! O que estás a fazer? = Привет, Ана! Что делаешь?
+Ana: Estou a ler em casa. Está a chover muito aqui. = Читаю дома. Здесь сильный дождь.
+Rui: A sério? Aqui em Faro está sol! = Серьёзно? Здесь в Фару солнечно!
+Ana: Que sorte! Estás na praia? = Повезло! Ты на пляже?
+Rui: Sim, estou a beber uma cerveja com amigos. = Да, пью пиво с друзьями.
+Ana: No sábado vou para aí! = В субботу приеду к тебе!
+[quiz]
+Какая погода у Аны? | дождь; солнце; ветер
+Где Rui? | на пляже в Фару; дома; на работе
+Когда Ана приедет? | в субботу; завтра; летом
+
+=== Planos | Планы и желания | 🗓️
+goal: Сказать, что хочешь, можешь и должен сделать
+[words]
+querer = хотеть
+poder = мочь
+ter de = быть должным
+o fim de semana = выходные
+a viagem = поездка
+viajar = путешествовать
+visitar = посещать; навещать
+descansar = отдыхать
+ficar = оставаться; находиться
+o amigo / a amiga = друг; подруга
+o jantar = ужин
+livre = свободный
+depois = потом
+talvez = может быть
+[phrases]
+O que vais fazer no fim de semana? = Что ты будешь делать на выходных?
+Vou visitar os meus pais. = Я собираюсь навестить родителей.
+Quero descansar. = Я хочу отдохнуть.
+Não posso, tenho de trabalhar. = Не могу, мне нужно работать.
+Queres jantar connosco? = Хочешь поужинать с нами?
+Posso ir contigo? = Можно пойти с тобой?
+Vamos viajar para os Açores. = Мы поедем на Азоры.
+Temos de sair agora. = Нам нужно сейчас выходить.
+Talvez amanhã. = Может быть, завтра.
+Estás livre na sexta à noite? = Ты свободен в пятницу вечером?
+Vai chover no sábado. = В субботу будет дождь.
+Eles querem ficar em casa. = Они хотят остаться дома.
+[tip] Будущее без будущего времени
+Для планов хватает глагола **ir** и инфинитива: {Vou trabalhar}, {Vamos viajar}. Между ними ничего не ставим.
+Три полезных глагола:
+eu | {quero} | {posso} | {tenho de}
+tu | {queres} | {podes} | {tens de}
+ele, ela | {quer} | {pode} | {tem de}
+nós | {queremos} | {podemos} | {temos de}
+eles, elas | {querem} | {podem} | {têm de}
+- После них сразу инфинитив: {Quero dormir}, {Tenho de sair.}
+- «Со мной, с тобой, с нами» — слитные слова: {comigo}, {contigo}, {connosco}.
+[drills]
+Amanhã ___ trabalhar. (eu) | vou; vai; ir = Завтра я буду работать.
+O que ___ fazer hoje? (tu) | queres; quer; quero = Что ты хочешь сделать сегодня?
+Não ___ ir, desculpa. (eu) | posso; pode; poço = Я не могу пойти, извини.
+Tenho ___ estudar. (предлог) | de; a; para = Мне нужно учиться.
+Nós ___ de sair. | temos; têm; tem = Нам нужно выходить.
+Queres vir ___? (со мной) | comigo; contigo; com eu = Хочешь пойти со мной?
+Eles ___ viajar no verão. | vão; vai; vamos = Они поедут путешествовать летом.
+O Rui ___ ficar em casa. | quer; quere; queres = Руй хочет остаться дома.
+[dialogue] Приглашение
+Rui: Olga, estás livre no sábado? = Ольга, ты свободна в субботу?
+Olga: De manhã tenho de trabalhar. Porquê? = Утром мне нужно работать. А что?
+Rui: Vamos jantar a casa da Ana. Queres vir? = Мы идём на ужин к Ане. Хочешь с нами?
+Olga: Quero! A que horas? = Хочу! Во сколько?
+Rui: Às oito. Podes levar a sobremesa? = В восемь. Можешь принести десерт?
+Olga: Claro! Vou fazer um bolo. = Конечно! Я испеку торт.
+Rui: Perfeito! Até sábado. = Отлично! До субботы.
+[quiz]
+Что Ольга делает в субботу утром? | работает; отдыхает; печёт торт
+Где ужин? | у Аны; у Руя; в ресторане
+Что принесёт Ольга? | торт; вино; суп
+
+=== Como é ele? | Описать человека | 🧑‍🎨
+goal: Описать внешность, характер и настроение
+[words]
+alto / alta = высокий
+baixo / baixa = низкий
+novo / nova = молодой; новый
+velho / velha = старый
+bonito / bonita = красивый
+simpático / simpática = приятный; милый
+cansado / cansada = уставший
+contente = довольный
+triste = грустный
+doente = больной
+o cabelo = волосы
+os olhos = глаза
+casado / casada = женатый; замужняя
+solteiro / solteira = холостой; незамужняя
+[phrases]
+Ela é alta e tem olhos verdes. = Она высокая, и у неё зелёные глаза.
+O meu chefe é muito simpático. = Мой начальник очень приятный.
+Hoje estou cansado. / Hoje estou cansada. = Сегодня я устал.
+Ele tem cabelo curto. = У него короткие волосы.
+Estás doente? = Ты болеешь?
+Estou muito contente com o trabalho. = Я очень доволен работой.
+Como é a tua irmã? = Какая твоя сестра?
+Como está a tua irmã? = Как дела у твоей сестры?
+És casado ou solteiro? = Ты женат или холост?
+A minha vizinha é velha, mas muito simpática. = Моя соседка старая, но очень милая.
+Porque estás triste? = Почему ты грустный?
+[tip] Ser или estar?
+Оба глагола переводятся как «быть», но смысл разный.
+**ser** — какой по сути | {Ela é simpática.}
+**estar** — какой сейчас | {Ela está cansada.}
+Сравни:
+{Como é a Ana?} | Какая Ана? (характер, внешность)
+{Como está a Ana?} | Как дела у Аны?
+{O café é bom.} | Кофе здесь хороший (всегда).
+{O café está frio.} | Кофе остыл.
+- Профессия, страна, семейное положение: {ser}. {Sou professor}, {Sou casado}.
+- Настроение, здоровье, место: {estar}. {Estou doente}, {Estou em casa}.
+[drills]
+A Ana ___ muito simpática. | é; está; és = Ана очень приятная.
+Hoje eu ___ cansada. | estou; sou; tenho = Сегодня я устала.
+O café ___ frio! (остыл) | está; é; tem = Кофе холодный!
+O meu irmão ___ alto. | é; está; tem = Мой брат высокий.
+Ela ___ professora. | é; está; tem = Она учительница.
+Tu ___ doente? | estás; és; tens = Ты болеешь?
+Ele ___ cabelo curto. | tem; é; está = У него короткие волосы.
+As minhas filhas são ___. | altas; alta; altos = Мои дочери высокие.
+[dialogue] Свидание вслепую
+Ana: Então, como é ele? = Ну, какой он?
+Sofia: É alto, tem cabelo preto e é muito simpático. = Высокий, у него чёрные волосы, и он очень приятный.
+Ana: E é solteiro? = И он холостой?
+Sofia: Claro! É médico e mora em Cascais. = Конечно! Он врач и живёт в Кашкайше.
+Ana: Mas estás com cara de triste... = Но лицо у тебя грустное...
+Sofia: Não estou triste, estou cansada! Ele fala muito. = Я не грустная, я уставшая! Он много говорит.
+[quiz]
+Какие у него волосы? | чёрные; светлые; рыжие
+Кем он работает? | врачом; учителем; поваром
+Почему София устала? | он много говорит; она много работала; она больна

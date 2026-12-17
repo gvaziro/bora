@@ -1,0 +1,57 @@
+import { render } from 'preact';
+import { useEffect, useState } from 'preact/hooks';
+import './styles.css';
+import { unlockAudio } from './lib/audio';
+import { applyTheme, dueCount, init, useStore } from './lib/store';
+import { Galo, Icon } from './ui/art';
+import { Toasts } from './ui/common';
+import { Home, Me, Practice, Reference, Welcome } from './ui/screens';
+import { SessionView, type Session } from './ui/player';
+
+const TABS = [['home', 'Путь', 'path'], ['practice', 'Практика', 'practice'], ['ref', 'Справочник', 'book'], ['me', 'Профиль', 'user']] as const;
+
+// Новая версия уже скачана: перезагружаемся, как только это ничего не прервёт.
+let stale = false, busy = true;
+const refresh = () => { if (stale && !busy && !document.querySelector('dialog[open]')) location.reload(); };
+
+function App() {
+  const { p } = useStore();
+  const [tab, setTab] = useState(new URLSearchParams(location.search).get('tab') ?? 'home');
+  const [session, setSession] = useState<{ s: Session; n: number } | null>(null);
+  const start = (s: Session) => { history.pushState({ session: true }, ''); setSession({ s, n: Date.now() }); };
+  const exit = () => { setSession(null); if (history.state?.session) history.back(); };
+  const go = (t: string) => { setTab(t); scrollTo(0, 0); };
+  useEffect(() => {
+    // Кнопка «назад» на телефоне закрывает урок, а не приложение.
+    const back = () => setSession(null);
+    addEventListener('popstate', back);
+    return () => removeEventListener('popstate', back);
+  }, []);
+  useEffect(() => { busy = !!session || !p.settings.onboarded; refresh(); });
+  const due = dueCount(p);
+  if (session) return <><SessionView key={session.n} session={session.s} onExit={exit} onNext={(s) => setSession({ s, n: Date.now() })} /><Toasts /></>;
+  if (!p.settings.onboarded) return <><Welcome start={start} /><Toasts /></>;
+  return <div class="app">
+    <main>{tab === 'practice' ? <Practice start={start} /> : tab === 'ref' ? <Reference /> : tab === 'me' ? <Me /> : <Home start={start} go={go} />}</main>
+    <nav class="nav" aria-label="Разделы"><span class="logo"><Galo size={42} /> Bora</span>
+      {TABS.map(([id, title, icon]) => <button type="button" key={id} aria-current={tab === id ? 'page' : undefined} onClick={() => go(id)}><Icon name={icon} size={24} />{title}{id === 'practice' && due > 0 && <span class="dot" aria-label={`Ждут повторения: ${due}`}>{due > 99 ? '99+' : due}</span>}</button>)}</nav>
+    <Toasts />
+  </div>;
+}
+
+addEventListener('pointerdown', unlockAudio, { capture: true });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme());
+void init().then(() => render(<App />, document.getElementById('app')!));
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  const sw = navigator.serviceWorker, had = !!sw.controller;
+  sw.addEventListener('controllerchange', () => { if (had) { stale = true; refresh(); } });
+  addEventListener('load', () => void sw.register('/sw.js').then((reg) => {
+    // Установленное приложение может неделями не закрываться, поэтому проверяем обновления при возвращении в него.
+    let last = Date.now();
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible' || Date.now() - last < 3600000) return;
+      last = Date.now();
+      void reg.update().catch(() => {});
+    });
+  }).catch(() => {}));
+}

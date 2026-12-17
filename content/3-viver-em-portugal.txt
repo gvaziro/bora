@@ -1,0 +1,511 @@
+@@ Жизнь в Португалии | A2 | Врач, документы, банк и первое прошедшее время
+
+=== Ontem | Вчера: правильные глаголы | ⏪
+goal: Рассказать, что делал вчера
+[words]
+ontem = вчера
+anteontem = позавчера
+passado / passada = прошлый
+já = уже
+ainda não = ещё не
+comprar = покупать
+encontrar = находить; встречать
+esperar = ждать; надеяться
+perder = терять; пропускать (транспорт)
+receber = получать
+abrir = открывать
+a carta = письмо
+a loja = магазин
+a festa = праздник; вечеринка
+[phrases]
+Ontem trabalhei até tarde. = Вчера я работал допоздна.
+Comprei este casaco na semana passada. = Я купил эту куртку на прошлой неделе.
+Já almoçaste? = Ты уже пообедал?
+Ainda não almocei. = Я ещё не обедал.
+Perdi o comboio. = Я опоздал на поезд.
+Recebemos uma carta das Finanças. = Мы получили письмо из налоговой.
+Encontrei a Ana na rua. = Я встретил Ану на улице.
+Esperámos uma hora. = Мы ждали час.
+A loja abriu às dez. = Магазин открылся в десять.
+Gostaste da festa? = Тебе понравилась вечеринка?
+Eles não comeram nada. = Они ничего не ели.
+No ano passado morei no Porto. = В прошлом году я жил в Порту.
+[tip] Pretérito perfeito: действие завершено
+Это прошедшее для всего, что случилось и закончилось. Окончания:
+ | -ar | -er | -ir
+eu | {falei} | {comi} | {abri}
+tu | {falaste} | {comeste} | {abriste}
+ele, ela | {falou} | {comeu} | {abriu}
+nós | {falámos} | {comemos} | {abrimos}
+eles, elas | {falaram} | {comeram} | {abriram}
+- Знак в **falámos** отличает прошедшее от настоящего {falamos}. Ударение на том же слоге, но «а» в прошедшем открытое. В Бразилии знак не пишут.
+- В форме «eu» меняется буква: {começar} → {comecei}, {ficar} → {fiquei}, {pagar} → {paguei}.
+- {Já} + прошедшее = «уже», {ainda não} = «ещё не».
+[drills]
+Ontem eu ___ até tarde. (trabalhar) | trabalhei; trabalhou; trabalho = Вчера я работал допоздна.
+Tu já ___? (almoçar) | almoçaste; almoçou; almoças = Ты уже пообедал?
+Ela ___ o comboio. (perder) | perdeu; perdi; perde = Она опоздала на поезд.
+Nós ___ uma carta. (receber) | recebemos; receberam; recebeu = Мы получили письмо.
+Eles ___ a porta. (abrir) | abriram; abriu; abrem = Они открыли дверь.
+Eu ___ um café. (pagar) | paguei; pagei; pagou = Я заплатил за кофе.
+Ontem nós ___ em casa. (jantar) | jantámos; jantaram; jantou = Вчера мы ужинали дома.
+Ainda não ___ nada. (eu, comer) | comi; comeu; como = Я ещё ничего не ел.
+[dialogue] Неудачный понедельник
+Rui: Então, como correu o dia? = Ну, как прошёл день?
+Ivan: Mal! Perdi o autocarro e cheguei atrasado. = Плохо! Я пропустил автобус и опоздал.
+Rui: E o chefe, o que disse? = И что сказал начальник?
+Ivan: Nada. Trabalhei até às oito. Já jantaste? = Ничего. Я работал до восьми. Ты уже ужинал?
+Rui: Ainda não. Comprei frango e batatas. = Ещё нет. Я купил курицу и картошку.
+Ivan: Que bom! Eu não almocei. = Как хорошо! Я не обедал.
+[quiz]
+Почему Иван опоздал? | пропустил автобус; проспал; был у врача
+До скольки он работал? | до восьми; до шести; до десяти
+Что купил Rui? | курицу и картошку; пиццу; рыбу
+
+=== O que fizeste? | Вчера: неправильные глаголы | 🧳
+goal: Рассказать, куда ездил и что видел
+[words]
+as férias = отпуск; каникулы
+a ilha = остров
+o museu = музей
+a cidade = город
+o mar = море
+dizer = говорить; сказать
+trazer = приносить; привозить
+vir = приходить; приезжать
+dar = давать
+a prenda = подарок
+o problema = проблема
+difícil = трудный
+fácil = лёгкий
+ótimo / ótima = отличный
+[phrases]
+Onde foste nas férias? / Aonde foste nas férias? / Para onde foste nas férias? = Куда ты ездил в отпуск?
+Fui à Madeira. = Я ездил на Мадейру.
+O que fizeste ontem? = Что ты делал вчера?
+Fiz o jantar e vi um filme. = Я приготовил ужин и посмотрел фильм.
+Foi ótimo! = Было отлично!
+Tivemos um problema com o carro. = У нас была проблема с машиной.
+Ele disse que não vem. = Он сказал, что не придёт.
+Estiveste em casa ontem? = Ты был вчера дома?
+Eles vieram de comboio. = Они приехали на поезде.
+A Ana trouxe uma prenda. = Ана принесла подарок.
+Não pude ir, tive de trabalhar. = Я не смог пойти, мне пришлось работать.
+Já estiveste no Porto? = Ты уже бывал в Порту?
+[tip] Неправильные глаголы в прошедшем
+Их немного, но нужны они постоянно. Учи их парами «я / он».
+ser и ir | {fui} | {foi}
+estar | {estive} | {esteve}
+ter | {tive} | {teve}
+fazer | {fiz} | {fez}
+dizer | {disse} | {disse}
+vir | {vim} | {veio}
+ver | {vi} | {viu}
+poder | {pude} | {pôde}
+trazer | {trouxe} | {trouxe}
+dar | {dei} | {deu}
+- У **ser** и **ir** прошедшее одинаковое: {Fui ao museu} (сходил), {Foi ótimo} (было отлично).
+- Остальные лица: {foste}, {fomos}, {foram}; {fizeste}, {fizemos}, {fizeram}.
+[drills]
+Ontem eu ___ ao museu. (ir) | fui; foi; fiz = Вчера я ходил в музей.
+O que ___ tu no sábado? (fazer) | fizeste; fez; fiz = Что ты делал в субботу?
+A festa ___ ótima! (ser) | foi; fui; fez = Вечеринка была отличная!
+Ele ___ que não pode. (dizer) | disse; diz que; deu = Он сказал, что не может.
+Nós ___ um problema. (ter) | tivemos; tiveram; teve = У нас была проблема.
+Eu ___ em casa ontem. (estar) | estive; esteve; tive = Вчера я был дома.
+Ela ___ de carro. (vir) | veio; vim; viu = Она приехала на машине.
+Eles ___ um bolo. (trazer) | trouxeram; trouxe; trazem = Они принесли торт.
+[dialogue] После отпуска
+Ana: Então, onde foste nas férias? = Ну, куда ты ездила в отпуск?
+Olga: Fui aos Açores com o meu marido. = Я ездила на Азоры с мужем.
+Ana: Que bom! Gostaram? = Здорово! Вам понравилось?
+Olga: Muito! Vimos baleias e comemos peixe ótimo. = Очень! Мы видели китов и ели отличную рыбу.
+Ana: E o tempo? = А погода?
+Olga: Choveu dois dias, mas não foi um problema. = Два дня шёл дождь, но это не было проблемой.
+Ana: Trouxeste queijo? = Привезла сыр?
+Olga: Trouxe! É uma prenda para ti. = Привезла! Это подарок тебе.
+[quiz]
+Куда ездила Ольга? | на Азоры; на Мадейру; в Порту
+Что они видели? | китов; дельфинов; вулкан
+Какая была погода? | два дня шёл дождь; всё время солнце; был снег
+
+=== No médico | У врача | 🩺
+goal: Объяснить, что болит, и понять врача
+[words]
+a cabeça = голова
+a garganta = горло
+a barriga = живот
+as costas = спина
+o dente = зуб
+a febre = температура; жар
+a tosse = кашель
+a dor = боль
+a consulta = приём у врача
+marcar = назначать; записывать(ся)
+a receita = рецепт
+o centro de saúde = поликлиника
+o seguro = страховка
+grávida = беременная
+[phrases]
+Dói-me a cabeça. / Tenho dores de cabeça. / Tenho dor de cabeça. = У меня болит голова.
+Doem-me as costas. / Tenho dores nas costas. = У меня болит спина.
+Tenho febre e tosse. = У меня температура и кашель.
+Queria marcar uma consulta. = Я бы хотел записаться на приём.
+Há quanto tempo tem dores? = Как давно у вас боли?
+Desde ontem à noite. = Со вчерашнего вечера.
+Há três dias. = Уже три дня.
+Não me sinto bem. = Я плохо себя чувствую.
+Tome este medicamento duas vezes por dia. = Принимайте это лекарство два раза в день.
+Tenho seguro de saúde. = У меня есть медицинская страховка.
+Sou alérgico à penicilina. / Sou alérgica à penicilina. = У меня аллергия на пенициллин.
+Preciso de uma receita. = Мне нужен рецепт.
+[tip] «У меня болит» и сколько времени
+Дословно выходит «мне болит голова». Глагол согласуется с тем, что болит:
+{Dói-me a cabeça.} | болит что-то одно
+{Doem-me os dentes.} | болит несколько
+- Слово «спина» во множественном числе: {as costas}, поэтому {Doem-me as costas.}
+- {me} ставится после глагола через дефис. В отрицании переходит вперёд: {Não me dói nada.}
+Время:
+- {Há três dias} — уже три дня или три дня назад.
+- {Desde ontem} — со вчерашнего дня.
+Бесплатная линия здоровья {SNS 24}: 808 24 24 24. Скорая и полиция: 112.
+[drills]
+___-me a garganta. | Dói; Doem; Dor = У меня болит горло.
+___-me os dentes. | Doem; Dói; Dores = У меня болят зубы.
+Não ___ sinto bem. | me; te; se = Я плохо себя чувствую.
+Tenho febre ___ dois dias. | há; desde; em = У меня температура уже два дня.
+Estou doente ___ segunda-feira. | desde; há; por = Я болею с понедельника.
+Queria ___ uma consulta. | marcar; marco; fazer marcar = Я бы хотел записаться на приём.
+Tome uma vez ___ dia. | por; em; de = Принимайте один раз в день.
+Sou alérgica ___ penicilina. | à; a; na = У меня аллергия на пенициллин.
+[dialogue] В поликлинике
+Médica: Bom dia. Então, o que se passa? = Доброе утро. Итак, что случилось?
+Ivan: Bom dia, doutora. Dói-me a garganta e tenho febre. = Доброе утро, доктор. Болит горло, и температура.
+Médica: Há quanto tempo? = Как давно?
+Ivan: Há três dias. Também tenho tosse à noite. = Три дня. Ещё кашель по ночам.
+Médica: É alérgico a algum medicamento? = У вас есть аллергия на лекарства?
+Ivan: Que eu saiba, não. = Насколько я знаю, нет.
+Médica: Tome este medicamento de oito em oito horas e descanse. = Принимайте это лекарство каждые восемь часов и отдыхайте.
+Ivan: Muito obrigado, doutora. = Большое спасибо, доктор.
+[quiz]
+Сколько дней болеет Иван? | три; один; восемь
+Как часто принимать лекарство? | каждые восемь часов; раз в день; восемь раз в день
+Есть ли у Ивана аллергия? | нет, насколько он знает; да, на пенициллин; да, на орехи
+
+=== Na farmácia | Аптека и просьбы | 💊
+goal: Понять инструкции и вежливо попросить
+[words]
+o medicamento = лекарство
+o comprimido = таблетка
+o xarope = сироп
+a pomada = мазь
+tomar = принимать; брать
+evitar = избегать
+esquecer / esquecer-se = забывать
+a refeição = приём пищи
+antes de = перед; до
+depois de = после
+a constipação = простуда
+a ajuda = помощь
+a ambulância = скорая помощь
+o perigo = опасность
+[phrases]
+Tem alguma coisa para a tosse? = У вас есть что-нибудь от кашля?
+Tome um comprimido depois do jantar. = Примите одну таблетку после ужина.
+Não tome antes de comer. = Не принимайте перед едой.
+Evite o sol. = Избегайте солнца.
+Abra a boca, por favor. = Откройте рот, пожалуйста.
+Não se esqueça de beber água. = Не забывайте пить воду.
+Preciso de receita para isto? = Для этого нужен рецепт?
+É só uma constipação. = Это просто простуда.
+Ajude-me, por favor! = Помогите мне, пожалуйста!
+Chame uma ambulância! = Вызовите скорую!
+Sente-se, por favor. = Садитесь, пожалуйста.
+Volte daqui a uma semana. = Приходите снова через неделю.
+[tip] Вежливый императив
+Так говорят врач, фармацевт и чиновник. Гласная «переворачивается»:
+-ar → -e | {tomar} → {tome}
+-er, -ir → -a | {beber} → {beba}, {abrir} → {abra}
+Неправильные: {vá} (идите), {faça} (делайте), {diga} (говорите), {venha} (приходите), {seja} (будьте), {tenha} (имейте).
+- Обращаясь к нескольким людям, добавь **-m**: {tomem}, {bebam}.
+- Отрицание просто через não: {Não beba álcool.}
+- Осторожно, ложный друг: {constipação} в Португалии это простуда, а не запор.
+[drills]
+___ este xarope à noite. (tomar) | Tome; Toma; Tomar = Принимайте этот сироп вечером.
+___ muita água. (beber) | Beba; Bebe; Beber = Пейте много воды.
+Não ___ a porta, por favor. (abrir) | abra; abre; abrir = Не открывайте дверь, пожалуйста.
+___ devagar, por favor. (falar) | Fale; Fala; Falar = Говорите медленно, пожалуйста.
+___ ao centro de saúde. (ir) | Vá; Vai; Ir = Идите в поликлинику.
+___ o favor de esperar. (fazer) | Faça; Faz; Fazer = Будьте добры подождать.
+Tome depois ___ refeições. | das; de as; do = Принимайте после еды.
+Tem alguma coisa ___ a tosse? | para; por; de = У вас есть что-нибудь от кашля?
+[dialogue] Совет фармацевта
+Olga: Boa tarde. Tem alguma coisa para a constipação? = Добрый день. У вас есть что-нибудь от простуды?
+Farmacêutico: Para a senhora? = Для вас?
+Olga: Não, para a minha filha. Tem sete anos. = Нет, для дочери. Ей семь лет.
+Farmacêutico: Tem febre? = Температура есть?
+Olga: Não, só tosse. = Нет, только кашель.
+Farmacêutico: Então dê este xarope três vezes por dia, depois das refeições. = Тогда давайте этот сироп три раза в день после еды.
+Olga: Preciso de receita? = Рецепт нужен?
+Farmacêutico: Não, para este não precisa. = Нет, для этого не нужен.
+[quiz]
+Для кого лекарство? | для дочери; для Ольги; для мужа
+Когда давать сироп? | после еды; перед едой; на ночь
+Нужен ли рецепт? | нет; да
+
+=== Os documentos | Документы | 🗂️
+goal: Оформить NIF, записаться и заполнить анкету
+[words]
+o passaporte = паспорт
+a morada = адрес
+o contribuinte = налоговый номер (NIF)
+as Finanças = налоговая служба
+a autorização de residência = вид на жительство
+o apelido = фамилия # в Бразилии это «прозвище»
+a data de nascimento = дата рождения
+preencher = заполнять
+assinar = подписывать
+o formulário = анкета; бланк
+a senha = талон в очередь; пароль
+a cópia = копия
+o prazo = срок
+entregar = сдавать; вручать
+[phrases]
+Queria pedir o número de contribuinte. = Я бы хотел получить налоговый номер.
+Que documentos são precisos? / Que documentos são necessários? = Какие документы нужны?
+Preencha este formulário, por favor. = Заполните эту анкету, пожалуйста.
+Assine aqui, se faz favor. = Подпишите здесь, пожалуйста.
+Qual é a sua morada? = Какой у вас адрес?
+Tire uma senha e espere. = Возьмите талон и ждите.
+Tenho marcação para as dez. = У меня запись на десять.
+Falta uma cópia do passaporte. = Не хватает копии паспорта.
+Qual é o prazo de entrega? = Какой срок подачи?
+O meu visto expira em março. = Моя виза истекает в марте.
+Já entreguei todos os documentos. = Я уже сдал все документы.
+Quanto tempo demora? = Сколько времени это занимает?
+[tip] Куда идти и что говорить
+- {NIF} (nif) — налоговый номер, его выдают {as Finanças}. Без него не открыть счёт и не снять квартиру.
+- {NISS} — номер социального страхования, {Segurança Social}.
+- {Número de utente} — номер пациента, его дают в {centro de saúde}.
+- {AIMA} — миграционная служба, вид на жительство.
+- {Loja do Cidadão} — аналог МФЦ, многое в одном месте.
+Вопрос «ваш» в официальной речи: {o seu nome}, {a sua morada}. {Seu} здесь значит «ваш», а не «его».
+Правила и сроки меняются, поэтому проверяй их на официальных сайтах.
+[drills]
+Qual é a ___ morada? (ваш) | sua; seu; tua = Какой у вас адрес?
+Qual é o ___ apelido? (ваш) | seu; sua; teu = Какая у вас фамилия?
+___ o formulário, por favor. (preencher) | Preencha; Preenche; Preencher = Заполните анкету, пожалуйста.
+Que documentos são ___? (preciso) | precisos; preciso; precisas = Какие документы нужны?
+Tenho marcação ___ as dez. | para; por; em = У меня запись на десять.
+___ uma cópia do passaporte. | Falta; Faltam; Falto = Не хватает копии паспорта.
+___ dois documentos. | Faltam; Falta; Faltas = Не хватает двух документов.
+Eu já ___ o formulário. (assinar) | assinei; assinou; assino = Я уже подписал анкету.
+[dialogue] В налоговой
+Funcionário: Senha quarenta e dois! Bom dia. = Талон сорок два! Доброе утро.
+Ivan: Bom dia. Queria pedir o número de contribuinte. = Доброе утро. Я бы хотел получить налоговый номер.
+Funcionário: Tem o passaporte e um comprovativo de morada? = У вас есть паспорт и подтверждение адреса?
+Ivan: Sim, aqui estão. = Да, вот.
+Funcionário: Falta uma cópia do passaporte. = Не хватает копии паспорта.
+Ivan: Posso fazer a cópia aqui? = Можно сделать копию здесь?
+Funcionário: Pode, ali ao fundo. Depois assine aqui. = Можно, там в конце зала. Потом подпишите здесь.
+Ivan: Quanto tempo demora? = Сколько это займёт?
+Funcionário: Fica pronto hoje. = Будет готово сегодня.
+[quiz]
+Какой талон у Ивана? | 42; 24; 52
+Чего не хватает? | копии паспорта; фотографии; подписи
+Когда будет готово? | сегодня; завтра; через неделю
+
+=== Banco e contratos | Банк, почта, интернет | 🏦
+goal: Открыть счёт, отправить посылку, подключить интернет
+[words]
+a conta bancária = банковский счёт
+abrir conta = открыть счёт
+a transferência = перевод
+levantar dinheiro = снимать деньги
+a encomenda = посылка; заказ
+os correios = почта
+enviar = отправлять
+o telemóvel = мобильный телефон
+o contrato = договор
+a fatura = счёт (за услуги); чек
+a internet = интернет
+mudar = менять
+cancelar = отменять
+funcionar = работать (о вещах)
+[phrases]
+Queria abrir uma conta. / Queria abrir conta. = Я бы хотел открыть счёт.
+Onde posso levantar dinheiro? = Где можно снять деньги?
+Há um multibanco perto daqui? = Здесь рядом есть банкомат?
+Queria enviar esta encomenda para a Alemanha. = Я бы хотел отправить эту посылку в Германию.
+A internet não funciona. = Интернет не работает.
+Fiz uma transferência ontem. = Вчера я сделал перевод.
+Qual é o seu número de telemóvel? = Какой у вас номер мобильного?
+Quero cancelar o contrato. = Я хочу расторгнуть договор.
+A fatura chegou hoje. = Счёт пришёл сегодня.
+Preciso de mudar a morada. = Мне нужно сменить адрес.
+Posso pagar por MB Way? / Posso pagar com MB Way? = Можно заплатить через MB Way?
+O contrato tem fidelização? = В договоре есть обязательный срок?
+[tip] Прошедшее или настоящее с «há»
+Слово {há} считает время назад:
+{Abri a conta há dois meses.} | Я открыл счёт два месяца назад.
+{Moro aqui há dois meses.} | Я живу здесь уже два месяца.
+Разница только в глаголе: прошедшее «назад», настоящее «уже».
+Полезно знать:
+- {Multibanco} — банкоматы, через них платят счета и налоги. {MB Way} — переводы по номеру телефона.
+- {Fidelização} — срок, раньше которого нельзя бесплатно уйти от оператора. Обычно 24 месяца. Спрашивай до подписи.
+- {Fatura} с твоим NIF идёт в налоговый вычет.
+[drills]
+Abri a conta ___ dois meses. | há; desde; por = Я открыл счёт два месяца назад.
+Moro em Portugal ___ 2024. | desde; há; em = Я живу в Португалии с 2024 года.
+A internet não ___. | funciona; trabalha; funcionam = Интернет не работает.
+Eu ___ uma transferência ontem. (fazer) | fiz; fez; faço = Вчера я сделал перевод.
+Queria ___ dinheiro. | levantar; tirar fora; abrir = Я бы хотел снять деньги.
+Preciso ___ mudar a morada. | de; a; para = Мне нужно сменить адрес.
+As faturas ___ ontem. (chegar) | chegaram; chegou; chegam = Счета пришли вчера.
+Fiz a transferência ___ MB Way. | por; em; a = Я сделал перевод через MB Way.
+[dialogue] Интернет не работает
+Operadora: Apoio ao cliente, boa tarde. = Служба поддержки, добрый день.
+Olga: Boa tarde. A minha internet não funciona desde ontem. = Добрый день. Мой интернет не работает со вчерашнего дня.
+Operadora: Já desligou e ligou o aparelho? = Вы уже выключали и включали устройство?
+Olga: Já, duas vezes. = Да, два раза.
+Operadora: Posso enviar um técnico amanhã de manhã. = Могу отправить мастера завтра утром.
+Olga: De manhã trabalho. Pode ser à tarde? = Утром я работаю. Можно после обеда?
+Operadora: Sim, entre as duas e as quatro. = Да, с двух до четырёх.
+Olga: Perfeito. Obrigada pela ajuda. = Отлично. Спасибо за помощь.
+[quiz]
+С какого времени нет интернета? | со вчерашнего дня; с утра; уже неделю
+Сколько раз Ольга перезагружала устройство? | два; один; ни разу
+Когда придёт мастер? | завтра между 14 и 16; завтра утром; сегодня вечером
+
+=== Roupa | Одежда и сравнения | 👕
+goal: Примерить, сравнить и купить одежду
+[words]
+a camisola = свитер; кофта
+a camisa = рубашка
+as calças = брюки
+os sapatos = туфли; обувь
+o vestido = платье
+o casaco = куртка; пальто
+o tamanho = размер
+experimentar = примерять; пробовать
+vestir = надевать
+a cor = цвет
+preto / preta = чёрный
+branco / branca = белый
+azul = синий
+o desconto = скидка
+[phrases]
+Posso experimentar? = Можно примерить?
+Que tamanho veste? / Qual é o seu tamanho? = Какой у вас размер?
+Tem um tamanho maior? = Есть размер побольше?
+Estas calças são mais baratas do que aquelas. = Эти брюки дешевле тех.
+Esta camisola é tão bonita como a outra. = Этот свитер такой же красивый, как другой.
+Prefiro a camisa azul. = Я предпочитаю синюю рубашку.
+Fica-lhe muito bem! = Вам очень идёт!
+Estes sapatos são melhores. = Эти туфли лучше.
+Queria trocar este vestido. = Я бы хотел обменять это платье.
+Onde são os provadores? / Onde ficam os provadores? = Где примерочные?
+É o casaco mais caro da loja. = Это самая дорогая куртка в магазине.
+Há desconto neste casaco? = На эту куртку есть скидка?
+[tip] Сравнения и «этот, тот»
+больше | {mais barato do que}
+меньше | {menos caro do que}
+так же | {tão bonito como}
+самый | {o mais caro da loja}
+Исключения: {bom} → {melhor}, {mau} → {pior}, {grande} → {maior}. Слово {mais pequeno} в Португалии говорят свободно.
+Указательных слов три:
+рядом со мной | {este}, {esta}, {isto}
+рядом с тобой | {esse}, {essa}, {isso}
+далеко от обоих | {aquele}, {aquela}, {aquilo}
+- С em они сливаются: {neste}, {nessa}, {naquele}.
+- Осторожно: {camisola} здесь свитер, а в Бразилии ночная рубашка.
+[drills]
+Este casaco é mais caro ___ aquele. (два слова) | do que; como; de = Эта куртка дороже той.
+Ela é tão alta ___ a mãe. | como; que; do que = Она такая же высокая, как мама.
+Estes sapatos são ___ do que os outros. (bom) | melhores; mais bons; melhor = Эти туфли лучше других.
+Tem um tamanho ___? (grande) | maior; mais grande; grande mais = Есть размер побольше?
+___ calças são bonitas. (рядом со мной) | Estas; Esta; Estes = Эти брюки красивые.
+Quanto custa ___ vestido ali? | aquele; este; aquela = Сколько стоит вон то платье?
+É a loja mais cara ___ rua. | da; na; de que = Это самый дорогой магазин на улице.
+Há desconto ___ casaco? (em + este) | neste; nesta; deste = На эту куртку есть скидка?
+[dialogue] В примерочной
+Olga: Desculpe, posso experimentar esta camisola? = Извините, можно примерить этот свитер?
+Vendedor: Claro. Que tamanho veste? = Конечно. Какой у вас размер?
+Olga: O médio, acho eu. = Средний, я думаю.
+Vendedor: Os provadores são ali ao fundo. = Примерочные там, в конце зала.
+Olga: Fica-me pequena. Tem um tamanho maior? = Маловат. Есть размер побольше?
+Vendedor: Em azul não, mas tenho em preto. = В синем нет, но есть в чёрном.
+Olga: Gosto mais da preta! Há desconto? = Чёрный мне нравится больше! Есть скидка?
+Vendedor: Sim, vinte por cento. = Да, двадцать процентов.
+[quiz]
+Что не так с первым свитером? | маленький; дорогой; некрасивый
+Какой цвет есть в большем размере? | чёрный; синий; белый
+Какая скидка? | 20%; 10%; 50%
+
+=== Dá-me isso | Местоимения | 🎁
+goal: Говорить «мне, тебя, ему, её» без повторов
+[words]
+emprestar = одалживать
+mostrar = показывать
+explicar = объяснять
+perguntar = спрашивать
+responder = отвечать
+ligar = звонить; включать
+convidar = приглашать
+conhecer = знать; знакомиться
+lembrar-se = помнить; вспоминать
+a chamada = звонок
+a mensagem = сообщение
+mesmo = тот же; действительно
+cada = каждый
+ninguém = никто
+[phrases]
+Podes emprestar-me a caneta? = Можешь одолжить мне ручку?
+Ligo-te amanhã. = Я позвоню тебе завтра.
+Não te ouço bem. = Я тебя плохо слышу.
+Conheces a Ana? Sim, conheço-a. = Ты знаешь Ану? Да, знаю её.
+Já lhe respondi. = Я ему уже ответил.
+Convidei-os para jantar. = Я пригласил их на ужин.
+Explica-me isto, por favor. = Объясни мне это, пожалуйста.
+Ninguém me disse nada. = Никто мне ничего не сказал.
+Não me lembro do nome dele. = Я не помню его имя.
+Mandei-te uma mensagem. / Enviei-te uma mensagem. = Я отправил тебе сообщение.
+Quem te convidou? = Кто тебя пригласил?
+Quero vê-la amanhã. = Я хочу увидеть её завтра.
+[tip] Куда ставить me, te, o, lhe
+лицо | кого? | кому?
+eu | {me} | {me}
+tu | {te} | {te}
+ele, ela | {o}, {a} | {lhe}
+nós | {nos} | {nos}
+vocês | {vos} | {vos}
+eles, elas | {os}, {as} | {lhes}
+**Обычно после глагола через дефис**: {Ligo-te}, {Conheço-a}.
+**Перед глаголом**, если впереди стоит:
+- отрицание: {Não te ouço}, {Ninguém me disse}
+- вопросительное слово: {Quem te convidou?}
+- слова já, também, só, sempre, que: {Já lhe respondi}
+После инфинитива -r выпадает, а o, a превращаются в lo, la: {ver} + a = {vê-la}, {comprar} + o = {comprá-lo}.
+Бразильцы говорят «me liga», в Португалии это {liga-me}. По этой детали сразу слышно, чей у тебя португальский.
+[drills]
+Ligo-___ amanhã. (тебе) | te; me; lhe = Я позвоню тебе завтра.
+Conheço-___ bem. (её) | a; lhe; o = Я хорошо её знаю.
+Não ___ bem. (слышу тебя) | te ouço; ouço-te; ouço te = Я тебя плохо слышу.
+___ isto, por favor. (объясни мне) | Explica-me; Me explica; Explica me = Объясни мне это, пожалуйста.
+Já ___ ontem. (ответил ему) | lhe respondi; respondi-lhe; o respondi = Я ему уже вчера ответил.
+Quem ___? (тебя пригласил) | te convidou; convidou-te; convidou a ti = Кто тебя пригласил?
+Quero ___. (comprar + o) | comprá-lo; comprar-o; o comprar = Я хочу его купить.
+Ninguém ___ nada. (мне сказал) | me disse; disse-me; disse me = Никто мне ничего не сказал.
+[dialogue] Потерянный телефон
+Rui: Olga, liguei-te três vezes! = Ольга, я звонил тебе три раза!
+Olga: Desculpa, perdi o telemóvel. = Извини, я потеряла телефон.
+Rui: A sério? Onde? = Серьёзно? Где?
+Olga: Não me lembro. Talvez no café. = Не помню. Может, в кафе.
+Rui: Perguntaste ao empregado? = Ты спросила официанта?
+Olga: Perguntei-lhe, mas ninguém o viu. = Спросила, но никто его не видел.
+Rui: Espera, vou ligar outra vez... Ouves? = Подожди, позвоню ещё раз... Слышишь?
+Olga: Está no meu casaco! = Он у меня в куртке!
+[quiz]
+Сколько раз звонил Rui? | три; один; два
+Где Ольга искала телефон? | в кафе; в автобусе; на работе
+Где он оказался? | в куртке; в кафе; дома

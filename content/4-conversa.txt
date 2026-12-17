@@ -1,0 +1,503 @@
+@@ Живое общение | A2 | Истории, мнения, чувства, сленг и разговор с друзьями
+
+=== Quando era pequeno | Когда я был маленьким | 🧸
+goal: Рассказать, как было раньше
+[words]
+a infância = детство
+a escola = школа
+brincar = играть (о детях)
+jogar = играть (в игру)
+o brinquedo = игрушка
+a aldeia = деревня
+o campo = поле; сельская местность
+antigamente = раньше; в старину
+costumar = иметь привычку
+todos os dias = каждый день
+enquanto = пока; в то время как
+a vida = жизнь
+diferente = другой; отличающийся
+a bicicleta = велосипед
+[phrases]
+Quando era pequeno, morava numa aldeia. / Quando era pequena, morava numa aldeia. = Когда я был маленьким, я жил в деревне.
+Brincávamos na rua todos os dias. = Мы каждый день играли на улице.
+A minha avó fazia bolos ao domingo. = Моя бабушка по воскресеньям пекла торты.
+Antigamente não havia internet. = Раньше не было интернета.
+Eu tinha um cão chamado Bobi. = У меня была собака по кличке Боби.
+Íamos à praia no verão. = Летом мы ездили на пляж.
+O que fazias depois da escola? = Что ты делал после школы?
+Costumava ler muito. = Раньше я обычно много читал.
+A vida era diferente. = Жизнь была другой.
+Ela via televisão enquanto jantava. = Она смотрела телевизор, пока ужинала.
+Os meus pais trabalhavam muito. = Мои родители много работали.
+[tip] Imperfeito: как было обычно
+Это прошедшее для привычек, описаний и фона: «бывало», «раньше».
+ | -ar | -er, -ir
+eu | {falava} | {comia}
+tu | {falavas} | {comias}
+ele, ela | {falava} | {comia}
+nós | {falávamos} | {comíamos}
+eles, elas | {falavam} | {comiam}
+Исключений всего четыре:
+ser | {era}, {eras}, {era}, {éramos}, {eram}
+ter | {tinha}, {tinhas}, {tinha}, {tínhamos}, {tinham}
+vir | {vinha}, {vinhas}, {vinha}, {vínhamos}, {vinham}
+pôr | {punha}, {punhas}, {punha}, {púnhamos}, {punham}
+Вежливое {queria} в кафе как раз эта форма.
+- {brincar} — играть как дети, {jogar} — в футбол или карты, {tocar} — на инструменте.
+[drills]
+Quando era pequeno, eu ___ numa aldeia. (morar) | morava; morou; moravas = Когда я был маленьким, я жил в деревне.
+Nós ___ na rua todos os dias. (brincar) | brincávamos; brincavam; brincamos = Мы каждый день играли на улице.
+A avó ___ bolos todos os domingos. (fazer) | fazia; fazias; faziam = Бабушка каждое воскресенье пекла торты.
+Quando ___ pequeno, tinha um gato. (ser, eu) | era; foi; eras = Когда я был маленьким, у меня был кот.
+Antigamente eles ___ muito. (trabalhar) | trabalhavam; trabalhava; trabalham = Раньше они много работали.
+Em criança, tu ___ uma bicicleta? (ter) | tinhas; tinha; tens = В детстве у тебя был велосипед?
+Antigamente não ___ internet. (haver) | havia; há; haver = Раньше не было интернета.
+Os miúdos gostam de ___ na rua. | brincar; jogar; tocar = Дети любят играть на улице.
+[dialogue] Старые фотографии
+Ana: Quem é este menino? = Кто этот мальчик?
+Rui: Sou eu! Tinha seis anos. = Это я! Мне было шесть лет.
+Ana: Onde moravas? = Где ты жил?
+Rui: Numa aldeia no Alentejo, com os meus avós. = В деревне в Алентежу, с бабушкой и дедушкой.
+Ana: E o que fazias lá? = И что ты там делал?
+Rui: Brincava no campo, e a minha avó fazia pão. = Играл в поле, а бабушка пекла хлеб.
+Ana: Tinhas saudades da cidade? = Ты скучал по городу?
+Rui: Nunca! Era muito feliz. = Никогда! Я был очень счастлив.
+[quiz]
+Сколько лет Рую на фото? | шесть; десять; три
+С кем он жил? | с бабушкой и дедушкой; с родителями; один
+Скучал ли он по городу? | нет; да
+
+=== Uma história | Рассказать историю | 📖
+goal: Соединить фон и события в одном рассказе
+[words]
+de repente = вдруг
+então = тогда; итак
+primeiro = сначала
+no fim = в конце
+acontecer = случаться
+cair = падать
+correr = бежать
+ouvir = слышать; слушать
+roubar = красть
+a polícia = полиция
+a carteira = кошелёк; бумажник
+o barulho = шум
+acordar = просыпаться; будить
+a história = история
+[phrases]
+Estava a dormir quando o telefone tocou. = Я спал, когда зазвонил телефон.
+O que aconteceu? = Что случилось?
+De repente, começou a chover. = Вдруг начался дождь.
+Roubaram-me a carteira! = У меня украли кошелёк!
+Chovia muito, por isso fiquei em casa. = Шёл сильный дождь, поэтому я остался дома.
+Caí na rua, mas estou bem. = Я упал на улице, но я в порядке.
+Ouvi um barulho e acordei. = Я услышал шум и проснулся.
+No fim, correu tudo bem. = В конце концов всё прошло хорошо.
+Quando cheguei, já não havia bilhetes. = Когда я пришёл, билетов уже не было.
+Ele estava a ver um filme quando eu cheguei. = Он смотрел фильм, когда я пришёл.
+Primeiro fomos à polícia. = Сначала мы пошли в полицию.
+Conta-me essa história! = Расскажи мне эту историю!
+[tip] Perfeito или imperfeito?
+Представь фильм. **Imperfeito** — это декорации и фон, **perfeito** — то, что происходит в кадре.
+{Chovia} e eu {saí} | Шёл дождь (фон), и я вышел (событие)
+{Dormia} quando {tocou} o telefone | Я спал (фон), когда зазвонил (событие)
+- Сколько раз или когда точно: perfeito. {Fui lá três vezes.}
+- Как обычно, как выглядело: imperfeito. {Ia lá todos os dias.}
+- «Был в процессе»: {estava a} + инфинитив. {Estava a dormir.}
+Русские виды помогают, но не всегда: «Я там жил год» законченный период, поэтому {Morei lá um ano.}
+[drills]
+Eu ___ quando o telefone tocou. (estar a dormir) | estava a dormir; estive a dormir; dormi = Я спал, когда зазвонил телефон.
+De repente, ___ a chover. | começou; começava; começa = Вдруг начался дождь.
+___ muito frio, por isso fiquei em casa. (estar) | Estava; Estou; Foi = Было очень холодно, поэтому я остался дома.
+Ontem ___ na rua. (cair, eu) | caí; caía; cai = Вчера я упал на улице.
+Todos os dias ___ ao café. (ir, nós) | íamos; fomos; iam = Мы каждый день ходили в кафе.
+No sábado ___ ao cinema. (ir, nós) | fomos; íamos; foram = В субботу мы сходили в кино.
+Quando eu ___, ele estava a ler. (chegar) | cheguei; chegava; chegou = Когда я пришёл, он читал.
+Morei lá ___ um ano. | durante; enquanto; desde = Я жил там в течение года.
+[dialogue] Украденный кошелёк
+Olga: Não vais acreditar no que me aconteceu! = Не поверишь, что со мной случилось!
+Ana: Conta! = Рассказывай!
+Olga: Estava no elétrico, havia muita gente e, de repente, não tinha a carteira. = Я была в трамвае, было много народу, и вдруг у меня не оказалось кошелька.
+Ana: Roubaram-te a carteira? = У тебя украли кошелёк?
+Olga: Era o que eu pensava. Fui à polícia e tudo. = Я так и думала. Даже в полицию пошла.
+Ana: E depois? = А потом?
+Olga: Cheguei a casa, e a carteira estava na mesa! = Пришла домой, а кошелёк лежал на столе!
+[quiz]
+Где Ольга заметила пропажу? | в трамвае; в магазине; дома
+Куда она пошла? | в полицию; в банк; к врачу
+Где был кошелёк? | дома на столе; у вора; в трамвае
+
+=== Entre amigos | Друзья и приглашения | 🍻
+goal: Позвать, согласиться, отказаться и говорить на «ты»
+[words]
+combinar = договариваться
+aparecer = появляться; приходить
+levar = брать с собой; относить
+esquecer-se / esquecer = забывать
+a pressa = спешка
+fixe = классный; круто
+giro / gira = симпатичный; прикольный
+bora! = пошли!; давай!
+combinado = договорились
+a sério? = серьёзно?
+que pena! = как жаль!
+o copo = стакан; бокал
+conversar = болтать; беседовать
+conhecido / conhecida = знакомый; известный
+[phrases]
+Bora beber um copo? = Пойдём выпьем?
+Que fixe! = Как круто!
+Vem cá! = Иди сюда!
+Traz um amigo. = Приведи друга.
+Não te esqueças da festa! = Не забудь про вечеринку!
+Que pena, não posso. = Как жаль, я не могу.
+Fica para a próxima. = Давай в другой раз.
+Combinado, até logo! = Договорились, до скорого!
+Não sejas chato! = Не будь занудой!
+Diz-me quando chegares. = Скажи мне, когда придёшь.
+Estou com pressa. / Tenho pressa. = Я спешу.
+Espera por mim! = Подожди меня!
+[tip] Императив на «ты»
+Утвердительный совпадает с формой «он, она» в настоящем времени:
+{falar} | {fala!}
+{comer} | {come!}
+{abrir} | {abre!}
+Короткие формы, которые нужны постоянно: {vem} (приходи), {vai} (иди), {diz} (скажи), {faz} (делай), {traz} (принеси), {põe} (положи), {tem} (имей). Не по правилу только {sê} (будь).
+Отрицательный строится иначе, как вежливая форма плюс **-s**:
+{fala!} | {não fales!}
+{come!} | {não comas!}
+{vai!} | {não vás!}
+{faz!} | {não faças!}
+- {Fixe} и {giro} слышно на каждом шагу. {Fixe} о вещах и событиях, {giro} ещё и о людях.
+[drills]
+___ cá! (vir, tu) | Vem; Vens; Venha = Иди сюда!
+Não ___ isso! (fazer, tu) | faças; fazes; faz = Не делай этого!
+___ a porta, por favor. (abrir, tu) | Abre; Abra; Abres = Открой дверь, пожалуйста.
+Não ___ tão alto! (falar, tu) | fales; falas; fala = Не говори так громко!
+___ uma garrafa de vinho. (trazer, tu) | Traz; Trazes; Traga = Принеси бутылку вина.
+Não ___ tudo! (comer, tu) | comas; comes; come = Не ешь всё!
+___-me a verdade. (dizer, tu) | Diz; Dizes; Diga = Скажи мне правду.
+Não te ___ de mim! (esquecer) | esqueças; esqueces; esquece = Не забудь обо мне!
+[dialogue] Пятница вечером
+Rui: Bora jantar fora hoje? = Пойдём сегодня поужинаем где-нибудь?
+Ana: Bora! Onde? = Пойдём! Где?
+Rui: Abriu um restaurante novo em Alfama. É muito giro. = В Алфаме открылся новый ресторан. Очень симпатичный.
+Ana: Fixe! Posso levar a Olga? = Класс! Можно я возьму Ольгу?
+Rui: Claro, traz a Olga. Às oito e meia? = Конечно, приводи Ольгу. В половине девятого?
+Ana: Combinado. E não chegues atrasado! = Договорились. И не опаздывай!
+Rui: Eu? Nunca! = Я? Никогда!
+[quiz]
+Где находится ресторан? | в Алфаме; в Белене; в Кашкайше
+Кто пойдёт с ними? | Ольга; Иван; никто
+О чём просит Ана? | не опаздывать; принести вино; заказать столик
+
+=== Na minha opinião | Мнения и споры | 💬
+goal: Высказать мнение, согласиться и возразить
+[words]
+achar = считать; находить
+pensar = думать
+concordar = соглашаться
+a opinião = мнение
+a razão = причина; правота
+a verdade = правда
+claro que sim = конечно да
+depende = зависит
+além disso = кроме того
+por isso = поэтому
+porque = потому что
+melhor = лучше; лучший
+pior = хуже; худший
+importante = важный
+[phrases]
+Acho que tens razão. = Думаю, ты прав.
+Na minha opinião, é muito caro. = По-моему, это очень дорого.
+Não concordo contigo. = Я с тобой не согласен.
+Concordo, mas há um problema. = Согласен, но есть проблема.
+O que achas? = Что думаешь?
+Depende do preço. = Зависит от цены.
+Acho o bairro muito bonito. = Я нахожу район очень красивым.
+É melhor esperar. = Лучше подождать.
+Para mim, o mais importante é a família. = Для меня самое важное это семья.
+Talvez tenhas razão. = Возможно, ты прав.
+É verdade, mas também é difícil. = Это правда, но это ещё и трудно.
+Gosto do Porto, por isso moro aqui. = Мне нравится Порту, поэтому я живу здесь.
+[tip] Acho que… и связки
+- {Acho que} + обычное настоящее: {Acho que é caro.}
+- {Não acho que} и {talvez} требуют особой формы, конъюнктива: {Não acho que seja caro}, {Talvez tenhas razão}. Подробно в последнем этапе, пока запоминай целиком.
+- {Ter razão} — «быть правым», дословно «иметь правоту»: {Tens razão!}
+Связки, чтобы речь не рассыпалась:
+{porque} | потому что
+{por isso} | поэтому
+{além disso} | кроме того
+{no entanto} | однако
+{por um lado… por outro} | с одной стороны… с другой
+Португальцы спорят мягко. Вместо «нет» скажут {Pois, mas…} или {Não sei se concordo.}
+[drills]
+Acho ___ tens razão. | que; de; o = Думаю, ты прав.
+Tu ___ razão. | tens; és; estás = Ты прав.
+Não concordo ___. (с тобой) | contigo; com tu; consigo = Я с тобой не согласен.
+Está a chover, ___ fico em casa. | por isso; porque; apesar = Идёт дождь, поэтому я остаюсь дома.
+Fico em casa ___ está a chover. | porque; por isso; para = Я остаюсь дома, потому что идёт дождь.
+Depende ___ preço. | do; no; da = Зависит от цены.
+É caro e, ___, fica longe. | além disso; por isso; porque = Это дорого, и к тому же далеко.
+O que ___ deste bairro? (achar, tu) | achas; acha; acho = Что ты думаешь об этом районе?
+[dialogue] Лиссабон или Порту?
+Ana: Na tua opinião, é melhor viver em Lisboa ou no Porto? = По-твоему, где лучше жить, в Лиссабоне или в Порту?
+Ivan: Acho que Lisboa é melhor para trabalhar. = Думаю, для работы лучше Лиссабон.
+Ana: Concordo, mas as rendas são muito caras. = Согласна, но аренда очень дорогая.
+Ivan: É verdade. Por outro lado, há mais sol. = Это правда. С другой стороны, больше солнца.
+Ana: Tens razão. No Porto chove imenso. = Ты прав. В Порту ужасно много дождей.
+Ivan: Mas as pessoas são muito simpáticas! = Зато люди очень приятные!
+Ana: Então vamos viver para Coimbra! = Тогда поедем жить в Коимбру!
+[quiz]
+Почему Иван выбирает Лиссабон? | из-за работы; из-за друзей; из-за моря
+Чем плох Лиссабон, по мнению Аны? | дорогая аренда; мало солнца; скучно
+Что Ана говорит о Порту? | там много дождей; там дорого; там шумно
+
+=== Como te sentes? | Чувства | ❤️
+goal: Говорить о настроении и поддержать другого
+[words]
+sentir-se = чувствовать себя
+levantar-se = вставать
+deitar-se = ложиться
+preocupar-se = беспокоиться
+feliz = счастливый
+zangado / zangada = злой; сердитый
+nervoso / nervosa = нервный; взволнованный
+preocupado / preocupada = обеспокоенный
+ter medo = бояться
+ter saudades = скучать; тосковать
+chorar = плакать
+rir = смеяться
+força! = держись!; удачи!
+parabéns! = поздравляю!; с днём рождения!
+[phrases]
+Como te sentes? = Как ты себя чувствуешь?
+Sinto-me muito melhor. = Я чувствую себя гораздо лучше.
+Tenho saudades da minha família. = Я скучаю по семье.
+Não te preocupes! = Не беспокойся!
+Ele ficou zangado comigo. = Он рассердился на меня.
+Estou nervoso por causa da entrevista. / Estou nervosa por causa da entrevista. = Я волнуюсь из-за собеседования.
+Levanto-me às sete. = Я встаю в семь.
+A que horas te deitas? = Во сколько ты ложишься?
+Fiquei muito feliz com a notícia. = Я очень обрадовался новости.
+Vai correr tudo bem! = Всё будет хорошо!
+Tenho medo de cães. = Я боюсь собак.
+Parabéns pelo novo trabalho! = Поздравляю с новой работой!
+[tip] Возвратные глаголы и ficar
+Частица «-ся» в португальском меняется по лицам:
+eu | {sinto-me}
+tu | {sentes-te}
+ele, ela | {sente-se}
+nós | {sentimo-nos}
+eles, elas | {sentem-se}
+Правила места те же, что у всех местоимений: {Sinto-me bem}, но {Não me sinto bem} и {Como te sentes?}
+**Ficar** + прилагательное = «стать каким-то»: {Fiquei triste} (я расстроился), {Ele ficou contente} (он обрадовался).
+**Saudade** — знаменитая португальская тоска по тому, чего нет рядом. Говорят {Tenho saudades tuas} (скучаю по тебе).
+[drills]
+Eu ___ às sete. (levantar-se) | levanto-me; me levanto; levanta-me = Я встаю в семь.
+A que horas ___? (deitar-se, tu) | te deitas; deitas-te; se deita = Во сколько ты ложишься?
+Não ___ bem. (sentir-se, eu) | me sinto; sinto-me; se sente = Я плохо себя чувствую.
+Ela ___ muito feliz. (sentir-se) | sente-se; sentes-te; sinto-se = Она чувствует себя очень счастливой.
+Tenho saudades ___ minha família. | da; de; à = Я скучаю по семье.
+Ele ___ triste com a notícia. | ficou; foi; fez = Он расстроился из-за новости.
+Nós ___ cedo. (deitar-se) | deitamo-nos; deitamos-nos; nos deitamos = Мы ложимся рано.
+Estou nervoso ___ causa da entrevista. | por; para; de = Я волнуюсь из-за собеседования.
+[dialogue] Поддержка
+Ana: Estás com uma cara! O que se passa? = Что у тебя с лицом! Что случилось?
+Ivan: Estou preocupado. Amanhã tenho uma entrevista. = Я волнуюсь. Завтра у меня собеседование.
+Ana: Não te preocupes, falas muito bem português. = Не беспокойся, ты очень хорошо говоришь по-португальски.
+Ivan: E tenho saudades de casa... = И ещё скучаю по дому...
+Ana: É normal. Anda, vamos dar uma volta. = Это нормально. Пойдём прогуляемся.
+Ivan: Obrigado, Ana. Já me sinto melhor. = Спасибо, Ана. Мне уже лучше.
+Ana: Força! Vai correr tudo bem. = Держись! Всё будет хорошо.
+[quiz]
+Почему Иван волнуется? | у него собеседование; он болен; он потерял работу
+По чему он скучает? | по дому; по Ане; по старой работе
+Что предлагает Ана? | прогуляться; выпить кофе; позвонить домой
+
+=== Está avariado | Соседи и ремонт | 🔧
+goal: Решить бытовую проблему с соседом и мастером
+[words]
+o vizinho / a vizinha = сосед; соседка
+avariado / avariada = сломанный (о технике)
+partido / partida = разбитый; сломанный
+arranjar = чинить; доставать
+a máquina de lavar = стиральная машина
+o frigorífico = холодильник
+a torneira = кран
+o esquentador = газовая колонка
+o cano = труба
+a luz = свет; электричество
+o condomínio = управление домом; взнос за дом
+o canalizador = сантехник
+limpar = убирать; чистить
+incomodar = мешать; беспокоить
+[phrases]
+A máquina de lavar está avariada. / A máquina de lavar avariou. = Стиральная машина сломалась.
+Há uma fuga de água na cozinha. = На кухне протечка.
+Pode vir arranjar a torneira? = Можете прийти починить кран?
+Quando é que pode vir? = Когда вы можете прийти?
+Desculpe incomodar. = Извините за беспокойство.
+Pode baixar a música, por favor? = Можете сделать музыку потише, пожалуйста?
+Faltou a luz no prédio. = В доме отключили свет.
+O vidro está partido. = Стекло разбито.
+Quem paga o arranjo? = Кто платит за ремонт?
+O esquentador não liga. = Колонка не включается.
+Já foi tudo arranjado. = Всё уже починили.
+Quanto me vai custar? = Во сколько мне это обойдётся?
+[tip] Причастия: сломан, закрыт, сделан
+-ar → -ado | {fechar} → {fechado}
+-er, -ir → -ido | {perder} → {perdido}
+Неправильные: {aberto} (открыт), {feito} (сделан), {dito} (сказан), {escrito} (написан), {visto} (увиден), {posto} (положен), {pago} (оплачен).
+- С **estar** — результат: {A porta está fechada.}
+- С **ser** — действие: {A porta foi fechada pelo vizinho.}
+- Причастие согласуется: {a máquina avariada}, {os vidros partidos}.
+{Avariado} о механизмах, {partido} о том, что разбилось, {estragado} о еде и испорченных вещах.
+[drills]
+A máquina está ___. | avariada; avariado; avariar = Машина сломана.
+Os vidros estão ___. | partidos; partido; partidas = Стёкла разбиты.
+A loja está ___. (abrir) | aberta; abrida; aberto = Магазин открыт.
+O jantar está ___. (fazer) | feito; fazido; feita = Ужин готов.
+A carta foi ___ em português. (escrever) | escrita; escrevida; escrito = Письмо было написано по-португальски.
+As contas já estão ___. (pagar) | pagas; pago; pagadas = Счета уже оплачены.
+A torneira foi arranjada ___ canalizador. | pelo; por; do = Кран починил сантехник.
+Quando é ___ pode vir? | que; o; de = Когда вы можете прийти?
+[dialogue] Протечка
+Olga: Boa tarde, senhor Carlos. Desculpe incomodar. = Добрый день, сеньор Карлуш. Извините за беспокойство.
+Carlos: Não incomoda nada! O que aconteceu? = Вы совсем не мешаете! Что случилось?
+Olga: Há uma fuga de água na minha casa de banho. = У меня в ванной протечка.
+Carlos: Já fechou a água? = Вы уже перекрыли воду?
+Olga: Já. Conhece um bom canalizador? = Да. Вы знаете хорошего сантехника?
+Carlos: Conheço, o meu primo. Vou ligar-lhe já. = Знаю, мой двоюродный брат. Сейчас ему позвоню.
+Olga: Obrigada! O senhor é muito simpático. = Спасибо! Вы очень любезны.
+[quiz]
+Где протечка? | в ванной; на кухне; у соседа
+Что Ольга уже сделала? | перекрыла воду; вызвала сантехника; позвонила хозяину
+Кто сантехник? | двоюродный брат Карлуша; сам Карлуш; друг Ольги
+
+=== Viajar | Путешествия и будущее | ✈️
+goal: Забронировать, спланировать поездку и говорить о будущем
+[words]
+reservar = бронировать
+a mala = чемодан; сумка
+o voo = рейс; полёт
+o hotel = гостиница
+a reserva = бронь
+a partida = отправление
+a chegada = прибытие
+a fronteira = граница
+conduzir = водить машину
+a carta de condução = водительские права
+a portagem = платный проезд
+a paisagem = пейзаж
+próximo / próxima = следующий
+lindo / linda = прекрасный
+[phrases]
+Queria reservar um quarto para duas noites. = Я бы хотел забронировать номер на две ночи.
+Tenho uma reserva em nome de Ivanov. = У меня бронь на имя Иванов.
+O pequeno-almoço está incluído? = Завтрак включён?
+O voo está atrasado duas horas. = Рейс задерживается на два часа.
+No próximo ano irei ao Brasil. / No próximo ano vou ao Brasil. = В следующем году я поеду в Бразилию.
+A viagem será longa. / A viagem vai ser longa. = Поездка будет долгой.
+Esta é a praia mais linda de Portugal. = Это самый красивый пляж Португалии.
+Tens carta de condução? = У тебя есть водительские права?
+Já fizeste a mala? = Ты уже собрал чемодан?
+Quantas horas são até ao Algarve? = Сколько часов до Алгарве?
+A paisagem é lindíssima! = Пейзаж просто прекрасный!
+Boa viagem! = Счастливого пути!
+[tip] Простое будущее и превосходная степень
+В речи будущее чаще через {vou} + инфинитив. Простое будущее встречается в новостях, письмах и обещаниях. Окончания просто добавляются к инфинитиву:
+eu | {falarei}
+tu | {falarás}
+ele, ela | {falará}
+nós | {falaremos}
+eles, elas | {falarão}
+Исключений три: {fazer} → {farei}, {dizer} → {direi}, {trazer} → {trarei}.
+Ещё одно значение — догадка: {Que horas serão?} (Который же час?), {Será que chove?} (Интересно, пойдёт ли дождь?)
+«Очень-очень»: суффикс **-íssimo**. {lindo} → {lindíssimo}, {caro} → {caríssimo}. Исключения: {fácil} → {facílimo}, {difícil} → {dificílimo}.
+[drills]
+No próximo ano nós ___ ao Japão. (ir) | iremos; irão; irei = В следующем году мы поедем в Японию.
+A viagem ___ longa. (ser) | será; serei; serão = Поездка будет долгой.
+Eu ___ o possível. (fazer) | farei; fazerei; fará = Я сделаю всё возможное.
+___ que chove amanhã? | Será; Seria; Serão = Интересно, завтра будет дождь?
+A praia é ___! (очень-очень красивый) | lindíssima; lindíssimo; muito lindíssima = Пляж прекраснейший!
+Uma reserva ___ duas noites. | para; a; em = Бронь на две ночи.
+É o hotel mais caro ___ cidade. | da; na; do = Это самая дорогая гостиница города.
+Tenho uma reserva ___ nome de Ana. | em; no; por = У меня бронь на имя Ана.
+[dialogue] В гостинице
+Rececionista: Boa noite, bem-vindos! = Добрый вечер, добро пожаловать!
+Ivan: Boa noite. Tenho uma reserva em nome de Ivan Petrov. = Добрый вечер. У меня бронь на имя Иван Петров.
+Rececionista: Um quarto duplo para três noites, certo? = Двухместный номер на три ночи, верно?
+Ivan: Certo. O pequeno-almoço está incluído? = Верно. Завтрак включён?
+Rececionista: Está, das sete e meia às dez. = Да, с половины восьмого до десяти.
+Ivan: Há estacionamento? = Парковка есть?
+Rececionista: Há, mas custa oito euros por dia. = Есть, но стоит восемь евро в день.
+Ivan: Está bem. Obrigado! = Хорошо. Спасибо!
+[quiz]
+На сколько ночей бронь? | на три; на две; на восемь
+До скольки завтрак? | до десяти; до девяти; до половины восьмого
+Парковка бесплатная? | нет, 8 € в день; да; её нет
+
+=== Pois é! | Живая речь | 🗣️
+goal: Понимать слова-связки, сокращения и сленг
+[words]
+pois = ну да; вот именно
+pois é = так и есть
+se calhar = может быть (разг.)
+tipo = типа
+malta = ребята; народ
+o miúdo / a miúda = ребёнок; парень, девчонка
+o gajo / a gaja = чувак; тётка (грубовато)
+que seca! = какая скука!
+bué = очень; много (молодёжн.)
+fogo! = блин!; ничего себе!
+já agora = кстати; раз уж
+afinal = в итоге; оказывается
+tanto faz = всё равно
+deixa lá = забей; не переживай
+[phrases]
+Pois é, tens razão. = Да уж, ты прав.
+Se calhar vou mais tarde. = Может, я приду попозже.
+Então, malta, tudo bem? = Ну что, ребята, как дела?
+Que seca de filme! = Какой скучный фильм!
+Isto é bué fixe! = Это очень круто!
+Deixa lá, não é importante. = Забей, это неважно.
+Para mim, tanto faz. / Tanto me faz. / Tanto faz. = Мне всё равно.
+Já agora, podes trazer pão? = Кстати, можешь принести хлеба?
+Afinal ele não veio. = В итоге он не пришёл.
+Fogo, que caro! = Ничего себе, как дорого!
+Estou? Quem fala? = Алло? Кто говорит?
+Vou dar uma volta. = Я пойду прогуляюсь.
+[tip] Почему в жизни всё звучит иначе
+Португальцы глотают гласные и сливают слова. Вот что ты услышишь на самом деле:
+{está bem} | {tá bem}
+{estou a ver} | {tou a ver}
+{para o Porto} | {pró Porto}
+{está a chover} | {tá a chover}
+**Pois** — самое португальское слово. Оно значит «я слушаю», «ну да», «вот именно». {Pois não} подтверждает отрицание: {Ele não vem?} {Pois não.} («Не придёт?» «Вот именно, нет».) Продавец скажет {Diga} или {Faça favor}.
+- {Se calhar} + обычная форма, конъюнктив не нужен: {Se calhar vou.}
+- {Bué} пришло из Анголы, так говорит молодёжь.
+- {Gajo} с незнакомыми лучше не использовать.
+- {Com licença} и {com certeza} уместны везде, а {fixe} только со своими.
+[drills]
+___ é, tens razão. | Pois; Tipo; Então = Да уж, ты прав.
+Se ___ vou mais tarde. | calhar; calha; talvez = Может, я приду попозже.
+Para mim, ___ faz. | tanto; tudo; muito = Мне всё равно.
+Deixa ___, não faz mal. | lá; cá; ali = Забей, ничего страшного.
+Que ___! Este filme é horrível. | seca; fixe; gira = Какая скука! Этот фильм ужасный.
+Já ___, queres um café? | agora; hoje; então = Кстати, хочешь кофе?
+___ ele não veio. | Afinal; Então; Enfim = В итоге он не пришёл.
+Então, ___, vamos? | malta; miúdo; gajo = Ну что, ребята, идём?
+[dialogue] Болтовня в баре
+Rui: Então, malta! Desculpem o atraso. = Ну что, народ! Простите за опоздание.
+Ana: Fogo, Rui, uma hora! = Блин, Руй, целый час!
+Rui: Pois, perdi o autocarro. E o concerto, foi fixe? = Да, я пропустил автобус. А концерт был крутой?
+Ana: Que seca! O gajo cantava tipo a dormir. = Такая скука! Чувак пел, будто во сне.
+Rui: Deixa lá. Já agora, pediram comida? = Забей. Кстати, вы заказали еду?
+Ana: Ainda não. Se calhar pedimos uma pizza? = Ещё нет. Может, закажем пиццу?
+Rui: Para mim, tanto faz. = Мне всё равно.
+[quiz]
+На сколько опоздал Rui? | на час; на десять минут; на полчаса
+Понравился ли Ане концерт? | нет; да
+Что они, возможно, закажут? | пиццу; рыбу; ничего

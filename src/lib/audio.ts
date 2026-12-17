@@ -1,0 +1,133 @@
+import { audioKey } from '../../shared/hash.js';
+import { units } from './course';
+import { allAudioOf, soundAudio } from './lesson';
+
+const url = (text: string) => `/a/${audioKey(text)}.mp3`;
+const CACHE = 'bora-audio-v1';
+
+// Один элемент на всё приложение: iOS разрешает звук только тому, который запустили касанием.
+const el = new Audio();
+let unlocked = false;
+let token = 0;
+let finish: (() => void) | null = null;
+
+const blobs = new Map<string, Promise<string>>();
+function load(text: string): Promise<string> {
+  const u = url(text);
+  let b = blobs.get(u);
+  if (!b) {
+    b = fetch(u).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.blob(); }).then((x) => URL.createObjectURL(x));
+    b.catch(() => blobs.delete(u));
+    blobs.set(u, b);
+    if (blobs.size > 80) { const [k, v] = blobs.entries().next().value!; blobs.delete(k); v.then(URL.revokeObjectURL, () => {}); }
+  }
+  return b;
+}
+export const preload = (texts: string[]) => texts.forEach((t) => void load(t).catch(() => {}));
+
+export function unlockAudio() {
+  if (unlocked) return;
+  unlocked = true;
+  el.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+  el.play().catch(() => { unlocked = false; });
+}
+
+export function stopAudio() {
+  token++;
+  el.pause();
+  window.speechSynthesis?.cancel();
+  finish?.();
+  finish = null;
+}
+
+/** Голос телефона берём только европейский: бразильский испортит произношение. */
+export function deviceVoice(): SpeechSynthesisVoice | undefined {
+  return window.speechSynthesis?.getVoices().find((v) => v.lang.replace('_', '-').toLowerCase() === 'pt-pt');
+}
+window.speechSynthesis?.getVoices(); // список голосов подгружается асинхронно
+
+function speakDevice(text: string, slow: boolean): Promise<void> {
+  return new Promise((done) => {
+    const v = deviceVoice();
+    if (!v) return done();
+    const u = new SpeechSynthesisUtterance(text);
+    u.voice = v; u.lang = v.lang; u.rate = slow ? 0.65 : 0.95;
+    u.onend = u.onerror = () => done();
+    finish = done;
+    speechSynthesis.speak(u);
+    setTimeout(done, 3000 + text.length * 160); // onend иногда не приходит
+  });
+}
+
+/** Проигрывает фразу и ждёт конца. Возвращает false, если звука нет совсем. */
+export async function play(text: string, opt: { slow?: boolean; alt?: boolean } = {}): Promise<boolean> {
+  stopAudio();
+  const mine = ++token;
+  if (opt.alt && deviceVoice()) { await speakDevice(text, !!opt.slow); return true; }
+  try {
+    const src = await load(text);
+    if (mine !== token) return true;
+    el.src = src;
+    el.preservesPitch = true;
+    el.playbackRate = opt.slow ? 0.7 : 1;
+    await new Promise<void>((done, fail) => {
+      finish = done;
+      el.onended = () => done();
+      el.onerror = () => fail(new Error('audio'));
+      el.play().catch(fail);
+    });
+    return true;
+  } catch (e) {
+    if (mine !== token) return true;
+    if ((e as Error).name === 'NotAllowedError') return true; // браузер ждёт касания, кнопка звука на экране
+    if (!deviceVoice()) return false;
+    await speakDevice(text, !!opt.slow);
+    return true;
+  }
+}
+
+// ——— короткие сигналы ———
+let ctx: AudioContext | null = null;
+function tone(notes: [number, number, number][], type: OscillatorType = 'sine', vol = 0.12) {
+  try {
+    ctx ??= new AudioContext();
+    void ctx.resume();
+    for (const [f, at, len] of notes) {
+      const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + at;
+      o.type = type; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.001, t + len);
+      o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + len);
+    }
+  } catch { /* без звука тоже можно */ }
+}
+export const fx = {
+  right: () => tone([[660, 0, 0.12], [988, 0.09, 0.22]]),
+  wrong: () => tone([[220, 0, 0.18], [175, 0.12, 0.25]], 'triangle'),
+  done: () => tone([[523, 0, 0.18], [659, 0.12, 0.18], [784, 0.24, 0.18], [1047, 0.36, 0.4]]),
+};
+
+// ——— загрузка для занятий без сети ———
+export const audioList = () => [...new Set([...units.flatMap(allAudioOf), ...soundAudio()])].map(url);
+export async function audioReady(): Promise<{ have: number; all: number }> {
+  const all = audioList();
+  if (!('caches' in window)) return { have: 0, all: all.length };
+  const keys = new Set((await (await caches.open(CACHE)).keys()).map((r) => new URL(r.url).pathname));
+  return { have: all.filter((u) => keys.has(u)).length, all: all.length };
+}
+export async function downloadAudio(onProgress: (have: number, all: number) => void, signal: AbortSignal) {
+  const c = await caches.open(CACHE);
+  const all = audioList();
+  const keys = new Set((await c.keys()).map((r) => new URL(r.url).pathname));
+  const todo = all.filter((u) => !keys.has(u));
+  let have = all.length - todo.length;
+  onProgress(have, all.length);
+  const worker = async () => {
+    for (let u = todo.pop(); u && !signal.aborted; u = todo.pop()) {
+      const r = await fetch(u, { signal });
+      if (!r.ok) throw new Error('Не удалось скачать звук');
+      await c.put(u, r);
+      onProgress(++have, all.length);
+    }
+  };
+  await Promise.all(Array.from({ length: 6 }, worker));
+}

@@ -1,0 +1,67 @@
+// Состояние ученика и его слияние. Код общий для браузера и сервера:
+// два устройства могут заниматься без сети, а потом сойтись без потерь.
+
+/** @returns {import('../src/lib/types').Progress} */
+export function emptyState() {
+  return {
+    v: 1,
+    epoch: 0,
+    cards: {},
+    lessons: {},
+    days: {},
+    skipped: {},
+    ach: {},
+    hearts: { n: 5, t: 0 },
+    settings: { t: 0, goalMin: 15, hearts: true, speak: true, altVoice: true, sounds: true, theme: 'auto', onboarded: false },
+  };
+}
+
+const later = (a, b, key) => (!a ? b : !b ? a : (b[key] || 0) > (a[key] || 0) ? b : a);
+
+function mergeMap(a = {}, b = {}, pick) {
+  const out = { ...a };
+  for (const k of Object.keys(b)) out[k] = k in out ? pick(out[k], b[k]) : b[k];
+  return out;
+}
+
+const maxFields = (a, b) => {
+  const out = { ...a };
+  for (const k of Object.keys(b)) out[k] = Math.max(out[k] || 0, b[k] || 0);
+  return out;
+};
+
+/** Слияние коммутативно и идемпотентно: порядок и повторы не важны. */
+export function mergeState(a, b) {
+  if (!a) return b;
+  if (!b) return a;
+  if (a.epoch !== b.epoch) return a.epoch > b.epoch ? a : b; // сброс прогресса побеждает
+  return {
+    v: 1,
+    epoch: a.epoch,
+    cards: mergeMap(a.cards, b.cards, (x, y) => later(x, y, 'lr')),
+    lessons: mergeMap(a.lessons, b.lessons, (x, y) => ({
+      n: Math.max(x.n, y.n),
+      best: Math.max(x.best, y.best),
+      t: Math.min(x.t, y.t),
+    })),
+    // Каждый день хранится отдельно по устройствам, поэтому минуты и очки не задваиваются.
+    days: mergeMap(a.days, b.days, (x, y) => mergeMap(x, y, maxFields)),
+    skipped: mergeMap(a.skipped, b.skipped, Math.min),
+    ach: mergeMap(a.ach, b.ach, Math.min),
+    hearts: later(a.hearts, b.hearts, 't'),
+    settings: later(a.settings, b.settings, 't'),
+  };
+}
+
+const isObj = (x) => x && typeof x === 'object' && !Array.isArray(x);
+
+/** Проверка формы данных перед сохранением на сервере. */
+export function validState(s) {
+  if (!isObj(s) || s.v !== 1 || !Number.isInteger(s.epoch) || s.epoch < 0) return false;
+  if (!['cards', 'lessons', 'days', 'skipped', 'ach', 'hearts', 'settings'].every((k) => isObj(s[k]))) return false;
+  const num = (x) => typeof x === 'number' && Number.isFinite(x);
+  return Object.values(s.cards).every((c) => isObj(c) && num(c.lr) && num(c.due) && num(c.s) && num(c.d))
+    && Object.values(s.lessons).every((l) => isObj(l) && num(l.n) && num(l.best) && num(l.t))
+    && Object.entries(s.days).every(([d, v]) => /^\d{4}-\d\d-\d\d$/.test(d) && isObj(v) && Object.values(v).every((x) => isObj(x) && Object.values(x).every(num)))
+    && num(s.hearts.n) && num(s.hearts.t);
+}

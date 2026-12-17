@@ -1,0 +1,244 @@
+import { get, set, del } from 'idb-keyval';
+import { useEffect, useState } from 'preact/hooks';
+import { emptyState, mergeState, validState } from '../../shared/merge.js';
+import { dueCards, isLearned } from './srs';
+import { course, units } from './course';
+import { KINDS, lessonId } from './lesson';
+import type { DayStats, LessonKind, Progress, Settings, Unit } from './types';
+
+export type Account = { id: string; name: string };
+export type SyncStatus = 'off' | 'ok' | 'busy' | 'offline' | 'login';
+
+let progress: Progress = emptyState();
+let account: Account | null = null;
+let sync: SyncStatus = 'off';
+let device = '';
+let fresh: string[] = []; // новые достижения, которые ещё не показали
+
+const listeners = new Set<() => void>();
+const emit = () => listeners.forEach((l) => l());
+export function useStore() {
+  const [, tick] = useState(0);
+  useEffect(() => { const l = () => tick((n) => n + 1); listeners.add(l); return () => void listeners.delete(l); }, []);
+  return { p: progress, account, sync };
+}
+export const getProgress = () => progress;
+
+const slot = () => `progress:${account?.id ?? 'guest'}`;
+const save = () => set(slot(), progress).catch(() => {});
+
+export async function init() {
+  device = localStorage.getItem('device') || '';
+  if (!device) { device = crypto.randomUUID().slice(0, 8); localStorage.setItem('device', device); }
+  account = (await get<Account>('account')) ?? null;
+  progress = fill(await get<Progress>(slot()));
+  sync = account ? 'busy' : 'off';
+  applyTheme();
+  navigator.storage?.persist?.().catch(() => {}); // просим браузер не вычищать прогресс
+  addEventListener('online', () => void syncNow());
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') void pickUp(); });
+  void syncNow();
+}
+/** Приложение могло быть открыто ещё в одной вкладке: забираем то, что сохранила она. */
+async function pickUp() {
+  const s = await get<Progress>(slot()).catch(() => undefined);
+  if (s) progress = fill(mergeState(progress, s));
+  emit();
+  void syncNow();
+}
+const fill = (s?: Progress): Progress => {
+  const e = emptyState();
+  return s ? { ...e, ...s, settings: { ...e.settings, ...s.settings } } : e;
+};
+
+export function update(patch: Partial<Progress>) {
+  progress = { ...progress, ...patch };
+  award();
+  void save();
+  emit();
+  queueSync();
+}
+export function setSettings(s: Partial<Settings>) {
+  update({ settings: { ...progress.settings, ...s, t: Date.now() } });
+  applyTheme();
+}
+export function applyTheme() {
+  const t = progress.settings.theme;
+  const dark = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#0d1830' : '#f3f6fb');
+}
+
+// ——— дни, очки, серия ———
+export const dayKey = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const ZERO: DayStats = { xp: 0, ms: 0, lessons: 0, reviews: 0, speak: 0, perfect: 0 };
+export function dayStats(p: Progress, day: string): DayStats {
+  const out = { ...ZERO };
+  for (const d of Object.values(p.days[day] ?? {})) for (const k of Object.keys(out) as (keyof DayStats)[]) out[k] += d[k] || 0;
+  return out;
+}
+export function addDay(add: Partial<DayStats>) {
+  const k = dayKey();
+  const today = progress.days[k] ?? {};
+  const mine = { ...today[device] };
+  for (const f of Object.keys(add) as (keyof DayStats)[]) mine[f] = (mine[f] || 0) + (add[f] || 0);
+  update({ days: { ...progress.days, [k]: { ...today, [device]: mine } } });
+}
+const active = (p: Progress, day: string) => { const s = dayStats(p, day); return s.lessons + s.reviews > 0; };
+
+/**
+ * Серия считается заново по истории дней, поэтому совпадает на всех устройствах.
+ * Одна «заморозка» есть сразу, ещё по одной за каждые 7 дней занятий, максимум две.
+ */
+export function streak(p: Progress, now = Date.now()) {
+  const days = Object.keys(p.days).filter((d) => active(p, d)).sort();
+  const frozen = new Set<string>();
+  let run = 0, best = 0, hold = 1, count = 0;
+  if (!days.length) return { run, best, hold, frozen, today: false };
+  const today = dayKey(now);
+  const cur = new Date(`${days[0]}T12:00:00`);
+  for (let k = dayKey(+cur); k <= today; cur.setDate(cur.getDate() + 1), k = dayKey(+cur)) {
+    if (active(p, k)) { run++; count++; if (count % 7 === 0) hold = Math.min(2, hold + 1); }
+    else if (k === today) break; // день ещё не кончился
+    else if (run > 0 && hold > 0) { hold--; frozen.add(k); }
+    else run = 0;
+    best = Math.max(best, run);
+  }
+  return { run, best, hold, frozen, today: active(p, today) };
+}
+export const totals = (p: Progress) => Object.keys(p.days).reduce((a, d) => { const s = dayStats(p, d); for (const k of Object.keys(a) as (keyof DayStats)[]) a[k] += s[k]; return a; }, { ...ZERO });
+
+// ——— сердечки ———
+export const MAX_HEARTS = 5;
+const REGEN = 30 * 60000;
+export function hearts(p = progress, now = Date.now()) {
+  if (p.hearts.n >= MAX_HEARTS) return { n: MAX_HEARTS, next: 0 };
+  const gained = Math.floor((now - p.hearts.t) / REGEN);
+  const n = Math.min(MAX_HEARTS, p.hearts.n + gained);
+  return { n, next: n >= MAX_HEARTS ? 0 : REGEN - ((now - p.hearts.t) % REGEN) };
+}
+export function changeHearts(delta: number) {
+  const now = Date.now(), h = hearts(progress, now);
+  const n = Math.max(0, Math.min(MAX_HEARTS, h.n + delta));
+  // Время до следующего сердечка не сбрасывается при ошибке.
+  update({ hearts: { n, t: h.next ? now - (REGEN - h.next) : now } });
+}
+
+// ——— прогресс по курсу ———
+export const isDone = (p: Progress, u: Unit, k: LessonKind) => !!p.skipped[u.id] || !!p.lessons[lessonId(u, k)];
+export const unitDone = (p: Progress, u: Unit) => !!p.skipped[u.id] || KINDS.every((k) => p.lessons[lessonId(u, k.kind)]);
+export function nextLesson(p: Progress): { unit: Unit; kind: LessonKind } | null {
+  for (const u of units) if (!p.skipped[u.id]) for (const k of KINDS) if (!p.lessons[lessonId(u, k.kind)]) return { unit: u, kind: k.kind };
+  return null;
+}
+export const learnedCount = (p: Progress) => Object.entries(p.cards).filter(([id, c]) => id.startsWith('w:') && isLearned(c)).length;
+export const metCount = (p: Progress) => Object.keys(p.cards).filter((id) => id.startsWith('w:')).length;
+export const dueCount = (p: Progress) => dueCards(p).length;
+
+// ——— достижения ———
+export const ACHIEVEMENTS: { id: string; icon: string; title: string; about: string; test: (p: Progress) => boolean }[] = [
+  { id: 'first', icon: '🐣', title: 'Primeiro passo', about: 'Пройти первый урок', test: (p) => Object.keys(p.lessons).length > 0 },
+  { id: 's3', icon: '🔥', title: 'Três dias', about: 'Заниматься 3 дня подряд', test: (p) => streak(p).best >= 3 },
+  { id: 's7', icon: '🔥', title: 'Uma semana', about: 'Заниматься 7 дней подряд', test: (p) => streak(p).best >= 7 },
+  { id: 's30', icon: '🌋', title: 'Um mês', about: 'Заниматься 30 дней подряд', test: (p) => streak(p).best >= 30 },
+  { id: 's100', icon: '🏔️', title: 'Cem dias', about: 'Заниматься 100 дней подряд', test: (p) => streak(p).best >= 100 },
+  { id: 'w25', icon: '🌱', title: 'Semente', about: 'Прочно запомнить 25 слов', test: (p) => learnedCount(p) >= 25 },
+  { id: 'w100', icon: '🌿', title: 'Cem palavras', about: 'Прочно запомнить 100 слов', test: (p) => learnedCount(p) >= 100 },
+  { id: 'w300', icon: '🌳', title: 'Sobreiro', about: 'Прочно запомнить 300 слов', test: (p) => learnedCount(p) >= 300 },
+  { id: 'w500', icon: '🍾', title: 'Cortiça', about: 'Прочно запомнить 500 слов', test: (p) => learnedCount(p) >= 500 },
+  { id: 'perfect', icon: '💎', title: 'Sem erros', about: 'Пройти урок без единой ошибки', test: (p) => totals(p).perfect >= 1 },
+  { id: 'perfect10', icon: '👑', title: 'Dez perfeitos', about: 'Десять уроков без ошибок', test: (p) => totals(p).perfect >= 10 },
+  { id: 'rev200', icon: '🧠', title: 'Boa memória', about: 'Повторить 200 карточек', test: (p) => totals(p).reviews >= 200 },
+  { id: 'speak50', icon: '🎙️', title: 'Sem vergonha', about: 'Произнести вслух 50 фраз', test: (p) => totals(p).speak >= 50 },
+  { id: 'hour', icon: '⏳', title: 'Dez horas', about: 'Провести в занятиях 10 часов', test: (p) => totals(p).ms >= 36e6 },
+  ...course.stages.map((s, i) => ({ id: s.id, icon: ['☕', '🚋', '🏠', '💬', '🎓'][i], title: ['Turista', 'Vizinho', 'Residente', 'Amigo', 'Alfacinha'][i], about: `Закончить этап «${s.title}»`, test: (p: Progress) => s.units.every((u) => unitDone(p, u)) })),
+];
+function award() {
+  const got = ACHIEVEMENTS.filter((a) => !progress.ach[a.id] && a.test(progress));
+  if (!got.length) return;
+  progress = { ...progress, ach: { ...progress.ach, ...Object.fromEntries(got.map((a) => [a.id, Date.now()])) } };
+  fresh.push(...got.map((a) => a.id));
+}
+export const takeFresh = () => { const f = fresh; fresh = []; return ACHIEVEMENTS.filter((a) => f.includes(a.id)); };
+
+// ——— аккаунт и синхронизация ———
+export class ApiError extends Error { constructor(public status: number, msg: string) { super(msg); } }
+async function api<T>(path: string, body?: unknown): Promise<T> {
+  let r: Response;
+  try {
+    r = await fetch(`/api/${path}`, { method: body === undefined ? 'GET' : 'POST', headers: body === undefined ? {} : { 'content-type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body), credentials: 'same-origin' });
+  } catch { throw new ApiError(0, 'Нет связи с сервером'); }
+  const j = await r.json().catch(() => null);
+  if (!r.ok || !j) throw new ApiError(r.status, j?.error ?? 'Сервер не ответил');
+  return j as T;
+}
+
+let timer = 0;
+const queueSync = () => { if (!account) return; clearTimeout(timer); timer = window.setTimeout(() => void syncNow(), 2500); };
+let running: Promise<void> | null = null;
+export function syncNow(): Promise<void> {
+  if (!account) return Promise.resolve();
+  running ??= doSync().finally(() => { running = null; });
+  return running;
+}
+async function doSync() {
+  const who = account;
+  if (sync !== 'busy') { sync = 'busy'; emit(); }
+  try {
+    const { state } = await api<{ state: Progress }>('sync', { state: progress });
+    if (account !== who) return;
+    progress = fill(mergeState(progress, state)); // пока ждали ответ, ученик мог продолжить
+    applyTheme();
+    void save();
+    sync = 'ok';
+  } catch (e) {
+    sync = e instanceof ApiError && e.status === 401 ? 'login' : 'offline';
+  }
+  emit();
+}
+
+export async function signIn(mode: 'login' | 'register', f: { name: string; password: string; invite?: string }, carry: boolean) {
+  const { user } = await api<{ user: Account }>(mode, f);
+  const guest = progress, wasGuest = !account;
+  account = user;
+  const local = await get<Progress>(slot());
+  progress = fill(wasGuest && carry ? (local ? mergeState(local, guest) : guest) : local);
+  if (wasGuest && carry) await del('progress:guest');
+  await set('account', account);
+  await save();
+  await syncNow();
+  if (!progress.settings.onboarded) setSettings({ onboarded: true });
+  emit();
+}
+export async function signOut() {
+  await syncNow();
+  const synced = sync === 'ok', old = slot();
+  await api('logout', {}).catch(() => {});
+  if (synced) await del(old); // несохранённое на сервере не выбрасываем
+  account = null;
+  sync = 'off';
+  await del('account');
+  progress = fill(await get<Progress>(slot()));
+  applyTheme();
+  emit();
+}
+export const hasServer = () => api<{ ok: boolean }>('health').then((x) => x.ok, () => false);
+
+export function resetProgress() {
+  const e = emptyState();
+  update({ ...e, epoch: progress.epoch + 1, settings: { ...progress.settings, t: Date.now() }, hearts: { n: MAX_HEARTS, t: Date.now() } });
+}
+export function exportFile() {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(progress)], { type: 'application/json' }));
+  const a = Object.assign(document.createElement('a'), { href: url, download: `bora-${dayKey()}.json` });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+export async function importFile(file: File) {
+  let data: unknown;
+  try { data = JSON.parse(await file.text()); } catch { throw new Error('Это не файл прогресса'); }
+  if (!validState(data)) throw new Error('Это не файл прогресса');
+  // После сброса номер эпохи вырос, и старый файл без этой строки молча проиграл бы слияние.
+  const epoch = Math.max(progress.epoch, (data as Progress).epoch);
+  update(mergeState({ ...progress, epoch }, { ...fill(data as Progress), epoch }));
+}
