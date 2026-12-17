@@ -16,7 +16,8 @@ let stale = false, busy = true;
 const refresh = () => { if (stale && !busy && !document.querySelector('dialog[open]')) location.reload(); };
 
 type At = { tab: string; sub: string };
-const first: At = { tab: new URLSearchParams(location.search).get('tab') ?? 'home', sub: '' };
+// После перезагрузки открываем тот же экран: его помнит история браузера.
+const first: At = history.state?.tab ? { tab: history.state.tab, sub: history.state.sub ?? '' } : { tab: new URLSearchParams(location.search).get('tab') ?? 'home', sub: '' };
 const scrolls: Record<string, number> = {}; // куда вернуть страницу после урока или кнопки «назад»
 
 function App() {
@@ -31,9 +32,10 @@ function App() {
   useEffect(() => {
     // Кнопка «назад» на телефоне закрывает урок или вложенный экран, а не приложение.
     history.scrollRestoration = 'manual';
-    if (!history.state?.session) history.replaceState(first, '');
     const pop = (e: PopStateEvent) => { setSession(null); setAt({ tab: e.state?.tab ?? 'home', sub: e.state?.sub ?? '' }); };
     addEventListener('popstate', pop);
+    // Страницу перезагрузили посреди урока: сам урок не восстановить, поэтому убираем его и из истории.
+    if (history.state?.session) history.back(); else history.replaceState(first, '');
     return () => removeEventListener('popstate', pop);
   }, []);
   useLayoutEffect(() => { if (!session) scrollTo(0, scrolls[`${at.tab}/${at.sub}`] ?? 0); }, [at.tab, at.sub, !session]);
