@@ -1,0 +1,150 @@
+# Вещи петуха и то, что он говорит.
+# id | место | название | перевод | редкость 1–4 | цена в зёрнах | особый способ получить
+# Особый способ: ach:награда или month:месяц. Такие вещи не продаются и в сундуках не лежат.
+# Под «### набор» идут его вещи, а последней, со словом prize, расцветка за весь набор.
+# Рисунок каждой вещи лежит в src/ui/wear.tsx под тем же id.
+
+### pescador | o pescador | Рыбак
+barrete | head | o barrete | рыбацкий колпак | 2 | 75
+cana | wing | a cana de pesca | удочка | 2 | 85
+galochas | feet | as galochas | резиновые сапоги | 1 | 40
+sardinha | skin | a sardinha | сардина | 3 | 0 | prize
+
+### fadista | a fadista | Певица фаду
+rosa | head | a rosa | роза | 1 | 30
+xaile | neck | o xaile | шаль | 3 | 150
+guitarra | wing | a guitarra portuguesa | португальская гитара | 3 | 200
+noite | skin | a noite de fado | ночь фаду | 4 | 0 | prize
+
+### estudante | o estudante de Coimbra | Студент из Коимбры
+cartola | head | a cartola | цилиндр | 3 | 140
+capa | back | a capa preta | чёрный плащ | 3 | 160
+pasta | wing | a pasta com fitas | папка с лентами | 1 | 45
+arcoiris | skin | o arco-íris | радуга | 4 | 0 | prize
+
+### surfista | o surfista | Сёрфер
+sol | eyes | os óculos de sol | солнечные очки | 1 | 40
+prancha | back | a prancha de surf | доска для сёрфинга | 2 | 95
+chinelos | feet | os chinelos | шлёпанцы | 1 | 25
+onda | skin | a onda | волна | 3 | 0 | prize
+
+### santos | os Santos Populares | Июньский праздник
+grinalda | neck | a grinalda | гирлянда | 1 | 35
+martelinho | wing | o martelinho | молоточек-пищалка | 2 | 80
+manjerico | pet | o manjerico | базилик в горшке | 2 | 70
+festa | skin | a festa | праздник | 3 | 0 | prize
+
+### navegador | o navegador | Мореплаватель
+chapeirao | head | o chapéu do Infante | шляпа инфанта | 2 | 90
+luneta | wing | a luneta | подзорная труба | 2 | 80
+caravela | pet | a caravela | каравелла | 3 | 180
+mapa | skin | o mapa | карта | 3 | 0 | prize
+
+### futebolista | o futebolista | Футболист
+cachecol | neck | o cachecol | шарф | 1 | 35
+chuteiras | feet | as chuteiras | бутсы | 1 | 45
+bola | pet | a bola | мяч | 1 | 35
+campeao | skin | o campeão | чемпион | 3 | 0 | prize
+
+### rei | o rei de Sintra | Король Синтры
+coroa | head | a coroa | корона | 4 | 300
+manto | back | o manto real | королевская мантия | 4 | 350
+cetro | wing | o cetro | скипетр | 3 | 170
+ouro | skin | o galo de ouro | золотой петух | 4 | 0 | prize
+
+### pasteleiro | o pasteleiro | Кондитер
+cozinheiro | head | o chapéu de pasteleiro | колпак кондитера | 2 | 70
+nata | wing | o pastel de nata | паштел-де-ната | 1 | 30
+avental | neck | o avental | фартук | 1 | 40
+canela | skin | a canela | корица | 3 | 0 | prize
+
+### primavera | a primavera | Весна
+flores | head | a coroa de flores | венок из цветов | 2 | 90
+asas | back | as asas de borboleta | крылья бабочки | 3 | 180
+caracol | pet | o caracol | улитка | 1 | 40
+jardim | skin | o jardim | сад | 3 | 0 | prize
+
+### serra | a serra da Estrela | Снежные горы
+gorro | head | o gorro | вязаная шапка | 1 | 60
+botas | feet | as botas | сапоги | 2 | 75
+ovelha | pet | a ovelha | овечка | 3 | 170
+neve | skin | a neve | снег | 3 | 0 | prize
+
+### -
+laco | head | o laço | бант | 1 | 20
+palha | head | o chapéu de palha | соломенная шляпа | 1 | 30
+boina | head | a boina | берет | 1 | 45
+fones | head | os auscultadores | наушники | 2 | 85
+unicornio | head | o chifre de unicórnio | рог единорога | 3 | 170
+polvo | head | o polvo | осьминог | 4 | 380
+redondos | eyes | os óculos redondos | круглые очки | 1 | 25
+pala | eyes | a pala de pirata | пиратская повязка | 1 | 40
+estrelas | eyes | os óculos de estrelas | очки-звёзды | 1 | 50
+monoculo | eyes | o monóculo | монокль | 2 | 75
+coracoes | eyes | os óculos de corações | очки-сердечки | 2 | 80
+mergulho | eyes | a máscara de mergulho | маска для ныряния | 2 | 90
+papillon | neck | o papillon | бабочка на шею | 1 | 35
+gravata | neck | a gravata | галстук | 1 | 55
+colar | neck | o colar de pérolas | жемчужные бусы | 3 | 120
+mochila | back | a mochila | рюкзак | 1 | 50
+foguetao | back | o foguetão | ракета | 4 | 420
+gelado | wing | o gelado | мороженое | 1 | 25
+balao | wing | o balão | воздушный шарик | 1 | 30
+guardachuva | wing | o guarda-chuva | зонт | 1 | 45
+cravos | wing | os cravos | гвоздики | 2 | 70
+varinha | wing | a varinha mágica | волшебная палочка | 3 | 160
+meias | feet | as meias | носки | 1 | 30
+tenis | feet | os ténis | кроссовки | 1 | 40
+patins | feet | os patins | ролики | 2 | 95
+pintainho | pet | o pintainho | цыплёнок | 1 | 55
+gaivota | pet | a gaivota | чайка | 2 | 90
+gato | pet | o gato | кот | 2 | 100
+eletrico | pet | o elétrico | трамвай | 3 | 190
+branco | skin | o galo branco | белый петух | 1 | 40
+flamingo | skin | o flamingo | фламинго | 1 | 60
+vaca | skin | a vaca | корова | 2 | 100
+melancia | skin | a melancia | арбуз | 2 | 110
+abelha | skin | a abelha | пчела | 2 | 110
+barcelos | skin | o galo de Barcelos | петух из Барселуша | 3 | 200
+azulejo | skin | os azulejos | изразцы | 3 | 220
+galaxia | skin | a galáxia | галактика | 4 | 450
+fogueira | pet | a fogueira | костёр | 2 | 0 | ach:s7
+vulcao | skin | o vulcão | вулкан | 4 | 0 | ach:s30
+diamante | skin | o diamante | бриллиант | 4 | 0 | ach:s100
+cortica | skin | a cortiça | пробка | 3 | 0 | ach:w500
+pena | wing | a pena | перо | 4 | 0 | ach:w1000
+medalha | neck | a medalha | медаль | 3 | 0 | ach:perfect10
+lenco | neck | o lenço dos namorados | платок влюблённых | 3 | 0 | ach:readall
+microfone | wing | o microfone | микрофон | 2 | 0 | ach:speak50
+lampada | head | a lâmpada | лампочка | 2 | 0 | ach:rev200
+alface | skin | a alface | салат | 4 | 0 | ach:stage:s5
+bolorei | head | o bolo-rei | королевский пирог | 3 | 0 | month:1
+mascara | eyes | a máscara de Carnaval | карнавальная маска | 3 | 0 | month:2
+andorinha | pet | a andorinha | ласточка | 3 | 0 | month:3
+orelhas | head | as orelhas de coelho | заячьи уши | 3 | 0 | month:4
+joaninha | pet | a joaninha | божья коровка | 3 | 0 | month:5
+assada | wing | a sardinha assada | жареная сардина | 3 | 0 | month:6
+leque | wing | o leque | веер | 3 | 0 | month:7
+castelo | pet | o castelo de areia | замок из песка | 3 | 0 | month:8
+uvas | head | as uvas | виноград | 3 | 0 | month:9
+abobora | pet | a abóbora | тыква | 3 | 0 | month:10
+castanhas | wing | as castanhas | каштаны | 3 | 0 | month:11
+painatal | head | o gorro de Pai Natal | колпак Деда Мороза | 3 | 0 | month:12
+
+### falas
+Cocorocó! Bora lá! = Кукареку! Погнали!
+Já chega de sofá! = Хватит лежать на диване!
+Tens fome? Eu tenho sempre. = Есть хочешь? Я всегда хочу.
+Estou tão elegante hoje! = Какой я сегодня элегантный!
+Falta pouco para casa. = До дома уже недалеко.
+Só mais uma lição! = Ещё один урок, и всё!
+Gostas do meu fato? = Нравится мой костюм?
+Vamos a isso! = Ну, за дело!
+Força! = Давай, держись!
+Que orgulho em ti! = Горжусь тобой!
+Um grão para ti, dois para mim. = Зёрнышко тебе, два мне.
+Devagar se vai ao longe. = Тише едешь, дальше будешь.
+Quem canta seus males espanta. = Кто поёт, тот беду прогоняет.
+Não me faças cócegas! = Не щекочи меня!
+Cuidado com as penas! = Осторожно, перья!
+Que dia tão bonito! = Какой чудесный день!

@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { audioReady, deviceVoice, downloadAudio } from '../lib/audio';
 import { wordById } from '../lib/course';
-import { deal, grains, ITEMS, km, owned, trip } from '../lib/game';
+import { deal, grains, ITEMS, km, ownedCount, records, trip } from '../lib/game';
 import { canRecognize, isIOS, standalone } from '../lib/speech';
 import { ACHIEVEMENTS, ApiError, dayKey, dayStats, exportFile, hasServer, importFile, learnedCount, metCount, PALETTES, resetProgress, setSettings, signIn, signOut, streak, syncNow, totals, useStore } from '../lib/store';
 import type { Progress } from '../lib/types';
 import { Flame, Grain, Icon } from './art';
 import { days, Dialog, toast, wordsN } from './common';
-import { Rooster, StreakDialog, TripPage, Wardrobe, Week } from './game';
+import { BoxCall, BoxDialog, gift, Rooster, SetsPage, StreakDialog, TripPage, Wardrobe, Week } from './game';
 import { Scene } from './scenes';
 
 // ——— Профиль ———
@@ -15,16 +15,19 @@ export function Me({ sub, go, back }: { sub: string; go: (tab: string, sub?: str
   const { p, account } = useStore();
   const [flame, setFlame] = useState(false);
   const [all, setAll] = useState(false);
-  if (sub === 'wardrobe') return <Wardrobe onExit={back} />;
+  const [open, setOpen] = useState(false);
+  if (sub.startsWith('wardrobe')) return <Wardrobe key={sub} onExit={back} go={go} first={sub.split(':')[1]} />;
+  if (sub === 'sets') return <SetsPage onExit={back} go={go} />;
   if (sub === 'trip') return <TripPage onExit={back} />;
   if (sub === 'settings') return <Settings onExit={back} />;
-  const s = streak(p), t = totals(p), way = trip(km(p)), b = deal(p);
+  const s = streak(p), t = totals(p), way = trip(km(p)), b = deal(p), top = records(p);
   const got = ACHIEVEMENTS.filter((a) => p.ach[a.id]).sort((x, y) => p.ach[y.id] - p.ach[x.id]), ahead = ACHIEVEMENTS.filter((a) => !p.ach[a.id]);
   const shown = all ? [...got, ...ahead] : [...got.slice(0, 3), ...ahead.slice(0, 3)];
   return <div class="page"><div class="row between"><h1>{account ? account.name : 'Профиль'}</h1>
     <button type="button" class="btn small" onClick={() => go('me', 'settings')}><Icon name="gear" size={20} /> Настройки</button></div>
+    <BoxCall onOpen={() => setOpen(true)} />
     <div class="duo">
-      <button type="button" class="big-card" onClick={() => go('me', 'wardrobe')}><span class="mirror"><Rooster size={94} /></span><b>Гардероб</b><span class="muted">Вещей: {ITEMS.filter((x) => owned(p, x.id)).length} из {ITEMS.length}</span><span class="purse"><Grain size={18} /> {grains(p)}</span></button>
+      <button type="button" class="big-card" onClick={() => go('me', 'wardrobe')}><span class="mirror"><Rooster size={94} /></span><b>Гардероб</b><span class="muted">Вещей: {ownedCount(p)} из {ITEMS.length}</span><span class="purse"><Grain size={18} /> {grains(p)}</span></button>
       <button type="button" class="big-card" onClick={() => go('me', 'trip')}><Scene name={(way.next ?? way.at).scene} /><b>Дорога домой</b><span class="muted">{way.next ? `${way.next.ru}: ещё ${way.left} км` : 'Пройдена вся!'}</span></button>
     </div>
     <button type="button" class="block streak-card" onClick={() => setFlame(true)}><span class="row"><Flame on={s.today} /><b>{s.rescue ? `Серию ${days(s.rescue.run)} можно вернуть` : s.run > 0 ? `Серия: ${days(s.run)}` : 'Серия начнётся с первого урока'}</b></span><Week />
@@ -35,12 +38,15 @@ export function Me({ sub, go, back }: { sub: string; go: (tab: string, sub?: str
       <div><dt>Пройдено</dt><dd>{km(p)} км</dd></div>
       <div><dt>Время</dt><dd>{t.ms < 3600000 ? `${Math.round(t.ms / 60000)} мин` : `${(t.ms / 3600000).toFixed(1).replace('.', ',')} ч`}</dd></div>
     </dl>
+    <h2>Рекорды</h2>
+    <dl class="stats three"><div><dt>За день</dt><dd>{top.day} км</dd></div><div><dt>За неделю</dt><dd>{top.week} км</dd></div><div><dt>Цепочка</dt><dd>{top.combo}</dd></div></dl>
     <div class="row between"><h2>Награды</h2><span class="muted">{got.length} из {ACHIEVEMENTS.length}</span></div>
-    <ul class="awards">{shown.map((a) => <li key={a.id} class={p.ach[a.id] ? 'got' : ''}><span aria-hidden="true">{a.icon}</span><div><b lang="pt-PT">{a.title}</b><small>{a.about}</small></div></li>)}</ul>
+    <ul class="awards">{shown.map((a) => <li key={a.id} class={p.ach[a.id] ? 'got' : ''}><span aria-hidden="true">{a.icon}</span><div><b lang="pt-PT">{a.title}</b><small>{a.about}{gift(a.id)}</small></div></li>)}</ul>
     <button type="button" class="btn ghost" onClick={() => setAll(!all)}>{all ? 'Свернуть' : 'Все награды'}</button>
     <h2>Последние 12 недель</h2>
     <Calendar p={p} />
     {flame && <StreakDialog onClose={() => setFlame(false)} />}
+    {open && <BoxDialog onClose={() => setOpen(false)} />}
   </div>;
 }
 
@@ -113,7 +119,7 @@ function Offline() {
   };
   const full = st.have >= st.all;
   return <section class="block"><h3>Занятия без интернета</h3>
-    <p>{full ? 'Весь звук уже на устройстве.' : 'Уроки работают и без сети, а звук лучше скачать заранее: около 77 МБ. Сначала скачается курс, потом наборы слов. Остановить можно в любой момент.'}</p>
+    <p>{full ? 'Весь звук уже на устройстве.' : 'Уроки работают и без сети, а звук лучше скачать заранее: около 78 МБ. Сначала скачается курс, потом наборы слов. Остановить можно в любой момент.'}</p>
     {!full && <><div class="bar"><i style={{ width: `${(st.have / st.all) * 100}%` }} /></div><button type="button" class="btn small" onClick={() => (busy ? busy.abort() : void run())}>{busy ? `Остановить (${Math.round((st.have / st.all) * 100)}%)` : <><Icon name="down" size={18} /> Скачать звук</>}</button></>}
   </section>;
 }

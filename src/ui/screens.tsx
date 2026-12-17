@@ -1,16 +1,16 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { play, fx } from '../lib/audio';
 import { course, packById, packs, stageOf, unitById, unitIndex, units, wordById } from '../lib/course';
-import { CHEST_GIFT, fixQuests, grains, quests } from '../lib/game';
+import { fixQuests, grains, quests } from '../lib/game';
 import { KINDS, lessonId, plain, ruOf, shuffle } from '../lib/lesson';
 import { canRecognize } from '../lib/speech';
 import { dueCards, strength, weakCards } from '../lib/srs';
-import { dayKey, dayStats, dueCount, isDone, metCount, nextLesson, nextPart, ownWords, packDone, packsNow, setSettings, storyRead, streak, talkDone, unitDone, useStore } from '../lib/store';
+import { dayKey, dayStats, dueCount, goldIn, isDone, metCount, nextLesson, nextPart, ownWords, packDone, packsNow, setSettings, storyRead, streak, talkDone, unitDone, useStore } from '../lib/store';
 import type { LessonKind, Pack, Progress, SoundSet, Stage, Story, Unit } from '../lib/types';
-import { Flame, Galo, Grain, Icon, Ring, Tile } from './art';
+import { Chest, Flame, Galo, Grain, Icon, Ring, Tile } from './art';
 import { days, Dialog, plural, Say, Strength, TipBody, wordsN } from './common';
 import { DialoguePlayer } from './exercises';
-import { grainsN, Rooster, StreakDialog, TripStrip } from './game';
+import { BoxCall, BoxDialog, Goals, grainsN, StreakDialog, TalkingRooster } from './game';
 import { Auth, Swatches } from './me';
 import { OwnWords } from './own';
 import { Packs, PackView, PackWord } from './packs';
@@ -42,6 +42,7 @@ export function Home({ start, go }: { start: Start; go: Go }) {
   const [view, setView] = useState(() => seen ?? { stage: nx ? course.stages.indexOf(stageOf(nx.unit)) : 0, open: nx?.unit.id ?? null });
   const [test, setTest] = useState<Stage | null>(null);
   const [flame, setFlame] = useState(false);
+  const [open, setOpen] = useState(false);
   const due = dueCount(p), today = dayStats(p, dayKey()), tasks = quests(p);
   const set = nx ? undefined : packsNow(p, 1)[0], part = set && nextPart(p, set);
   const saved = streak(p).rescue, goalMet = today.ms >= p.settings.goalMin * 60000;
@@ -54,6 +55,7 @@ export function Home({ start, go }: { start: Start; go: Go }) {
 
   return <div class="page home">
     <TopBar p={p} onFlame={() => setFlame(true)} go={go} />
+    <BoxCall onOpen={() => setOpen(true)} />
     <section class="today" aria-label="План на сегодня">
       <div class="today-text">
         <p class="kicker">{saved ? `${saved.left === 2 ? 'Два урока' : 'Ещё один урок'}, и серия ${days(saved.run)} вернётся` : goalMet ? 'Цель на сегодня есть!' : today.lessons > 0 ? `Сегодня: ${today.lessons} ${plural(today.lessons, 'урок', 'урока', 'уроков')}` : nx ? 'Следующий урок' : 'Курс пройден!'}</p>
@@ -63,15 +65,15 @@ export function Home({ start, go }: { start: Start; go: Go }) {
           {due > 0 && <button type="button" class="btn onhero" onClick={() => start(reviewSession(p))}>Повторить {due}</button>}
         </div>
       </div>
-      <button type="button" class="rooster" aria-label="Гардероб петуха" onClick={() => go('me', 'wardrobe')}><Rooster size={118} mood={today.lessons + today.reviews > 0 ? 'happy' : 'ok'} /></button>
+      <div class="rooster"><TalkingRooster size={118} mood={today.lessons + today.reviews > 0 ? 'happy' : 'ok'} /><button type="button" class="hanger" aria-label="Гардероб петуха" onClick={() => go('me', 'wardrobe')}><Icon name="shirt" size={20} /></button></div>
     </section>
 
     <section class="block tasks" aria-label="Задания дня">
-      <div class="row between wide"><h2>Задания дня</h2><span class="chest">{tasks.every((q) => q.done) ? <><Icon name="check" size={18} /> Все готовы</> : <>+{CHEST_GIFT} <Grain size={16} /> за все</>}</span></div>
+      <div class="row between wide"><h2>Задания дня</h2><span class="chest">{tasks.every((q) => q.done) ? <><Icon name="check" size={18} /> Все готовы</> : <>За все три <Chest kind="madeira" size={28} /></>}</span></div>
       <div class="task-row">{tasks.map((q) => <button type="button" key={q.id} class={q.done ? 'done' : ''} aria-label={`${q.title}: ${q.have} из ${q.goal}`} onClick={() => runQuest(q.id)}>
         <span class="task-ring"><Ring value={q.have / q.goal} size={54} width={5} /><Icon name={q.done ? 'check' : q.icon} size={22} /></span><b>{q.title}</b><small>{q.have} из {q.goal}</small></button>)}</div>
     </section>
-    <TripStrip onOpen={() => go('me', 'trip')} />
+    <Goals go={go} />
 
     <div class="stages" role="tablist" aria-label="Этапы">{course.stages.map((x, i) => {
       const n = x.units.filter((u) => unitDone(p, u)).length;
@@ -87,25 +89,27 @@ export function Home({ start, go }: { start: Start; go: Go }) {
       <p>{test.units.length * 3} заданий по всему этапу, можно ошибиться 4 раза. Получится, и этап{course.stages.indexOf(test) > 0 ? ' вместе со всем, что до него,' : ''} будет засчитан.</p>
       <button type="button" class="btn primary wide" onClick={() => start({ mode: 'test', stage: test })}>Проверить себя</button></Dialog>}
     {flame && <StreakDialog onClose={() => setFlame(false)} />}
+    {open && <BoxDialog onClose={() => setOpen(false)} />}
   </div>;
 }
 
 type CardProps = { u: Unit; p: Progress; si: number; here?: LessonKind; open: boolean; toggle: () => void; lesson: (u: Unit, k: LessonKind) => void; start: Start; go: Go };
 function UnitCard({ u, p, si, here, open, toggle, lesson, start, go }: CardProps) {
-  const n = KINDS.filter((k) => isDone(p, u, k.kind)).length, art = <Tile stage={si} n={unitIndex.get(u.id)!} />;
+  const n = KINDS.filter((k) => isDone(p, u, k.kind)).length, gold = goldIn(p, u), art = <Tile stage={si} n={unitIndex.get(u.id)!} />;
   const tale = course.stories.find((x) => !x.packs && x.after === u.id), sets = packs.filter((k) => k.after === u.id);
   return <article id={u.id} class={`unit ${open ? 'wide' : ''} ${here ? 'current' : ''}`}>
     <button type="button" class="unit-head" aria-expanded={open} onClick={toggle}>
       <span class="unit-icon" aria-hidden="true">{u.icon}</span>
       <span class="unit-name"><b lang="pt-PT">{u.title}</b><span>{open ? u.goal : u.ru}</span></span>
-      {n === 6 ? <span class="badge" aria-label="Пройдено"><Icon name="check" size={16} /></span> : n > 0 ? <span class="muted small nowrap">{n} из 6</span> : null}
+      {gold === 6 ? <span class="badge gold" aria-label="Пройдено без ошибок"><Icon name="star" size={16} /></span> : n === 6 ? <span class="badge" aria-label="Пройдено"><Icon name="check" size={16} /></span> : n > 0 ? <span class="muted small nowrap">{n} из 6</span> : null}
       <span class={`turn ${open ? 'up' : ''}`}><Icon name="back" size={18} /></span>
     </button>
     {open ? <><div class="panel">{KINDS.map((k) => {
       const ok = isDone(p, u, k.kind), best = p.lessons[lessonId(u, k.kind)]?.best;
-      return <button type="button" key={k.kind} class={`tile ${ok ? 'done' : ''} ${here === k.kind ? 'here' : ''}`} aria-label={`${k.title}${ok ? ', пройдено' : ''}`} onClick={() => lesson(u, k.kind)}>
-        {ok ? <>{art}<small class="cap">{k.title}{best ? ` ${best}%` : ''}</small></> : <span class="tile-in"><Icon name={k.kind} /><small>{k.title}</small></span>}</button>;
+      return <button type="button" key={k.kind} class={`tile ${ok ? 'done' : ''} ${best === 100 ? 'gold' : ''} ${here === k.kind ? 'here' : ''}`} aria-label={`${k.title}${best === 100 ? ', пройдено без ошибок' : ok ? ', пройдено' : ''}`} onClick={() => lesson(u, k.kind)}>
+        {ok ? <>{art}<small class="cap">{k.title}{best && best < 100 ? ` ${best}%` : ''}</small>{best === 100 && <span class="spark"><Icon name="star" size={15} /></span>}</> : <span class="tile-in"><Icon name={k.kind} /><small>{k.title}</small></span>}</button>;
     })}</div>
+      {gold > 0 && gold < 6 && <p class="gold-line small"><Chest kind="azul" size={30} /> Без ошибок: {gold} из 6. За все шесть дадут сундук.</p>}
       {tale && <StoryRow story={tale} p={p} start={start} here />}
       {sets.length > 0 && <div class="pack-chips" role="group" aria-label={`Наборы слов к теме «${u.ru}»`}>{sets.map((k) => <button type="button" key={k.id} class={packDone(p, k) === 3 ? 'done' : ''} onClick={() => go('practice', k.id)}><span aria-hidden="true">{packDone(p, k) === 3 ? '✓' : k.icon}</span> {k.ru}</button>)}</div>}</>
       : n > 0 && <div class="panel strip" aria-hidden="true">{KINDS.map((k) => <span key={k.kind} class="tile">{isDone(p, u, k.kind) && art}</span>)}</div>}

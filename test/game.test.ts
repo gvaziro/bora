@@ -3,11 +3,12 @@ import { expect, test } from 'vitest';
 import { audioKey } from '../shared/hash.js';
 import { emptyState, mergeState, validState } from '../shared/merge.js';
 import { course, units } from '../src/lib/course';
-import { DEALS, deal, grains, ITEMS, km, outfit, owned, pickQuests, quests, STAKE, stopsAt, trip } from '../src/lib/game';
-import { KINDS, lessonId, makeSpeaking, tripAudio } from '../src/lib/lesson';
-import { dayKey, dayStats, nextLesson, PALETTES, streak } from '../src/lib/store';
+import { activeDays, BOX, boxes, canIce, DEALS, deal, grains, ICE_COST, ITEMS, itemById, km, loot, monday, month, MONTH_GOAL, outfit, owned, ownedCount, pickQuests, pieces, quests, records, SETS, SLOTS, STAKE, stopsAt, trip, week, weekPart, wish, type Kind } from '../src/lib/game';
+import { KINDS, lessonId, makeSpeaking, tripAudio, wardrobeAudio } from '../src/lib/lesson';
+import { ACHIEVEMENTS, dayKey, dayStats, nextLesson, PALETTES, streak } from '../src/lib/store';
 import type { Progress } from '../src/lib/types';
 import { hasScene } from '../src/ui/scenes';
+import { BEHIND, SKINS, UNDER, WEAR } from '../src/ui/wear';
 
 const st = (o: Partial<Progress> = {}): Progress => ({ ...(emptyState() as Progress), ...o });
 const ago = (n: number) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - n); return dayKey(+d); };
@@ -72,6 +73,80 @@ test('старый прогресс без новых полей принима�
   expect(validState({ ...old, ledger: { x: 'y' } } as never)).toBe(false);
 });
 
+test('гардероб: наборы полные, особые вещи не продаются, у всего есть запись голоса', () => {
+  expect(new Set(ITEMS.map((x) => x.id)).size).toBe(ITEMS.length);
+  expect(SLOTS.every(([s]) => ITEMS.some((x) => x.slot === s)) && ITEMS.every((x) => SLOTS.some(([s]) => s === x.slot))).toBe(true);
+  for (const s of SETS) {
+    expect(pieces(s.id).length, s.id).toBe(3); expect(pieces(s.id).every((x) => x.cost > 0), s.id).toBe(true);
+    expect(new Set(pieces(s.id).map((x) => x.slot)).size, s.id).toBe(3); // три вещи набора можно надеть разом
+    expect(ITEMS.filter((x) => x.prize === s.id).map((x) => x.slot), s.id).toEqual(['skin']);
+  }
+  expect(ITEMS.filter((x) => x.month).map((x) => x.month).sort((a, b) => a! - b!)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  for (const x of ITEMS) { expect(x.cost > 0, x.id).toBe(!x.prize && !x.month && !x.ach); if (x.ach) expect(ACHIEVEMENTS.some((a) => a.id === x.ach), x.ach).toBe(true); }
+  for (const t of wardrobeAudio()) expect(existsSync(`public/a/${audioKey(t)}.mp3`), t).toBe(true);
+});
+test('гардероб: расцветка за набор, вещь месяца и вещь за награду', () => {
+  const s = SETS[0], prize = ITEMS.find((x) => x.prize === s.id)!, led = Object.fromEntries(pieces(s.id).map((x) => [`buy:${x.id}`, 0]));
+  expect(owned(st({ ledger: led }), prize.id)).toBe(true);
+  expect(owned(st({ ledger: Object.fromEntries(Object.entries(led).slice(1)) }), prize.id)).toBe(false);
+  const ach = ITEMS.find((x) => x.ach)!;
+  expect(owned(st(), ach.id)).toBe(false); expect(owned(st({ ach: { [ach.ach!]: 1 } }), ach.id)).toBe(true);
+  const q = (n: number, ym = '2026-06') => Object.fromEntries(Array.from({ length: n }, (_, i) => [`q:${ym}-${String(1 + Math.floor(i / 3)).padStart(2, '0')}:${'abc'[i % 3]}`, 5]));
+  expect(month(st({ ledger: q(MONTH_GOAL - 1) }), '2026-06-10')).toMatchObject({ have: MONTH_GOAL - 1, done: false, left: 21 });
+  expect(month(st({ ledger: q(MONTH_GOAL) }), '2026-06-30')).toMatchObject({ done: true, left: 1 });
+  // Вещь остаётся и через год, а задания разных лет не складываются.
+  expect(month(st({ ledger: q(MONTH_GOAL) }), '2027-06-01')).toMatchObject({ have: 0, done: true });
+  expect(month(st({ ledger: { ...q(12), ...q(12, '2027-06') } }), '2027-06-20').done).toBe(false);
+  expect(wish(st({ settings: { ...st().settings, wish: 'laco' } }))).toMatchObject({ part: 0 });
+  expect(wish(st({ ledger: { 'buy:laco': 0 }, settings: { ...st().settings, wish: 'laco' } }))).toBe(null);
+});
+test('сундуки: выводятся из занятий, открываются один раз и одинаково на всех устройствах', () => {
+  expect(boxes(st())).toEqual([]);
+  const day = ago(0), p = st({ days: history(range(6, 0)), ledger: { [`c:${day}`]: 0, [`c:${ago(1)}`]: 15 } });
+  expect(activeDays(p)).toBe(7);
+  const keys = boxes(p).map((b) => b.key);
+  expect(keys).toContain(day); expect(keys).toContain('seven:1');
+  expect(keys).not.toContain(ago(1)); // за этот день зёрна уже выданы по старым правилам
+  expect(new Set(keys).size).toBe(keys.length);
+  for (const b of boxes(p)) expect(`o:${b.kind[0]}:${b.key}`.length).toBeLessThanOrEqual(60);
+  const a = { ...p, ledger: { ...p.ledger, [`o:m:${day}`]: 14 } }, b = { ...p, ledger: { ...p.ledger, [`o:m:${day}`]: 0, 'buy:laco': 0 } }, m = mergeState(a, b) as Progress;
+  expect(validState(a)).toBe(true);
+  expect(boxes(m).some((x) => x.key === day)).toBe(false);
+  expect(owned(m, 'laco')).toBe(true);
+  const u = units[0], gold = Object.fromEntries(KINDS.map((k) => [lessonId(u, k.kind), { best: 100, n: 1, t: 1 }])) as Progress['lessons'];
+  expect(boxes(st({ lessons: gold })).map((x) => x.key)).toContain(`unit:${u.id}`);
+  expect(boxes(st({ lessons: { ...gold, [lessonId(u, KINDS[0].kind)]: { best: 90, n: 1, t: 1 } } }))).toEqual([]);
+});
+test('сундуки: без повторов, с обещанной редкостью и вещью хотя бы раз из трёх', () => {
+  let seed = 7; const rnd = () => ((seed = (seed * 48271) % 2147483647) - 1) / 2147483646;
+  const forSale = ITEMS.filter((x) => x.cost > 0).length;
+  for (const kind of ['madeira', 'azul', 'ouro'] as Kind[]) {
+    let p = st(); const hits: boolean[] = [];
+    for (let i = 0; i < 260; i++) {
+      const left = ITEMS.filter((x) => x.cost > 0 && !owned(p, x.id)), got = loot(p, kind, rnd);
+      if (got.item) { expect(owned(p, got.item.id), got.item.id).toBe(false); expect(got.item.cost).toBeGreaterThan(0); }
+      else expect(got.grains).toBeGreaterThanOrEqual(10);
+      if (got.item && left.some((x) => BOX[kind].odds[x.rarity - 1] > 0)) expect(BOX[kind].odds[got.item.rarity - 1], `${kind}: ${got.item.id}`).toBeGreaterThan(0);
+      if (kind === 'madeira' && left.some((x) => x.rarity < 4)) hits.push(!!got.item); else if (kind !== 'madeira' && left.length) expect(got.item, kind).toBeTruthy();
+      p = { ...p, ledger: { ...p.ledger, [`o:${kind[0]}:${i}`]: got.grains, ...(got.item ? { [`buy:${got.item.id}`]: 0 } : {}) } };
+    }
+    if (kind === 'madeira') for (let n = 3; n <= hits.length; n += 3) expect(hits.slice(0, n).filter(Boolean).length, `из ${n}`).toBeGreaterThanOrEqual(n / 3);
+    else expect(ITEMS.filter((x) => x.cost > 0 && owned(p, x.id)).length, kind).toBe(forSale);
+    expect(ownedCount(p)).toBeLessThanOrEqual(ITEMS.length);
+  }
+});
+test('неделя, рекорды и запасная заморозка', () => {
+  expect(monday('2026-12-17')).toBe('2026-12-14'); expect(monday('2026-12-14')).toBe('2026-12-14'); expect(monday('2026-12-20')).toBe('2026-12-14'); expect(monday('2027-01-01')).toBe('2026-12-28');
+  expect([0, 75, 200, 400, 900].map(weekPart)).toEqual([0, 1 / 3, 2 / 3, 1, 1]);
+  const p = st({ days: { '2026-12-13': { pc: { xp: 90, combo: 12 } }, '2026-12-14': { pc: { xp: 50, combo: 7 } }, '2026-12-17': { pc: { xp: 40 }, tel: { xp: 10 } } } as Progress['days'] });
+  expect(week(p, '2026-12-17')).toMatchObject({ have: 100, left: 100 });
+  expect(records(p)).toEqual({ day: 90, week: 100, combo: 12 });
+  expect(records(p, '2026-12-13').day).toBe(50);
+  const rich = st({ days: { [ago(0)]: { pc: { lessons: 1, xp: 10, grains: ICE_COST } } } as Progress['days'] }), more = { ...rich, ledger: { [`ice:${ago(0)}`]: -ICE_COST } };
+  expect(canIce(rich)).toBe(true); expect(streak(more).hold).toBe(streak(rich).hold + 1);
+  expect(canIce(more)).toBe(false); expect(grains(more)).toBe(grains(rich) - ICE_COST);
+});
+
 test('серия: заморозка, а потом возврат двумя уроками', () => {
   expect(streak(st({ days: history(range(4, 0)) }))).toMatchObject({ run: 5, today: true, rescue: null });
   // Одна заморозка есть сразу, она закрывает первый пропуск.
@@ -94,8 +169,9 @@ test('уговор: считает дни, а после пропуска тих
 });
 
 test('каждую вещь можно нарисовать, у каждой темы есть свои цвета', () => {
-  const art = readFileSync('src/ui/art.tsx', 'utf8'), css = readFileSync('src/styles.css', 'utf8');
-  for (const x of ITEMS) expect(art, x.id).toMatch(new RegExp(`^  ${x.id}: \\(\\) =>`, 'm'));
+  const css = readFileSync('src/styles.css', 'utf8');
+  for (const x of ITEMS) expect(x.slot === 'skin' ? x.id in SKINS : x.id in WEAR || x.id in UNDER || x.id in BEHIND, x.id).toBe(true);
+  for (const id of [...Object.keys(SKINS), ...Object.keys(WEAR), ...Object.keys(UNDER), ...Object.keys(BEHIND)]) expect(itemById.has(id), id).toBe(true);
   expect(stopsAt(0).length).toBe(1);
   const look = (sel: string) => Object.fromEntries([...css.slice(css.indexOf(`${sel} { --bg`)).split('}')[0].matchAll(/--([\w-]+): (#[0-9a-f]{6})/g)].map((m) => [m[1], m[2]]));
   const lum = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);

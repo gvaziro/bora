@@ -318,6 +318,38 @@ readFileSync('content/viagem.txt', 'utf8').split(/\r?\n/).forEach((raw, i) => {
 });
 for (const s of trip) if (!s.pt || !s.fact) fail(s.id, 'нужны фраза с переводом и факт');
 
+// ——— гардероб петуха и его реплики ———
+const SLOTS = ['skin', 'head', 'eyes', 'neck', 'back', 'wing', 'feet', 'pet'];
+const wardrobe = { sets: [], items: [], says: [] };
+{
+  let set = null, talk = false;
+  readFileSync('content/guarda-roupa.txt', 'utf8').split(/\r?\n/).forEach((raw, i) => {
+    const line = raw.trim(), at = `guarda-roupa.txt:${i + 1}`;
+    if (!line || line.startsWith('# ')) return;
+    if (line.startsWith('### ')) {
+      const [id, pt, ru] = line.slice(4).split(' | ');
+      talk = id === 'falas'; set = ru ? id : null;
+      if (set) { wardrobe.sets.push({ id, pt, ru }); say(pt); }
+      return;
+    }
+    if (talk) {
+      const eq = line.lastIndexOf(' = ');
+      if (eq < 0) return fail(at, 'нет « = »');
+      wardrobe.says.push({ pt: line.slice(0, eq), ru: line.slice(eq + 3) }); say(line.slice(0, eq));
+      return;
+    }
+    const [id, slot, pt, ru, rarity, cost, how] = line.split(' | ');
+    if (!/^[a-z]+$/.test(id) || !SLOTS.includes(slot) || !ru || !(rarity >= 1 && rarity <= 4)) return fail(at, 'нужны id, место, название, перевод и редкость');
+    if (wardrobe.items.some((x) => x.id === id)) fail(at, `вещь ${id} уже есть`);
+    const [way, val] = how?.includes(':') ? [how.slice(0, how.indexOf(':')), how.slice(how.indexOf(':') + 1)] : [how];
+    if (!(Number(cost) > 0) === !way) fail(at, 'у вещи должна быть или цена, или особый способ её получить');
+    wardrobe.items.push({ id, slot, pt, ru, rarity: Number(rarity), cost: Number(cost), ...(way === 'prize' ? { prize: set } : set ? { set } : {}), ...(way === 'ach' ? { ach: val } : way === 'month' ? { month: Number(val) } : {}) });
+    say(pt);
+  });
+  for (const s of wardrobe.sets) if (wardrobe.items.filter((x) => x.set === s.id).length < 3 || wardrobe.items.filter((x) => x.prize === s.id).length !== 1) fail(s.id, 'в наборе нужны три вещи и одна расцветка');
+  for (let m = 1; m <= 12; m++) if (wardrobe.items.filter((x) => x.month === m).length !== 1) fail('guarda-roupa.txt', `нужна одна вещь месяца ${m}`);
+}
+
 // ——— глаголы ———
 for (const v of VERBS) {
   if (!unitIds.has(v.unit)) fail(v.inf, `нет темы ${v.unit}`);
@@ -338,7 +370,7 @@ const examples = packs.flatMap((k) => k.words.map((w) => w.ex));
 const proper = names([...every((p) => p.pt, (l) => l.pt), ...examples.map((x) => x.pt)]), properRu = names([...every((p) => [p.ru], (l) => l.ru), ...examples.map((x) => x.ru)]);
 
 mkdirSync('src/generated', { recursive: true });
-writeFileSync('src/generated/course.json', JSON.stringify({ stages, packs, talks, trip, proper, properRu, sounds: pairs, stories }));
+writeFileSync('src/generated/course.json', JSON.stringify({ stages, packs, talks, trip, wardrobe, proper, properRu, sounds: pairs, stories }));
 writeFileSync('scripts/audio-list.json', JSON.stringify([...audio].map(([key, text]) => ({ key, text, ...(vowels.has(key) ? { v: vowels.get(key) } : {}) })), null, 0));
 const n = (f) => stages.reduce((a, s) => a + s.units.reduce((b, u) => b + f(u), 0), 0);
-console.log(`этапов ${stages.length}, тем ${unitNo}, слов ${n((u) => u.words.length)}, фраз ${n((u) => u.phrases.length)}, упражнений ${n((u) => u.drills.length)}, реплик ${n((u) => u.dialogue.lines.length)}, наборов ${packs.length} (слов ${packs.reduce((a, k) => a + k.words.length, 0)}), историй ${stories.length}, тем для рассказа ${talks.length}, остановок ${trip.length}, глаголов ${VERBS.length}, аудио ${audio.size}`);
+console.log(`этапов ${stages.length}, тем ${unitNo}, слов ${n((u) => u.words.length)}, фраз ${n((u) => u.phrases.length)}, упражнений ${n((u) => u.drills.length)}, реплик ${n((u) => u.dialogue.lines.length)}, наборов ${packs.length} (слов ${packs.reduce((a, k) => a + k.words.length, 0)}), историй ${stories.length}, тем для рассказа ${talks.length}, остановок ${trip.length}, вещей ${wardrobe.items.length}, глаголов ${VERBS.length}, аудио ${audio.size}`);

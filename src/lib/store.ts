@@ -104,6 +104,7 @@ const active = (p: Progress, day: string) => { const s = dayStats(p, day); retur
 /**
  * Серия считается заново по истории дней, поэтому совпадает на всех устройствах.
  * Одна «заморозка» есть сразу, ещё по одной за каждые 7 дней занятий, максимум две.
+ * Ещё одну можно купить за зёрна: день покупки записан в ledger.
  * Если заморозок нет и пропущен один день, серию возвращают два урока на следующий. Так можно раз в неделю.
  */
 export const HEAL_LESSONS = 2;
@@ -116,6 +117,7 @@ export function streak(p: Progress, now = Date.now()) {
   const today = dayKey(now);
   const cur = new Date(`${days[0]}T12:00:00`);
   for (let k = dayKey(+cur); k <= today; cur.setDate(cur.getDate() + 1), k = dayKey(+cur)) {
+    if (`ice:${k}` in p.ledger) hold = Math.min(2, hold + 1);
     if (active(p, k)) { run++; count++; if (count % 7 === 0) hold = Math.min(2, hold + 1); }
     else if (k === today) break; // день ещё не кончился
     else if (run > 0 && hold > 0) { hold--; frozen.add(k); }
@@ -195,6 +197,11 @@ export function removeOwn(id: string) {
 }
 
 // ——— достижения ———
+/** Уроки темы, пройденные без единой ошибки. */
+export const goldIn = (p: Progress, u: Unit) => KINDS.filter((k) => p.lessons[lessonId(u, k.kind)]?.best === 100).length;
+export const unitGold = (p: Progress, u: Unit) => goldIn(p, u) === KINDS.length;
+export const setDone = (p: Progress, id: string) => course.wardrobe.items.every((x) => x.set !== id || `buy:${x.id}` in p.ledger);
+const setsDone = (p: Progress) => course.wardrobe.sets.filter((s) => setDone(p, s.id)).length;
 export const ACHIEVEMENTS: { id: string; icon: string; title: string; about: string; test: (p: Progress) => boolean }[] = [
   { id: 'first', icon: '🐣', title: 'Primeiro passo', about: 'Пройти первый урок', test: (p) => Object.keys(p.lessons).length > 0 },
   { id: 's3', icon: '🔥', title: 'Três dias', about: 'Заниматься 3 дня подряд', test: (p) => streak(p).best >= 3 },
@@ -216,6 +223,10 @@ export const ACHIEVEMENTS: { id: string; icon: string; title: string; about: str
   { id: 'read1', icon: '📖', title: 'Primeira página', about: 'Прочитать первую главу или рассказ', test: (p) => course.stories.some((s) => storyRead(p, s)) },
   { id: 'readall', icon: '📚', title: 'Até ao fim', about: 'Дочитать историю про Фаду до конца', test: (p) => course.stories.filter((s) => !s.packs).every((s) => storyRead(p, s)) },
   { id: 'verbs50', icon: '⚙️', title: 'Verbos em dia', about: 'Прочно запомнить 50 глагольных форм', test: (p) => Object.entries(p.cards).filter(([id, c]) => id.startsWith('v:') && isLearned(c)).length >= 50 },
+  { id: 'combo20', icon: '⚡', title: 'Sem travões', about: 'Дать 20 верных ответов подряд', test: (p) => totals(p).combo >= 20 },
+  { id: 'gold1', icon: '🌟', title: 'Painel de ouro', about: 'Пройти все шесть уроков темы без ошибок', test: (p) => units.some((u) => unitGold(p, u)) },
+  { id: 'set1', icon: '🧩', title: 'Coleção', about: 'Собрать первый набор вещей', test: (p) => setsDone(p) >= 1 },
+  { id: 'setall', icon: '🏛️', title: 'Museu', about: 'Собрать все наборы вещей', test: (p) => setsDone(p) === course.wardrobe.sets.length },
   { id: 'hour', icon: '⏳', title: 'Dez horas', about: 'Провести в занятиях 10 часов', test: (p) => totals(p).ms >= 36e6 },
   // Номер с приставкой: s3 уже занят серией в три дня.
   ...course.stages.map((s, i) => ({ id: `stage:${s.id}`, icon: ['☕', '🚋', '🏠', '💬', '🎓'][i], title: ['Turista', 'Vizinho', 'Residente', 'Amigo', 'Alfacinha'][i], about: `Закончить этап «${s.title}»`, test: (p: Progress) => s.units.every((u) => unitDone(p, u)) })),

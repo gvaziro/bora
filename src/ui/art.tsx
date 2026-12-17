@@ -1,5 +1,8 @@
 import type { JSX } from 'preact';
+import { useId } from 'preact/hooks';
+import { itemById, type Kind } from '../lib/game';
 import type { Palette } from '../lib/types';
+import { BEHIND, SKINS, UNDER, WEAR } from './wear';
 
 // Плитка азулежу: мотив рисуется в одной четверти и поворачивается четыре раза,
 // поэтому соседние плитки складываются в непрерывный узор.
@@ -49,49 +52,58 @@ export function Tile({ stage, n }: { stage: number; n: number }) {
   );
 }
 
-/** Вещи из гардероба. Нарисованы поверх петуха в тех же координатах: гребень около (80, 12), глаз (82, 33), шея (76, 56), крыло (52, 82). */
-const WEAR: Record<string, () => JSX.Element> = {
-  laco: () => <g transform="rotate(-14 72 16)"><path d="M72 16 58 8c-3 5-3 11 0 16ZM72 16l14-8c3 5 3 11 0 16Z" fill="#f07aa5" /><circle cx="72" cy="16" r="4" fill="#cf4f80" /></g>,
-  palha: () => <g transform="rotate(-6 82 18)"><ellipse cx="82" cy="20" rx="27" ry="5.500" fill="#e9c46a" /><path d="M67 20c0-12 5-17 15-17s15 5 15 17Z" fill="#f4d58d" /><path d="M67 19.500c0-2 .2-4 .6-5.500h28.800c.4 1.500.6 3.500.6 5.500Z" fill="#d2452d" /></g>,
-  boina: () => <g transform="rotate(-8 80 15)"><path d="M58 18c0-9 10-14 23-14 12 0 21 5 21 11 0 5-9 6-21 6-13 0-23 2-23-3Z" fill="#8e3b5e" /><path d="M80 5c0-3 1-4 3-5" stroke="#8e3b5e" stroke-width="3" stroke-linecap="round" fill="none" /></g>,
-  gorro: () => <><circle cx="80" cy="-1" r="6" fill="#dbe9fb" /><path d="M65 20C64 6 71 1 80 1s17 6 17 19Z" fill="#6fa0e2" /><path d="M68 11h25" stroke="#fff" stroke-width="3" stroke-dasharray="4 3" /><rect x="62" y="17" width="38" height="8" rx="4" fill="#dbe9fb" /></>,
-  flores: () => <>{[[64, 22, '#f07aa5'], [70, 14, '#ffd166'], [78, 10, '#f07aa5'], [87, 10.500, '#b89bea'], [95, 15, '#ffd166'], [99, 23, '#f07aa5']].map(([x, y, c]) => <g key={String(x)}>{[0, 72, 144, 216, 288].map((a) => <circle key={a} cx={Number(x) + 3.600 * Math.cos((a * Math.PI) / 180)} cy={Number(y) + 3.600 * Math.sin((a * Math.PI) / 180)} r="2.900" fill={String(c)} />)}<circle cx={x} cy={y} r="2.300" fill="#fff6da" /></g>)}</>,
-  cartola: () => <g transform="rotate(-5 82 16)"><rect x="69" y="-9" width="26" height="28" rx="2" fill="#2b2440" /><rect x="69" y="11" width="26" height="6" fill="#d2452d" /><rect x="60" y="17" width="44" height="5" rx="2.500" fill="#2b2440" /></g>,
-  coroa: () => <><path d="M63 21 61 3l10 8 10-13 10 13 10-8-2 18Z" fill="#f7c948" stroke="#d99a1e" stroke-width="1.500" stroke-linejoin="round" /><circle cx="81" cy="14" r="3" fill="#d2452d" /><circle cx="71" cy="16" r="2" fill="#6fa0e2" /><circle cx="91" cy="16" r="2" fill="#6fa0e2" /></>,
-  redondos: () => <g fill="rgb(255 255 255 / .25)" stroke="#7a4a1f" stroke-width="2.600"><circle cx="83" cy="33" r="8.500" /><path d="M74.500 32 64 30" fill="none" /><path d="M91.500 33h4" fill="none" /></g>,
-  sol: () => <><path d="M73 27h22c1 8-3 13-10 13-8 0-12-5-12-13Z" fill="#20203a" /><path d="M74 29 63 28" stroke="#20203a" stroke-width="3" stroke-linecap="round" /><path d="M78 30l4 6" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".6" /></>,
-  coracoes: () => <><path d="M83 44c-8-6-11-10-9-15 2-4 7-3 9 1 2-4 7-5 9-1 2 5-1 9-9 15Z" fill="#ff5c8a" stroke="#c9305f" stroke-width="1.800" /><path d="M74 30 63 28" stroke="#c9305f" stroke-width="3" stroke-linecap="round" /></>,
-  cachecol: () => <><path d="M66 48c8 6 20 7 30 3l1 8c-10 5-25 4-33-3Z" fill="#e4572e" /><path d="M70 58c-2 9-2 16 0 23l9-1c-2-7-2-13 0-20Z" fill="#e4572e" /><path d="M69 69l9-1M70 76l9-1" stroke="#ffd8a8" stroke-width="2.500" /></>,
-  gravata: () => <><path d="M68 50c7 4 18 5 27 2" stroke="#5b7bd5" stroke-width="4" fill="none" stroke-linecap="round" /><path d="M80 53h8l-2 6 4 18-6 7-6-7 4-18Z" fill="#5b7bd5" /><path d="M79 66l10 4M78.500 73l10 4" stroke="#fff" stroke-width="1.800" opacity=".8" /></>,
-  colar: () => <>{[[66, 51], [70, 55.500], [75.500, 58.500], [81.500, 59.500], [87.500, 58], [92.500, 54.500]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="3.400" fill="#fffaf2" stroke="#d8c3b4" stroke-width="1" />)}</>,
-  gelado: () => <g transform="translate(-5 0) rotate(16 106 72)"><path d="M99 74h14l-7 20Z" fill="#e0a458" /><path d="M101 78l8 8M111 78l-8 8" stroke="#b9772e" stroke-width="1.300" /><circle cx="106" cy="69" r="8.500" fill="#ffb3cd" /><circle cx="106" cy="59" r="6.500" fill="#fff2cc" /><circle cx="108" cy="53" r="2.600" fill="#d2452d" /></g>,
-  cravos: () => <g transform="translate(-12 -6)"><path d="M108 96 102 70M108 96l0-30M108 96l7-24" stroke="#3f8f5a" stroke-width="2.500" fill="none" stroke-linecap="round" />{[[101, 66], [108, 61], [116, 68]].map(([x, y]) => <g key={x}><circle cx={x} cy={y} r="6" fill="#e03e52" /><path d={`M${x - 4} ${y - 1}l4-3 4 3M${x - 3} ${y + 2}l3-2 3 2`} stroke="#ff8fa0" stroke-width="1.400" fill="none" /></g>)}<path d="M103 84h11l-2 8h-6Z" fill="#fff" opacity=".9" /></g>,
-  guitarra: () => <g transform="rotate(-38 70 84)"><rect x="82" y="80.500" width="36" height="6" rx="2" fill="#6b3f1d" /><path d="M116 79a5 5 0 0 1 8 9l-8-1Z" fill="#6b3f1d" /><ellipse cx="68" cy="83.500" rx="19" ry="16" fill="#e0a458" stroke="#a8672a" stroke-width="2" /><circle cx="72" cy="83.500" r="5" fill="#6b3f1d" /><path d="M56 81.500h60M56 83.500h60M56 85.500h60" stroke="#fff6da" stroke-width=".7" /></g>,
-};
+const BODY = 'M34 74c0-14 12-18 24-24 8-4 10-14 12-22 3-10 24-9 25 6 1 12-3 18-3 30 0 26-12 42-32 42-16 0-26-14-26-32Z';
+const LAYERS = ['back', 'feet', 'neck', 'eyes', 'head', 'wing', 'pet'];
+const layer = (id: string) => LAYERS.indexOf(itemById.get(id)?.slot ?? '');
 
 /** Галу: петушок из Барселуша, символ удачи. wear: надетые вещи. */
 export function Galo({ mood = 'ok', size = 120, wear = [] }: { mood?: 'ok' | 'happy' | 'sad'; size?: number; wear?: string[] }) {
+  const clip = useId(), skin = SKINS[wear.find((id) => id in SKINS) ?? ''];
+  const on = wear.filter((id) => !(id in SKINS)).sort((a, b) => layer(a) - layer(b));
+  const draw = (set: Record<string, () => JSX.Element>) => on.map((id) => set[id] && <g key={id}>{set[id]()}</g>);
+  const look = skin && { '--galo': skin.c[0], '--g1': skin.c[1], '--g2': skin.c[2], '--g3': skin.c[3], '--leg': skin.leg ?? skin.c[2] };
   return (
-    <svg viewBox="0 -14 124 130" width={size} height={size} class={`galo ${mood}`} aria-hidden="true">
+    <svg viewBox="0 -14 124 130" width={size} height={size} class={`galo ${mood}`} style={look as any} aria-hidden="true">
+      {draw(UNDER)}
       <g class="galo-tail">
         <path d="M38 78C10 78 4 50 14 30c4 14 12 20 22 24Z" class="g1" />
         <path d="M40 72C20 62 20 36 34 20c0 14 6 24 14 32Z" class="g2" />
         <path d="M46 66C34 52 38 32 50 22c-2 12 2 22 8 30Z" class="g3" />
       </g>
+      {draw(BEHIND)}
       <path d="M52 102v12m-7 0h13M70 102v12m-6 0h13" class="g-leg" stroke-width="4.5" stroke-linecap="round" fill="none" />
-      <path d="M34 74c0-14 12-18 24-24 8-4 10-14 12-22 3-10 24-9 25 6 1 12-3 18-3 30 0 26-12 42-32 42-16 0-26-14-26-32Z" class="galo-body" />
+      <path d={BODY} class="galo-body" />
+      {skin?.art && <><clipPath id={clip}><path d={BODY} /></clipPath><g clip-path={`url(#${clip})`}>{skin.art()}</g></>}
       <path d="M71 19c-5-9 4-14 8-7 1-9 12-8 11 0 7-4 11 5 4 10Z" class="g-red" />
       <path d="M94 34l14 5-14 5Z" fill="#f2b632" />
       <path d="M92 46c5 2 5 12 0 14-4-3-4-10 0-14Z" class="g-red" />
-      {mood === 'happy'
+      {mood === 'happy' && !skin
         ? <path d="M78 34c2-4 7-4 9 0" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" />
+        : mood === 'happy' ? <><circle cx="82" cy="33" r="6.500" fill="#fff" /><path d="M78.500 34.500c1.500-3.500 6-3.500 7.500 0" stroke="#15233f" stroke-width="2.600" stroke-linecap="round" fill="none" /></>
         : <><circle cx="82" cy="33" r="5" fill="#fff" /><circle cx={mood === 'sad' ? 81 : 83.5} cy={mood === 'sad' ? 35 : 33} r="2.4" fill="#15233f" /></>}
       <path d="M58 92c-9-7-13-12-9-18 3-4 8-2 9 2 1-4 6-6 9-2 4 6 0 11-9 18Z" class="g-red" />
-      <g class="g2"><circle cx="74" cy="66" r="2.6" /><circle cx="82" cy="72" r="2.6" /><circle cx="78" cy="82" r="2.6" /><circle cx="42" cy="70" r="2.2" /></g>
-      <path d="M66 54c6 4 14 4 20 0M68 60c5 3 11 3 16 0" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".85" />
-      {wear.map((id) => WEAR[id] && <g key={id}>{WEAR[id]()}</g>)}
+      {(!skin || skin.dots) && <><g class="g2"><circle cx="74" cy="66" r="2.6" /><circle cx="82" cy="72" r="2.6" /><circle cx="78" cy="82" r="2.6" /><circle cx="42" cy="70" r="2.2" /></g>
+        <path d="M66 54c6 4 14 4 20 0M68 60c5 3 11 3 16 0" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".85" /></>}
+      {draw(WEAR)}
     </svg>
   );
+}
+
+const WOOD: Record<Kind, [side: string, front: string, trim: string, lock: string]> = { madeira: ['#8a5426', '#b9773c', '#f2c05a', '#8a5426'], azul: ['#1f4e9c', '#f3f7ff', '#1f4e9c', '#f2b632'], ouro: ['#c98710', '#f7c948', '#fff3c2', '#d2452d'] };
+/** Сундук. Крышка лежит отдельной группой: её поднимает анимация. */
+export function Chest({ kind, size = 64, open }: { kind: Kind; size?: number; open?: boolean }) {
+  const [side, front, trim, lock] = WOOD[kind];
+  const tiles = (y: number) => kind === 'azul' && [12, 24, 36, 48].map((x) => <path key={x} d={`M${x} ${y - 5}l5 5-5 5-5-5Z`} fill={x % 24 ? '#6fa0e2' : '#f2b632'} />);
+  return <svg viewBox="0 0 60 56" width={size} height={size * 0.93} class={`box-art ${open ? 'open' : ''}`} aria-hidden="true">
+    {open && <ellipse cx="30" cy="26" rx="24" ry="9" fill="#fff6c9" />}
+    <rect x="4" y="25" width="52" height="27" rx="4" fill={side} /><rect x="7" y="27" width="46" height="22" rx="2" fill={front} />{tiles(38)}
+    {kind === 'ouro' && [[21, 41], [39, 41]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="4" fill="#d2452d" stroke="#fff3c2" stroke-width="1.500" />)}
+    {kind === 'madeira' && <path d="M8 38h44" stroke="#8a5426" stroke-width="1.500" />}
+    <path d="M13 25v27M47 25v27" stroke={trim} stroke-width="3" opacity={kind === 'azul' ? 0 : 1} />
+    <g class="lid"><path d="M4 27V18C4 9 10 5 18 5h24c8 0 14 4 14 13v9Z" fill={side} /><path d="M7 24v-5c0-7 5-11 12-11h22c7 0 12 4 12 11v5Z" fill={front} />{tiles(16)}
+      <path d="M13 8v18M47 8v18" stroke={trim} stroke-width="3" opacity={kind === 'azul' ? 0 : 1} /><rect x="4" y="23" width="52" height="4" fill={trim} />
+      <rect x="25" y="20" width="10" height="13" rx="3" fill={lock} stroke={trim} stroke-width="1.500" /><circle cx="30" cy="26" r="2" fill={kind === 'madeira' ? trim : '#2b2440'} /></g>
+  </svg>;
 }
 
 const PATHS: Record<string, JSX.Element> = {
@@ -120,6 +132,9 @@ const PATHS: Record<string, JSX.Element> = {
   gear: <><circle cx="12" cy="12" r="3.200" /><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100" /></>,
   trophy: <><path d="M7 4h10v6a5 5 0 0 1-10 0ZM12 15v4M8 20h8" /><path d="M7 6H4c0 3 1 5 3 5M17 6h3c0 3-1 5-3 5" /></>,
   shirt: <path d="M8 4 3 7l2 4 2-1v10h10V10l2 1 2-4-5-3a4 4 0 0 1-8 0Z" />,
+  shuffle: <path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3" />,
+  snow: <path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9 4.500l3 2.500 3-2.500M9 19.500l3-2.500 3 2.500" />,
+  puzzle: <path d="M4 8h5a2.500 2.500 0 1 1 5 0h5v5a2.500 2.500 0 1 0 0 5v3H4Z" />,
   gift: <><rect x="4" y="9" width="16" height="11" rx="1.500" /><path d="M3 9h18M12 9v11M12 9C9 9 7 8 7 6s3-3 5 3c2-6 5-5 5-3s-2 3-5 3Z" /></>,
 };
 export const Icon = ({ name, size = 22 }: { name: string; size?: number }) => (

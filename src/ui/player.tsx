@@ -8,12 +8,12 @@ import { known, rate } from '../lib/srs';
 import { course, stageOf, unitById, unitIndex, units, wordById } from '../lib/course';
 import { normalize } from '../lib/text';
 import { addDay, dayKey, dayStats, getProgress, nextLesson, nextPart, storyRead, streak, takeFresh, unitDone, update, useStore } from '../lib/store';
-import { fixQuests, km, quests, settle, trip } from '../lib/game';
+import { boxes, buy, fixQuests, GOLD_GIFT, km, quests, records, settle, trip, week, weekPart, wish } from '../lib/game';
 import { canRecognize, canRecord } from '../lib/speech';
 import type { Card, DayStats, Exercise, LessonKind, Pack, Stage, Story, Talk, Tense, Unit } from '../lib/types';
-import { Galo, Grain, Heart, Icon, Tile } from './art';
-import { days, Dialog, plural, Say, TipBody, wordsN } from './common';
-import { Bar, Confetti, Count, newStops, Postcard, QuestRow, Rooster, Week } from './game';
+import { Chest, Galo, Grain, Heart, Icon, Tile } from './art';
+import { days, Dialog, plural, Say, TipBody, toast, wordsN } from './common';
+import { Bar, BoxDialog, Confetti, Count, gift, grainsN, newStops, Postcard, QuestRow, Rooster, Week } from './game';
 import * as X from './exercises';
 import { Role } from './role';
 import { TalkView } from './talk';
@@ -64,11 +64,21 @@ function soundsOf(e: Exercise): string[] {
   }
 }
 
-type End = { xp: number; right: number; total: number; ms: number; fresh: number; passed?: boolean; grains: number; combo: number; from: number; first: boolean; healed: boolean; got: ReturnType<typeof settle>; moved: string[] };
+type End = { xp: number; right: number; total: number; ms: number; fresh: number; passed?: boolean; grains: number; combo: number; from: number; first: boolean; healed: boolean; got: ReturnType<typeof settle>; moved: string[]; record: string };
+
+/** Под каким именем занятие записано в пройденных. Если оно там уже есть, это повтор. */
+const idOf = (s: Session) => s.mode === 'lesson' ? lessonId(s.unit, s.kind) : s.mode === 'pack' ? partId(s.pack, s.part) : s.mode === 'story' ? storyId(s.story) : s.mode === 'talk' ? s.talk.id : null;
+/** Одно задание занятия наугад становится золотым. В повторах его нет, чтобы не гонять лёгкий урок ради зёрен. */
+function pickGold(s: Session, list: Exercise[]): string {
+  const id = idOf(s);
+  if (!['lesson', 'pack', 'review', 'verbs'].includes(s.mode) || (id && getProgress().lessons[id])) return '';
+  return shuffle(list.slice(2).filter((e) => ['choice', 'type', 'dictation', 'build', 'gap', 'reply', 'quiz'].includes(e.t)))[0]?.key ?? '';
+}
 
 export function SessionView({ session, onExit, onNext }: { session: Session; onExit: () => void; onNext: (s: Session) => void }) {
   const { p } = useStore();
   const [queue, setQueue] = useState<Exercise[]>(() => make(session));
+  const [gold] = useState(() => pickGold(session, queue));
   const [at, setAt] = useState(0);
   const [fb, setFb] = useState<X.Result | null>(null);
   const [ask, setAsk] = useState(false);
@@ -77,7 +87,7 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
   const [end, setEnd] = useState<End | null>(null);
   const [rule, setRule] = useState<string | null>(null);
   const scroll = useRef<HTMLDivElement>(null);
-  const stat = useRef({ right: 0, total: 0, misses: {} as Record<string, number>, seen: new Set<string>(), known: new Set<string>(), ms: 0, mark: Date.now(), spoken: 0, speed: 0, combo: 0, best: 0 });
+  const stat = useRef({ right: 0, total: 0, misses: {} as Record<string, number>, seen: new Set<string>(), known: new Set<string>(), ms: 0, mark: Date.now(), spoken: 0, speed: 0, combo: 0, best: 0, gold: 0 });
   const ex = queue[at];
   const test = session.mode === 'test';
   const useHearts = (session.mode === 'lesson' || session.mode === 'pack') && p.settings.hearts;
@@ -111,10 +121,13 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
     const had = quests(getProgress(), today);
     // Пять верных подряд дают ещё километр, десять ещё два.
     const xp = gain.xp + Math.floor(s.best / 5);
+    gain.grains += s.gold;
+    const old = records(before, today), chain = records(before).combo;
+    const record = old.day > 0 && was.xp <= old.day && was.xp + xp > old.day ? `Рекорд дня: ${was.xp + xp} км` : chain >= 5 && s.best > chain ? `Рекорд: ${s.best} верных подряд` : '';
     addDay({ ms: s.ms, ...day, ...gain, xp, combo: s.best });
     const got = settle();
     const moved = quests(getProgress(), today).filter((q) => q.have !== had.find((x) => x.id === q.id)?.have).map((q) => q.id);
-    setEnd({ ...rest, ...gain, xp, right: s.right, total: s.total, ms: s.ms, combo: s.best, from, got, moved, first: was.lessons + was.reviews === 0 && streak(getProgress()).today, healed: !!streak(before).rescue && !streak(getProgress()).rescue });
+    setEnd({ ...rest, ...gain, xp, right: s.right, total: s.total, ms: s.ms, combo: s.best, from, got, moved, record, first: was.lessons + was.reviews === 0 && streak(getProgress()).today, healed: !!streak(before).rescue && !streak(getProgress()).rescue });
   };
 
   const finish = () => {
@@ -139,8 +152,7 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
       if (c && !miss && c.due > now) continue;
       cards[id] = rate(c, miss, now);
     }
-    const id = session.mode === 'lesson' ? lessonId(session.unit, session.kind) : session.mode === 'pack' ? partId(session.pack, session.part)
-      : session.mode === 'story' ? storyId(session.story) : session.mode === 'talk' ? session.talk.id : null;
+    const id = idOf(session);
     // Пройденное повторять можно сколько угодно, но новое приносит больше: иначе выгодно гонять один лёгкий урок.
     const old = id ? pr.lessons[id] : undefined;
     const full = isLesson ? 10 + (acc >= 0.9 ? 5 : 0) + (perfect ? 5 : 0)
@@ -211,7 +223,9 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
     }
     // Цепочка считается по первым ответам: повтор ошибки её не продолжает, но и не рвёт.
     if (ex.t !== 'speak' && !ex.again) { s.combo = r.ok ? s.combo + 1 : 0; s.best = Math.max(s.best, s.combo); setCombo(s.combo); }
-    if (getProgress().settings.sounds) { if (r.ok) fx.right(s.combo); else fx.wrong(); }
+    const golden = r.ok && ex.key === gold;
+    if (golden) s.gold = GOLD_GIFT;
+    if (getProgress().settings.sounds) { if (golden) fx.coin(); else if (r.ok) fx.right(s.combo); else fx.wrong(); }
     if (!r.ok && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(60);
     setFb(r);
     if (r.ok && getProgress().settings.quick && !r.note) {
@@ -288,9 +302,9 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
       {test && <span class="hearts">ошибок {errors} из {TEST_ERRORS}</span>}
     </header>
     {fb?.ok && combo > 0 && combo % 5 === 0 && <div class="cheer" key={`c${combo}`} role="status"><b>{combo} подряд!</b></div>}
-    <div class="scroll" ref={scroll}>{ex.again && <p class="again">Ещё раз то, где была ошибка</p>}<Fragment key={ex.key}>{view()}</Fragment></div>
+    <div class={`scroll ${ex.key === gold ? 'golden' : ''}`} ref={scroll}>{ex.key === gold && <p class="golden-tag"><Icon name="star" size={18} /> Золотое задание: +{grainsN(GOLD_GIFT)}</p>}{ex.again && <p class="again">Ещё раз то, где была ошибка</p>}<Fragment key={ex.key}>{view()}</Fragment></div>
     {fb && <div class={`sheet ${fb.ok ? 'ok' : 'bad'}`} role="status"><div class="sheet-in">
-      <div class="sheet-text"><b>{fb.title ?? (fb.ok ? fb.note ?? 'Верно!' : 'Правильно так:')}</b>
+      <div class="sheet-text"><b>{fb.title ?? (fb.ok ? fb.note ?? 'Верно!' : 'Правильно так:')}{fb.ok && ex.key === gold && <span class="gain"> +{GOLD_GIFT} <Grain size={18} /></span>}</b>
         {fb.answer && (!fb.ok || fb.note || fb.ru || fb.title) && <p class="ans">{fb.say && <Say text={fb.say} />}<span>{diff ? diff.map((m, i) => <Fragment key={i}>{i > 0 && !m.glue && ' '}{m.ok ? m.w : <mark>{m.w}</mark>}</Fragment>) : fb.answer}</span></p>}
         {fb.ru && !(verb && !fb.ok) && <p class="small">{fb.ru}</p>}
         {why && <p class="why">{why}</p>}
@@ -308,7 +322,8 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
 function EndView({ session, end, onExit, onNext }: { session: Session; end: End; onExit: () => void; onNext: (s: Session) => void }) {
   const { p } = useStore();
   const fresh = useMemo(takeFresh, []);
-  const s = streak(p);
+  const [open, setOpen] = useState(false);
+  const s = streak(p), w = week(p), want = wish(p), waiting = boxes(p).length;
   const failed = end.passed === false;
   const nx = nextLesson(p, session.mode === 'lesson' ? session : undefined);
   const stops = useMemo(() => newStops(end.from), []), t = trip(km(p)), start = trip(end.from);
@@ -333,21 +348,25 @@ function EndView({ session, end, onExit, onNext }: { session: Session; end: End;
       <div><dt>Зёрна</dt><dd class="row">+<Count to={end.grains + end.got.reduce((a, g) => a + g.n, 0)} /> <Grain size={20} /></dd></div>
       {end.total > 0 && <div><dt>Точность</dt><dd>{acc}%</dd></div>}
     </dl>
+    {end.record && <p class="record"><Icon name="trophy" size={22} /> {end.record}</p>}
     {stops.map((x) => <div class="wide" key={x.id}><p class="center-text"><b>Новая остановка!</b> +10 зёрен</p><Postcard stop={x} /></div>)}
-    {end.combo >= 5 && <p class="small muted">Самая длинная цепочка: {end.combo} {plural(end.combo, 'верный ответ', 'верных ответа', 'верных ответов')} подряд.</p>}
+    {end.combo >= 5 && !end.record.includes('подряд') && <p class="small muted">Самая длинная цепочка: {end.combo} {plural(end.combo, 'верный ответ', 'верных ответа', 'верных ответов')} подряд.</p>}
     {(end.first || end.healed) && <section class="block center wide"><h3>{end.healed ? `Серия вернулась: ${days(s.run)}!` : s.rescue ? `Ещё один урок, и серия ${days(s.rescue.run)} вернётся` : `Серия: ${days(s.run)}`}</h3><Week pop /></section>}
     {tasks.length > 0 && <section class="block quests wide">{tasks.map((q) => <QuestRow key={q.id} q={q} />)}</section>}
     {end.got.filter((g) => !tasks.some((q) => q.title === g.text)).map((g) => <div class="award" key={g.text}><span><Icon name="gift" size={30} /></span><div><b>{g.text}</b><small>+{g.n} зёрен</small></div></div>)}
     {end.fresh > 0 && <p>{session.mode === 'verbs' ? `${end.fresh} ${plural(end.fresh, 'новая карточка', 'новые карточки', 'новых карточек')} с глаголами теперь в повторении.` : session.mode === 'lesson' && session.kind === 'grammar' ? 'Правило теперь будет в повторении.' : `${wordsN(end.fresh)} теперь в повторении.`}</p>}
-    {!stops.length && t.next && <section class="block wide"><b>{t.next.ru}: ещё {t.left} км</b><Grow from={start.part} to={t.part} /></section>}
-    {fresh.map((a) => <div class="award" key={a.id}><span>{a.icon}</span><div><b lang="pt-PT">{a.title}</b><small>{a.about}. +10 зёрен</small></div></div>)}
+    {want && <section class="block wide">{want.left ? <><b>До вещи «{want.item.ru}» ещё {grainsN(want.left)}</b><Bar value={want.part} /></> : <><b>Накоплено на вещь «{want.item.ru}»!</b><button type="button" class="btn small" onClick={() => { if (buy(want.item)) { fx.coin(); toast(`Теперь это твоё: ${want.item.pt}`); } }}>Купить за {want.item.cost} <Grain size={16} /></button></>}</section>}
+    {w.next && (!t.next || w.left < t.left) ? <section class="block wide"><b class="row"><Chest kind={w.next.kind} size={34} /> Сундук недели: ещё {w.left} км</b><Grow from={weekPart(Math.max(0, w.have - end.xp))} to={w.part} /></section>
+      : !stops.length && t.next && <section class="block wide"><b>{t.next.ru}: ещё {t.left} км</b><Grow from={start.part} to={t.part} /></section>}
+    {fresh.map((a) => <div class="award" key={a.id}><span>{a.icon}</span><div><b lang="pt-PT">{a.title}</b><small>{a.about}. +10 зёрен{gift(a.id)}</small></div></div>)}
   </div></div>
     <div class="foot col">
-      {onward && <button type="button" class="btn primary wide" data-enter onClick={() => onNext({ mode: 'lesson', ...nx })}>Следующий урок</button>}
+      {waiting > 0 && <button type="button" class="btn primary wide" onClick={() => setOpen(true)}><Chest kind={boxes(p).at(-1)!.kind} size={30} /> Открыть {waiting === 1 ? 'сундук' : `сундуки: ${waiting}`}</button>}
+      {onward && <button type="button" class={`btn wide ${waiting ? '' : 'primary'}`} data-enter onClick={() => onNext({ mode: 'lesson', ...nx })}>Следующий урок</button>}
       {session.mode === 'pack' && part !== undefined && <button type="button" class="btn primary wide" data-enter onClick={() => onNext({ ...session, part })}>Следующая часть</button>}
       {tale && <button type="button" class="btn primary wide" data-enter onClick={() => onNext({ mode: 'story', story: tale })}>Прочитать рассказ с этими словами</button>}
       <button type="button" class={`btn wide ${onward || part !== undefined || tale ? 'ghost' : 'primary'}`} onClick={onExit}>{session.mode === 'lesson' || session.mode === 'test' ? 'На главную' : 'Закончить'}</button>
-    </div></div>;
+    </div>{open && <BoxDialog onClose={() => setOpen(false)} />}</div>;
 }
 /** Полоска, которая дорастает до нового места у тебя на глазах. */
 function Grow({ from, to }: { from: number; to: number }) {

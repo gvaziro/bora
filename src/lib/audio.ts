@@ -1,6 +1,6 @@
 import { audioKey, VOICE } from '../../shared/hash.js';
 import { units } from './course';
-import { allAudioOf, packAudio, soundAudio, storyAudio, talkAudio, tripAudio } from './lesson';
+import { allAudioOf, packAudio, soundAudio, storyAudio, talkAudio, tripAudio, wardrobeAudio } from './lesson';
 import { verbAudio } from './verbs';
 
 const url = (text: string) => `/a/${audioKey(text)}.mp3`;
@@ -14,7 +14,7 @@ let finish: (() => void) | null = null;
 
 // Записи есть для всего курса, но не для слов, которые ученик добавил сам.
 let all: Set<string> | null = null;
-const recorded = () => (all ??= new Set([...units.flatMap(allAudioOf), ...soundAudio(), ...storyAudio(), ...tripAudio(), ...verbAudio(), ...packAudio(), ...talkAudio()].map((t) => t.trim())));
+const recorded = () => (all ??= new Set([...units.flatMap(allAudioOf), ...soundAudio(), ...storyAudio(), ...tripAudio(), ...wardrobeAudio(), ...verbAudio(), ...packAudio(), ...talkAudio()].map((t) => t.trim())));
 export const canSay = (text: string) => !!text && (recorded().has(text.trim()) || !!deviceVoice());
 
 const blobs = new Map<string, Promise<string>>();
@@ -121,6 +121,10 @@ export const fx = {
   /** combo: чем длиннее цепочка верных ответов, тем выше звук. */
   right: (combo = 0) => { const k = 2 ** (Math.min(combo, 12) / 12); tone([[660 * k, 0, 0.12], [988 * k, 0.09, 0.22]]); },
   coin: () => tone([[1319, 0, 0.08], [1760, 0.07, 0.25]], 'sine', 0.09),
+  rattle: () => tone([0, 0.14, 0.28, 0.42].flatMap((t) => [[150, t, 0.06], [210, t + 0.05, 0.05]] as [number, number, number][]), 'triangle', 0.16),
+  /** Сундук открылся. Чем реже вещь, тем длиннее и выше мелодия. */
+  open: (rarity = 1) => tone([523, 659, 784, 1047, 1319, 1568].slice(0, 2 + rarity).map((f, i) => [f, i * 0.09, 0.3] as [number, number, number]).concat(rarity > 2 ? [[2093, 0.55, 0.7], [2637, 0.62, 0.8]] : []), 'sine', 0.1),
+  crow: () => tone([[440, 0, 0.09], [587, 0.09, 0.09], [880, 0.18, 0.3], [700, 0.42, 0.22]], 'triangle', 0.07),
   wrong: () => tone([[220, 0, 0.18], [175, 0.12, 0.25]], 'triangle'),
   done: () => tone([[523, 0, 0.18], [659, 0.12, 0.18], [784, 0.24, 0.18], [1047, 0.36, 0.4]]),
 };

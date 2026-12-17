@@ -1,11 +1,11 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import { fx } from '../lib/audio';
+import { fx, play } from '../lib/audio';
 import { course } from '../lib/course';
-import { buy, deal, DEALS, grains, ITEMS, km, makeDeal, outfit, owned, QUEST_GIFT, quests, STAKE, stopsAt, trip, wear, type Item } from '../lib/game';
-import { dayKey, getProgress, streak, useStore } from '../lib/store';
-import type { Slot, Stop } from '../lib/types';
-import { Flame, Galo, Grain, Icon } from './art';
+import { activeDays, BOX, boxes, buy, buyIce, canIce, deal, DEALS, grains, ICE_COST, itemById, ITEMS, km, makeDeal, month, MONTHS, openBox, outfit, owned, ownedCount, mixUp, pieces, QUEST_GIFT, quests, RARITY, SETS, SEVEN, SLOTS, STAKE, stopsAt, trip, wear, week, WEEK, type Box, type Kind, type Loot } from '../lib/game';
+import { ACHIEVEMENTS, addOwn, dayKey, findOwn, getProgress, setSettings, streak, useStore } from '../lib/store';
+import type { Item, Progress, Slot, Stop } from '../lib/types';
+import { Chest, Flame, Galo, Grain, Icon } from './art';
 import { days, Dialog, plural, Say, toast } from './common';
 import { Scene } from './scenes';
 
@@ -60,26 +60,157 @@ export function TripPage({ onExit }: { onExit: () => void }) {
   </div>;
 }
 
-// ——— гардероб ———
-const SLOTS: [Slot, string][] = [['head', 'На голову'], ['eyes', 'Очки'], ['neck', 'На шею'], ['wing', 'В крыло']];
-export function Wardrobe({ onExit }: { onExit: () => void }) {
+// ——— цели: неделя, месяц, дорога ———
+/** Три цели в одной полосе, её листают пальцем. */
+export function Goals({ go }: { go: (tab: string, sub?: string) => void }) {
   const { p } = useStore();
-  const [tryOn, setTryOn] = useState<Item | null>(null);
-  const have = grains(p), on = outfit(p);
-  const shown = tryOn ? [...on.filter((id) => ITEMS.find((x) => x.id === id)!.slot !== tryOn.slot), tryOn.id] : on;
+  const w = week(p), m = month(p);
+  return <div class="goals" role="group" aria-label="Цели">
+    <button type="button" class="goal" onClick={() => go('me', 'sets')}><b>Неделя: {w.have} км</b>
+      <span class="track"><Bar value={w.part} label={`${w.have} км за неделю`} />{WEEK.map((x, i) => <span key={x.km} class={w.have >= x.km ? 'got' : ''} style={{ left: `${((i + 1) / WEEK.length) * 100}%` }}><Chest kind={x.kind} size={30} /></span>)}</span>
+      <small class="muted">{w.next ? `До сундука ещё ${w.left} км` : 'Все сундуки недели твои'}</small></button>
+    <button type="button" class="goal side" onClick={() => go('me', `wardrobe:${m.item.id}`)}><span class={m.done ? '' : 'shade'}><Galo size={64} wear={[m.item.id]} /></span>
+      <span class="quest-text"><b>Вещь месяца: {m.item.ru}</b><Bar value={m.have / m.goal} label={`${m.have} из ${m.goal}`} /><small class="muted">{m.done ? 'Уже твоя!' : `Заданий дня: ${m.have} из ${m.goal}, осталось ${days(m.left)}`}</small></span></button>
+    <TripStrip onOpen={() => go('me', 'trip')} />
+  </div>;
+}
+
+// ——— сундуки ———
+const boxesN = (n: number) => `${n} ${plural(n, 'сундук', 'сундука', 'сундуков')}`;
+export function BoxCall({ onOpen }: { onOpen: () => void }) {
+  const { p } = useStore();
+  const list = boxes(p);
+  if (!list.length) return null;
+  const best = list.at(-1)!;
+  return <button type="button" class="box-call" onClick={onOpen}><Chest kind={best.kind} size={54} /><span class="quest-text"><b>{list.length === 1 ? 'Тебя ждёт сундук' : `Тебя ждут ${boxesN(list.length)}`}</b><small>{best.why}</small></span><span class="btn primary small" aria-hidden="true">Открыть</span></button>;
+}
+
+/** Открываем сундуки по одному. Награда записывается сразу при касании, анимация только показывает её. */
+export function BoxDialog({ onClose }: { onClose: () => void }) {
+  const { p } = useStore();
+  const [box, setBox] = useState<Box | undefined>(() => boxes(p)[0]);
+  const [got, setGot] = useState<Loot | null>(null);
+  const [step, setStep] = useState<'shut' | 'shake' | 'open'>('shut');
+  const rest = boxes(p).filter((b) => b.key !== box?.key);
+  const x = got?.item, set = x && SETS.find((s) => s.id === x.set), have = set ? pieces(set.id).filter((i) => owned(p, i.id)).length : 0;
+  const prize = set && have === 3 ? ITEMS.find((i) => i.prize === set.id) : undefined;
+  const snd = p.settings.sounds;
+  const tap = () => {
+    if (!box || step !== 'shut') return;
+    const loot = openBox(box);
+    if (!loot) return onClose();
+    setGot(loot); setStep('shake');
+    if (snd) fx.rattle();
+    navigator.vibrate?.([40, 60, 40, 60, 80]);
+  };
+  useEffect(() => {
+    if (step !== 'shake' || !got) return;
+    const t = setTimeout(() => { setStep('open'); if (snd) fx.open(got.item?.rarity); if (got.item) setTimeout(() => void play(got.item!.pt), snd ? 750 : 250); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 50 : 750);
+    return () => clearTimeout(t);
+  }, [step]);
+  const next = () => { setBox(rest[0]); setGot(null); setStep('shut'); };
+  if (!box) return null;
+  const on = outfit(p), wearing = x ? [...on.filter((id) => itemById.get(id)!.slot !== x.slot), x.id] : on;
+  return <Dialog label="Сундук" onClose={onClose}>
+    <div class={`unbox ${step} r${x?.rarity ?? 0}`}>
+      {step !== 'open' ? <><h2>{BOX[box.kind].ru}</h2><p class="muted">{box.why}</p>
+        <button type="button" class="box-tap" onClick={tap} aria-label="Открыть сундук"><Chest kind={box.kind} size={170} /></button>
+        <p class="small muted">{step === 'shut' ? 'Коснись сундука' : 'Что же там…'}</p></>
+        : <><Confetti n={x ? 18 + x.rarity * 8 : 14} /><span class="rays" aria-hidden="true" />
+          {x ? <><span class="rarity">{RARITY[x.rarity]} вещь</span><Galo size={180} mood="happy" wear={wearing} />
+            <div class="row"><Say text={x.pt} /><h2 lang="pt-PT">{x.pt}</h2></div><p class="muted">{x.ru}{got!.grains > 0 && `, и ещё ${grainsN(got!.grains)}`}</p>
+            {set && <p class="note">{prize ? <>Набор «{set.ru}» собран! Новая расцветка: <b lang="pt-PT">{prize.pt}</b></> : <>Набор «{set.ru}»: {have} из 3</>}</p>}</>
+            : <><Chest kind={box.kind} size={130} open /><h2 class="row">+<Count to={got!.grains} /> <Grain size={30} /></h2><p class="muted">{grainsN(got!.grains)} в запас</p></>}</>}
+    </div>
+    {step === 'open' && <div class="col wide">
+      {x && !on.includes(x.id) && <button type="button" class="btn primary wide" onClick={() => { if (prize) wear(prize); wear(x); if (rest.length) next(); else onClose(); }}>{prize ? 'Надеть вместе с расцветкой' : 'Надеть'}</button>}
+      {x && !findOwn(p, x.pt) && <button type="button" class="btn ghost wide" onClick={() => { if (addOwn(x.pt, x.ru)) toast(`«${x.pt}» теперь в «Моих словах»`); }}>Учить это слово</button>}
+      {rest.length > 0 ? <button type="button" class={`btn wide ${x ? 'ghost' : 'primary'}`} onClick={next}>Следующий сундук, осталось {rest.length}</button> : <button type="button" class={`btn wide ${x ? 'ghost' : 'primary'}`} onClick={onClose}>Забрать</button>}</div>}
+  </Dialog>;
+}
+
+// ——— петух отвечает на касание ———
+let said = -1;
+export function TalkingRooster({ size, mood, shown }: { size: number; mood?: 'ok' | 'happy' | 'sad'; shown?: string[] }) {
+  const { p } = useStore();
+  const [say, setSay] = useState<{ pt: string; ru: string; n: number } | null>(null);
+  useEffect(() => { if (!say) return; const t = setTimeout(() => setSay(null), 4500); return () => clearTimeout(t); }, [say]);
+  const tap = () => {
+    const all = course.wardrobe.says;
+    said = (said + 1 + Math.floor(Math.random() * (all.length - 1))) % all.length;
+    setSay({ ...all[said], n: Date.now() });
+    if (p.settings.sounds) fx.crow();
+    setTimeout(() => void play(all[said].pt), p.settings.sounds ? 600 : 0);
+  };
+  return <button type="button" class="talking" aria-label="Петух: послушать, что он скажет" onClick={tap}>
+    {say && <span class="bubble" key={say.n} role="status"><b lang="pt-PT">{say.pt}</b><small>{say.ru}</small></span>}
+    <span class={say ? 'jump' : ''} key={`j${say?.n ?? 0}`}><Galo size={size} mood={say ? 'happy' : mood} wear={shown ?? outfit(p)} /></span></button>;
+}
+
+// ——— гардероб ———
+/** За некоторые награды петух получает вещь, которую больше нигде не взять. */
+export const gift = (id: string) => { const x = ITEMS.find((i) => i.ach === id); return x ? `. Подарок: ${x.ru}` : ''; };
+/** Как получить вещь, которая не продаётся. */
+export function howTo(x: Item): string {
+  if (x.prize) return `За набор «${SETS.find((s) => s.id === x.prize)!.ru}»`;
+  if (x.month) return `${MONTHS[x.month - 1][0].toUpperCase()}${MONTHS[x.month - 1].slice(1)}: 20 заданий дня за месяц`;
+  return ACHIEVEMENTS.find((a) => a.id === x.ach)?.about ?? '';
+}
+export function Wardrobe({ onExit, go, first }: { onExit: () => void; go: (tab: string, sub?: string) => void; first?: string }) {
+  const { p } = useStore();
+  const start = itemById.get(first ?? '');
+  const [slot, setSlot] = useState<Slot>(start?.slot ?? 'skin');
+  const [tryOn, setTryOn] = useState<Item | null>(start && !owned(p, start.id) ? start : null);
+  const have = grains(p), on = outfit(p), want = p.settings.wish;
+  const shown = tryOn ? [...on.filter((id) => itemById.get(id)!.slot !== tryOn.slot), tryOn.id] : on;
   const tap = (x: Item) => { if (owned(p, x.id)) { setTryOn(null); wear(x); } else setTryOn(tryOn === x ? null : x); };
-  const take = () => { if (tryOn && buy(tryOn)) { if (p.settings.sounds) fx.coin(); toast(`Теперь это твоё: ${tryOn.pt}`); setTryOn(null); } };
+  const take = () => { if (tryOn && buy(tryOn)) { if (p.settings.sounds) fx.coin(); void play(tryOn.pt); toast(`Теперь это твоё: ${tryOn.pt}`); setTryOn(null); } };
+  const list = ITEMS.filter((x) => x.slot === slot).sort((a, b) => Number(!a.cost) - Number(!b.cost) || a.cost - b.cost || a.rarity - b.rarity);
   return <div class="page wardrobe"><button type="button" class="back" onClick={onExit}><Icon name="back" /> Назад</button>
     <div class="row between"><h1>Гардероб</h1><span class="purse"><Grain /> {have}</span></div>
-    <div class="mirror"><Galo size={190} mood={tryOn ? 'happy' : 'ok'} wear={shown} />
-      {tryOn && <div class="col wide"><p class="center-text"><b lang="pt-PT">{tryOn.pt}</b><br /><span class="muted">{tryOn.ru}</span></p>
-        <button type="button" class="btn primary wide" disabled={have < tryOn.cost} onClick={take}>{have < tryOn.cost ? `Не хватает: ${grainsN(tryOn.cost - have)}` : <>Купить за {tryOn.cost} <Grain size={18} /></>}</button></div>}</div>
-    {SLOTS.map(([slot, title]) => <section key={slot} class="pack-group"><h2>{title}</h2><div class="shelf">{ITEMS.filter((x) => x.slot === slot).map((x) => {
+    <div class="mirror"><TalkingRooster size={170} mood={tryOn ? 'happy' : 'ok'} shown={shown} />
+      {tryOn && <div class="col wide"><div class="row try"><Say text={tryOn.pt} /><span><b lang="pt-PT">{tryOn.pt}</b><br /><span class="muted">{tryOn.ru}, {RARITY[tryOn.rarity]}</span></span></div>
+        {!tryOn.cost ? <p class="center-text small">{howTo(tryOn)}</p>
+          : have >= tryOn.cost ? <button type="button" class="btn primary wide" onClick={take}>Купить за {tryOn.cost} <Grain size={18} /></button>
+            : <button type="button" class="btn onhero wide" aria-pressed={want === tryOn.id} onClick={() => setSettings({ wish: want === tryOn.id ? undefined : tryOn.id })}>{want === tryOn.id ? `Копим: ещё ${grainsN(tryOn.cost - have)}` : `Копить на неё, ещё ${grainsN(tryOn.cost - have)}`}</button>}</div>}</div>
+    <div class="row between"><button type="button" class="btn small" onClick={() => go('me', 'sets')}><Icon name="puzzle" size={20} /> Наборы</button>
+      <span class="muted small">{ownedCount(p)} из {ITEMS.length}</span>
+      <button type="button" class="btn small" onClick={() => { setTryOn(null); mixUp(); }}><Icon name="shuffle" size={20} /> Наугад</button></div>
+    <div class="slots" role="tablist" aria-label="Что надеть">{SLOTS.map(([id, title]) => <button type="button" key={id} role="tab" aria-selected={slot === id} onClick={() => setSlot(id)}>{title}</button>)}</div>
+    <div class="shelf">{list.map((x) => {
       const mine = owned(p, x.id), worn = on.includes(x.id);
-      return <button type="button" key={x.id} class={`${worn ? 'worn' : ''} ${tryOn === x ? 'trying' : ''}`} aria-pressed={worn} onClick={() => tap(x)}>
-        <Galo size={84} wear={[x.id]} /><b lang="pt-PT">{x.pt}</b><small>{x.ru}</small><span class="price">{worn ? 'Надето' : mine ? 'Надеть' : <>{x.cost} <Grain size={15} /></>}</span></button>;
-    })}</div></section>)}
-    <p class="muted small">Зёрна дают за уроки, задания дня, награды и новые остановки в пути.</p>
+      return <button type="button" key={x.id} class={`r${x.rarity} ${worn ? 'worn' : ''} ${tryOn === x ? 'trying' : ''} ${mine ? 'mine' : ''}`} aria-pressed={worn} onClick={() => tap(x)}>
+        <Galo size={84} wear={[x.id]} /><b lang="pt-PT">{x.pt}</b><small>{x.ru}</small><span class="price">{worn ? 'Надето' : mine ? 'Надеть' : x.cost ? <>{x.cost} <Grain size={15} /></> : <Icon name={x.month ? 'gift' : x.prize ? 'puzzle' : 'trophy'} size={18} />}</span></button>;
+    })}</div>
+    <p class="muted small">Зёрна дают за уроки, задания дня, награды и остановки в пути. Вещи ещё лежат в сундуках.</p>
+  </div>;
+}
+
+// ——— наборы и сундуки ———
+const Thumb = ({ x, p, go }: { x: Item; p: Progress; go: (tab: string, sub?: string) => void }) => <button type="button" class={`thumb-item ${owned(p, x.id) ? '' : 'shade'}`} aria-label={`${x.ru}${owned(p, x.id) ? '' : ', пока нет'}`} onClick={() => go('me', `wardrobe:${x.id}`)}><Galo size={66} wear={[x.id]} />{owned(p, x.id) && <span class="got-it"><Icon name="check" size={14} /></span>}</button>;
+export function SetsPage({ onExit, go }: { onExit: () => void; go: (tab: string, sub?: string) => void }) {
+  const { p } = useStore();
+  const [open, setOpen] = useState(false);
+  const now = month(p).item, w = week(p), far = SEVEN - (activeDays(p) % SEVEN);
+  const ready = SETS.map((s) => ({ s, list: pieces(s.id), prize: ITEMS.find((x) => x.prize === s.id)! })).map((x) => ({ ...x, n: x.list.filter((i) => owned(p, i.id)).length })).sort((a, b) => (b.n % 3) - (a.n % 3));
+  return <div class="page"><button type="button" class="back" onClick={onExit}><Icon name="back" /> Назад</button>
+    <div class="row between"><h1>Сундуки и наборы</h1><span class="muted">{ownedCount(p)} из {ITEMS.length}</span></div>
+    <BoxCall onOpen={() => setOpen(true)} />
+    <section class="block wide"><h2>За что дают сундуки</h2>
+      <ul class="ways"><li><Chest kind="madeira" size={38} /><span>Все три задания дня</span></li><li><Chest kind="azul" size={38} /><span>Каждые {SEVEN} дней занятий, можно не подряд. Ещё {days(far)}</span></li><li><Chest kind="azul" size={38} /><span>Тема, где все шесть уроков без ошибок</span></li>
+        <li><Chest kind={w.next?.kind ?? 'ouro'} size={38} /><span>{WEEK.map((x) => x.km).join(', ')} км за неделю. Сейчас {w.have}</span></li><li><Chest kind="ouro" size={38} /><span>Этап курса целиком. Ещё сундуки лежат на остановках в пути</span></li></ul></section>
+    <h2>Наборы</h2>
+    <p class="muted small">Собери три вещи, и петух получит расцветку, которую больше нигде не взять.</p>
+    {ready.map(({ s, list, prize, n }) => <section key={s.id} class={`block set ${n === 3 ? 'full' : ''}`}><div class="row between wide"><span class="row"><Say text={s.pt} /><span><b>{s.ru}</b><br /><small class="muted" lang="pt-PT">{s.pt}</small></span></span><span class="muted nowrap">{n} из 3</span></div>
+      <div class="set-row">{list.map((x) => <Thumb key={x.id} x={x} p={p} go={go} />)}<Icon name="back" size={18} /><Thumb x={prize} p={p} go={go} /></div></section>)}
+    <h2>Вещи месяцев</h2>
+    <p class="muted small">За 20 заданий дня в своём месяце. Не получилось, вещь вернётся через год.</p>
+    <div class="shelf">{ITEMS.filter((x) => x.month).sort((a, b) => ((a.month! - now.month! + 12) % 12) - ((b.month! - now.month! + 12) % 12)).map((x) => <button type="button" key={x.id} class={`${owned(p, x.id) ? 'mine' : 'shade'} ${x === now ? 'trying' : ''}`} onClick={() => go('me', `wardrobe:${x.id}`)}><Galo size={78} wear={[x.id]} /><b>{MONTHS[x.month! - 1]}</b><small>{x.ru}</small></button>)}</div>
+    <h2>За награды</h2>
+    <div class="shelf">{ITEMS.filter((x) => x.ach).map((x) => <button type="button" key={x.id} class={owned(p, x.id) ? 'mine' : 'shade'} onClick={() => go('me', `wardrobe:${x.id}`)}><Galo size={78} wear={[x.id]} /><b>{x.ru}</b><small>{howTo(x)}</small></button>)}</div>
+    <section class="block wide"><h2>Что внутри</h2>{(Object.keys(BOX) as Kind[]).map((k) => <div class="row odds" key={k}><Chest kind={k} size={44} /><span><b>{BOX[k].ru}</b><br /><small>{BOX[k].about}</small><br /><small class="muted">{BOX[k].odds.flatMap((n, i) => (n ? `${RARITY[i + 1]} ${n}%` : [])).join(', ')}</small></span></div>)}
+      <p class="small muted">Повторов не бывает. Сундук нельзя купить, только заработать занятиями, а любую вещь из него можно просто взять в гардеробе за зёрна.</p></section>
+    {open && <BoxDialog onClose={() => setOpen(false)} />}
   </div>;
 }
 
@@ -102,6 +233,7 @@ export function StreakDialog({ onClose }: { onClose: () => void }) {
     <Week />
     {s.rescue && <p class="note">{s.rescue.left === 2 ? 'Два урока' : 'Ещё один урок'} сегодня, и она продолжится.</p>}
     <p class="small muted">Хватит одного урока или повторения в день. Если день пропущен, выручит заморозка: в запасе {s.hold}. Новая даётся за каждые 7 дней занятий.</p>
+    {s.hold < 2 && Object.keys(p.days).length > 0 && <button type="button" class="btn small" disabled={!canIce(p)} onClick={() => { if (buyIce()) { if (p.settings.sounds) fx.coin(); toast('Заморозка в запасе'); } }}><Icon name="snow" size={20} /> Заморозка за {ICE_COST} <Grain size={16} /></button>}
     {b ? <div class="deal"><b>Уговор: {days(b.n)} без пропуска</b><Bar value={b.done / b.n} label={`${b.done} из ${b.n}`} /><small class="muted">Пройдено {b.done} из {b.n}. В конце вернётся {grainsN(b.back)}.</small></div>
       : <><h3>Уговор с петухом</h3><p class="small muted">Поставь {grainsN(STAKE)} на то, что не пропустишь ни дня. Получится, вернётся больше.</p>
         <div class="deals">{DEALS.map((d) => <button type="button" key={d.n} disabled={have < STAKE} onClick={() => { if (makeDeal(d.n)) { fx.coin(); toast('Уговор заключён'); } }}><b>{days(d.n)}</b><small>+{d.back} <Grain size={14} /></small></button>)}</div>

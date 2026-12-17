@@ -6,6 +6,9 @@ export type Pack = { id: string; group: string; title: string; ru: string; icon:
 export type Talk = { id: string; title: string; ru: string; icon: string; after: string; secs: number[]; points: { pt: string; ru: string }[]; useful: { pt: string; ru: string }[] };
 /** Остановка на дороге петуха домой. km: сколько очков нужно, чтобы до неё дойти. */
 export type Stop = { id: string; name: string; ru: string; km: number; scene: string; pt: string; tr: string; fact: string };
+/** Вещь петуха. cost: цена, у особых вещей 0. set: из какого набора. Особые вещи дают за набор целиком (prize), за награду (ach) или за задания месяца (month). */
+export type Item = { id: string; slot: Slot; pt: string; ru: string; rarity: 1 | 2 | 3 | 4; cost: number; set?: string; prize?: string; ach?: string; month?: number };
+export type Outfit = { id: string; pt: string; ru: string };
 export type Phrase = { id: string; pt: string[]; ru: string };
 export type Drill = { id: string; text: string; options: string[]; ru: string; hint?: string };
 export type Line = { who: string; pt: string; ru: string };
@@ -26,12 +29,13 @@ export type Card = { due: number; s: number; d: number; r: number; l: number; st
 /** xp: километры пути. grains: зёрна за занятия. combo: самая длинная цепочка верных ответов. read, verbs, words: прочитанные тексты, тренировки глаголов, новые слова. */
 export type DayStats = { xp: number; ms: number; lessons: number; reviews: number; speak: number; perfect: number; grains: number; combo: number; read: number; verbs: number; words: number };
 export type Palette = 'rosa' | 'azul' | 'lavanda' | 'menta' | 'pessego';
-export type Slot = 'head' | 'eyes' | 'neck' | 'wing';
+export type Slot = 'skin' | 'head' | 'eyes' | 'neck' | 'back' | 'wing' | 'feet' | 'pet';
 export type Settings = {
   t: number; goalMin: number; hearts: boolean; speak: boolean; altVoice: boolean;
   sounds: boolean; theme: 'auto' | 'light' | 'dark'; onboarded: boolean;
   color: Palette; wear: Partial<Record<Slot, string>>;
   quick: boolean; // после верного ответа сразу дальше
+  wish?: string; // вещь, на которую ученик копит
 };
 /** Слово, которое ученик записал сам. ctx: предложение, из которого оно взято. */
 export type Own = { pt: string; ru: string; ctx?: string; t: number; del?: boolean };
