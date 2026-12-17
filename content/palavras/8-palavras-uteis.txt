@@ -1,0 +1,206 @@
+@@ Слова на каждый день
+
+### Palavras pequenas | Связки и предлоги | 🔗 | u28
+mas = но | Queria ir, *mas* não posso. = Я хотел бы пойти, но не могу.
+também = тоже | Eu *também* quero! = Я тоже хочу!
+só = только | *Só* falo um pouco. = Я говорю только немного.
+apenas = лишь; всего | Faltam *apenas* dois dias. = Осталось всего два дня.
+quase = почти | Estou *quase* pronto. = Я почти готов.
+ainda = ещё; всё ещё | *Ainda* estás em casa? = Ты ещё дома?
+assim = так; таким образом | Faz *assim*, é mais fácil. = Делай так, это проще.
+portanto = следовательно; так что | Está a chover, *portanto* ficamos em casa. = Идёт дождь, так что остаёмся дома.
+porém = однако # книжное | O hotel é caro; *porém*, é ótimo. = Отель дорогой, однако отличный.
+senão = иначе; а то | Corre, *senão* perdes o comboio. = Беги, а то опоздаешь на поезд.
+pelo menos = по крайней мере | Dorme *pelo menos* oito horas. = Спи по крайней мере восемь часов.
+em vez de = вместо | Bebe água *em vez de* sumo. = Пей воду вместо сока.
+por causa de = из-за | Fiquei em casa *por causa da* chuva. = Я остался дома из-за дождя.
+graças a = благодаря | Consegui *graças a* ti. = У меня получилось благодаря тебе.
+de acordo com = согласно; в соответствии с | *De acordo com* a lei, tem direito a férias. = По закону вам положен отпуск.
+sobre = о; на тему | É um livro *sobre* Portugal. = Это книга о Португалии.
+como = как | *Como* é que isto funciona? = Как это работает?
+onde = где | Não sei *onde* pus os óculos. = Не знаю, куда я положил очки.
+tanto / tanta = столько; так много | Nunca vi *tanta* gente. = Я никогда не видел столько людей.
+tão = такой; настолько | És *tão* simpática! = Ты такая милая!
+demasiado / demasiada = слишком; чересчур | A sopa está *demasiado* quente. = Суп слишком горячий.
+bastante = довольно; достаточно | O exame foi *bastante* difícil. = Экзамен был довольно трудным.
+mais ou menos = более-менее; примерно | Percebi *mais ou menos* tudo. = Я более-менее всё понял.
+nem = ни; даже не | Não tenho *nem* tempo nem dinheiro. = У меня нет ни времени, ни денег.
+
+### De que maneira? | Наречия | 🐢 | u31
+depressa = быстро | Não fales tão *depressa*. = Не говори так быстро.
+rapidamente = быстро # книжнее | O problema foi resolvido *rapidamente*. = Проблему решили быстро.
+lentamente = медленно | O caracol anda *lentamente*. = Улитка ползёт медленно.
+facilmente = легко (без труда) | O site encontra-se *facilmente*. = Сайт легко найти.
+completamente = полностью | Esqueci-me *completamente*! = Я совсем забыл!
+exatamente = точно; именно | É *exatamente* isso. = Именно так.
+certamente = конечно # официально | *Certamente*, um momento. = Конечно, одну минуту.
+provavelmente = вероятно | *Provavelmente* vou de carro. = Вероятно, я поеду на машине.
+realmente = в самом деле | Está *realmente* frio hoje. = Сегодня действительно холодно.
+infelizmente = к сожалению | *Infelizmente* não posso ir. = К сожалению, я не могу прийти.
+felizmente = к счастью | *Felizmente* ninguém ficou ferido. = К счастью, никто не пострадал.
+simplesmente = просто | É *simplesmente* delicioso. = Это просто очень вкусно.
+especialmente = особенно; специально # на -mente | Adoro fruta, *especialmente* figos. = Обожаю фрукты, особенно инжир.
+principalmente = главным образом | Trabalho *principalmente* em casa. = Я работаю главным образом дома.
+normalmente = обычно | *Normalmente* almoço à uma. = Обычно я обедаю в час.
+imediatamente = немедленно | Ligue *imediatamente* para o 112. = Немедленно звоните 112.
+recentemente = недавно # в последнее время | Mudei de casa *recentemente*. = Я недавно переехал.
+atualmente = в настоящее время | *Atualmente* moro em Aveiro. = В настоящее время я живу в Авейру.
+finalmente = наконец | *Finalmente* chegou o verão! = Наконец пришло лето!
+de novo = снова; опять | Tens de tentar *de novo*. = Тебе надо попробовать снова.
+ao mesmo tempo = одновременно | Não falem todos *ao mesmo tempo*. = Не говорите все одновременно.
+aos poucos = понемногу; постепенно | *Aos poucos* vou percebendo tudo. = Понемногу я начинаю всё понимать.
+de propósito = нарочно | Não foi *de propósito*. = Это было не нарочно.
+por acaso = случайно | Encontrámo-nos *por acaso* no metro. = Мы случайно встретились в метро.
+
+### Quem e quanto? | Кто и сколько | 👥 | u24
+tudo = всё | Está *tudo* pronto. = Всё готово.
+nada = ничего; ничто | Não ouvi *nada*. = Я ничего не слышал.
+alguém = кто-то; кто-нибудь | *Alguém* deixou um guarda-chuva. = Кто-то оставил зонт.
+algum / alguma = какой-нибудь; некоторый | Tens *alguma* pergunta? = У тебя есть какие-нибудь вопросы?
+nenhum / nenhuma = никакой; ни один | Não tenho *nenhuma* moeda. = У меня нет ни одной монеты.
+algo = что-то; нечто # книжнее | Há *algo* estranho nesta carta. = В этом письме что-то странное.
+muito / muita = много; очень # обычное слово | Há *muita* gente na praia. = На пляже много людей.
+pouco / pouca = мало | Temos *pouco* tempo. = У нас мало времени.
+vários / várias = несколько; разные | Já fui lá *várias* vezes. = Я был там несколько раз.
+ambos / ambas = оба | *Ambos* falam russo. = Оба говорят по-русски.
+outro / outra = ещё один; другой (не этот) | Queria *outro* café. = Мне ещё один кофе.
+todo / toda = весь; целый | Choveu *toda* a noite. = Дождь шёл всю ночь.
+toda a gente = все (люди) | *Toda a gente* gosta da Ana. = Ану любят все.
+qualquer = любой | Podes ligar a *qualquer* hora. = Можешь звонить в любое время.
+o resto = остаток; остальное | O *resto* fica para amanhã. = Остальное оставим на завтра.
+a maioria = большинство | A *maioria* dos alunos trabalha. = Большинство учеников работает.
+a parte = часть | Li só a primeira *parte*. = Я прочитал только первую часть.
+último / última = последний | É a *última* vez! = Это в последний раз!
+terceiro / terceira = третий | Moro no *terceiro* andar. = Я живу на четвёртом этаже.
+único / única = единственный | És a *única* pessoa que sabe. = Ты единственный, кто знает.
+próprio / própria = собственный; сам | Tenho a minha *própria* empresa. = У меня собственная фирма.
+certo / certa = правильный; определённый | A resposta está *certa*. = Ответ правильный.
+errado / errada = неправильный | Este número está *errado*. = Этот номер неправильный.
+tal = подобный; такой вот | Nunca vi *tal* coisa. = Никогда такого не видел.
+
+### Bom ou mau? | Оценки | 👍 | u16
+bom / boa = хороший | É um *bom* sítio para viver. = Это хорошее место для жизни.
+mau / má = плохой | O tempo está *mau*. = Погода плохая.
+bem = хорошо | Dormiste *bem*? = Ты хорошо спал?
+mal = плохо | Ouço *mal*, fala mais alto. = Я плохо слышу, говори громче.
+perfeito / perfeita = идеальный | O plano é *perfeito*. = План идеальный.
+excelente = превосходный | O serviço foi *excelente*. = Обслуживание было превосходным.
+maravilhoso / maravilhosa = чудесный | Passámos um dia *maravilhoso*. = Мы провели чудесный день.
+fantástico / fantástica = фантастический | A vista é *fantástica*! = Вид потрясающий!
+incrível = невероятный | Que história *incrível*! = Какая невероятная история!
+agradável = приятный # о погоде, месте | Está uma noite *agradável*. = Приятный вечер.
+horrível = ужасный | O café de máquina é *horrível*. = Кофе из автомата ужасный.
+terrível = страшный; ужасающий | Foi um inverno *terrível*. = Это была страшная зима.
+estranho / estranha = странный | Ouvi um barulho *estranho*. = Я услышал странный шум.
+interessante = интересный | O museu é muito *interessante*. = Музей очень интересный.
+especial = особенный | Hoje é um dia *especial*. = Сегодня особенный день.
+útil = полезный | Este livro é muito *útil*. = Эта книга очень полезная.
+inútil = бесполезный | É *inútil* discutir com ele. = С ним бесполезно спорить.
+simples = простой | A receita é muito *simples*. = Рецепт очень простой.
+complicado / complicada = сложный | É um pouco *complicado* de explicar. = Это немного сложно объяснить.
+seguro / segura = безопасный; уверенный | Este bairro é *seguro*. = Этот район безопасный.
+perigoso / perigosa = опасный | É *perigoso* nadar aqui. = Здесь опасно плавать.
+normal = нормальный; обычный | É *normal* ter medo. = Бояться — это нормально.
+justo / justa = справедливый | Não é *justo*! = Это несправедливо!
+divinal = божественный (о еде) | Este pastel de nata está *divinal*. = Этот паштел-де-ната божественный.
+
+### Mais qualidades | Свойства | 🧩 | u30
+vazio / vazia = пустой | O frigorífico está *vazio*. = Холодильник пустой.
+rápido / rápida = быстрый | O comboio é mais *rápido* do que o autocarro. = Поезд быстрее автобуса.
+lento / lenta = медленный | A internet está muito *lenta*. = Интернет очень медленный.
+forte = сильный; крепкий | Gosto do café *forte*. = Я люблю крепкий кофе.
+fraco / fraca = слабый | A luz é muito *fraca* para ler. = Свет слишком слабый, чтобы читать.
+comum = общий; распространённый | É um erro muito *comum*. = Это очень распространённая ошибка.
+raro / rara = редкий | É *raro* nevar aqui. = Снег здесь редкость.
+verdadeiro / verdadeira = настоящий; верный | Um *verdadeiro* amigo ajuda. = Настоящий друг помогает.
+falso / falsa = фальшивый; ложный | A nota era *falsa*. = Купюра была фальшивой.
+real = реальный; королевский | É uma história *real*. = Это реальная история.
+público / pública = общественный; государственный | Os jardins são *públicos*. = Сады общественные.
+privado / privada = частный | É um hospital *privado*. = Это частная больница.
+gratuito / gratuita = бесплатный | A consulta é *gratuita*. = Приём бесплатный.
+principal = главный | A entrada *principal* está fechada. = Главный вход закрыт.
+inteiro / inteira = целый (не по частям) | Comeu o bolo *inteiro*! = Он съел целый торт!
+completo / completa = полный # без пропусков | O formulário não está *completo*. = Бланк заполнен не полностью.
+profundo / profunda = глубокий | O rio é *profundo* aqui. = Река здесь глубокая.
+enorme = огромный | Têm um cão *enorme*. = У них огромная собака.
+fino / fina = тонкий | Corta o presunto muito *fino*. = Нарежь окорок очень тонко.
+grosso / grossa = толстый # о предмете | O livro é muito *grosso*. = Книга очень толстая.
+tranquilo / tranquila = тихий; спокойный (о месте) | É uma praia *tranquila*. = Это тихий пляж.
+disponível = доступный; свободный (о человеке) | Está *disponível* na quinta? = Вы свободны в четверг?
+ocupado / ocupada = занятый | Hoje estou muito *ocupada*. = Сегодня я очень занята.
+
+### Coisas abstratas | Абстрактные слова | 🌀 | u34
+a coisa = вещь | Tenho uma *coisa* para ti. = У меня для тебя кое-что есть.
+a vez = раз; очередь (чья-то) | Agora é a tua *vez*. = Теперь твоя очередь.
+a situação = ситуация | A *situação* está a melhorar. = Ситуация улучшается.
+o caso = случай; дело (судебное) | Neste *caso*, espere por favor. = В этом случае подождите, пожалуйста.
+a causa = причина # отчего так вышло | Ainda não sabem a *causa* do incêndio. = Причину пожара ещё не знают.
+o motivo = повод; мотив | Qual é o *motivo* da visita? = Какова цель визита?
+a consequência = последствие | Tudo tem *consequências*. = У всего есть последствия.
+o efeito = эффект; воздействие | O comprimido não fez *efeito*. = Таблетка не подействовала.
+a forma = форма; способ | Há várias *formas* de pagar. = Есть несколько способов оплаты.
+a maneira = манера; образ действия | Não gosto da *maneira* como ele fala. = Мне не нравится, как он говорит.
+o tipo = тип; вид | Que *tipo* de casa procura? = Какое жильё вы ищете?
+a relação = отношения; связь (между) | Temos uma boa *relação*. = У нас хорошие отношения.
+o interesse = интерес | Ele mostrou *interesse* na casa. = Он проявил интерес к дому.
+a importância = важность; значение | Não tem *importância*. = Это неважно.
+a força = сила | Não tenho *força* para abrir isto. = У меня нет сил это открыть.
+o poder = власть; могущество | O dinheiro dá *poder*. = Деньги дают власть.
+a vantagem = преимущество | A *vantagem* é morar perto. = Преимущество в том, что живёшь рядом.
+a desvantagem = недостаток # противоположность плюса | Só vejo uma *desvantagem*: o preço. = Вижу только один недостаток: цену.
+a condição = условие | Aceito, com uma *condição*. = Я согласен, но с одним условием.
+o nível = уровень | O meu *nível* é A2. = Мой уровень A2.
+o limite = предел; лимит | Tudo tem um *limite*. = Всему есть предел.
+a realidade = реальность | A *realidade* é outra. = Реальность другая.
+a lista = список | Faz uma *lista* de compras. = Составь список покупок.
+o facto = факт | O *facto* é que ninguém sabia. = Факт в том, что никто не знал.
+
+### Mais fala do dia | Разговорные выражения | 💬 | u32
+com certeza = разумеется | *Com certeza*, já trago a conta. = Конечно, сейчас принесу счёт.
+de certeza = наверняка | Vens *de certeza*? = Ты точно придёшь?
+a propósito = кстати # нейтрально | *A propósito*, como está a tua mãe? = Кстати, как твоя мама?
+entretanto = тем временем | *Entretanto*, põe a mesa. = А ты пока накрой на стол.
+de resto = в остальном | *De resto*, está tudo bem. = В остальном всё хорошо.
+que tal? = как тебе?; как насчёт…? | *Que tal* um café? = Как насчёт кофе?
+tens razão = ты прав | *Tens razão*, vamos a pé. = Ты прав, пойдём пешком.
+não me apetece = мне не хочется | *Não me apetece* cozinhar hoje. = Сегодня мне не хочется готовить.
+estou farto / estou farta = мне надоело; с меня хватит | *Estou farto* desta chuva! = Мне надоел этот дождь!
+tens jeito = у тебя хорошо получается | *Tens jeito* para a música. = У тебя хорошо получается музыка.
+dá-me jeito = мне удобно | *Dá-me jeito* às seis. = Мне удобно в шесть.
+correr bem = пройти удачно | A entrevista *correu bem*. = Собеседование прошло удачно.
+as melhoras! = поправляйся! | Estás doente? *As melhoras!* = Болеешь? Поправляйся!
+boa sorte! = желаю удачи! | Tens exame hoje? *Boa sorte!* = У тебя сегодня экзамен? Удачи!
+boa viagem! = счастливого пути! | Adeus e *boa viagem!* = До свидания и счастливого пути!
+estar à espera de = ждать (кого-то) | *Estou à espera do* autocarro. = Я жду автобус.
+dar uma volta = прогуляться | Vamos *dar uma volta* pelo bairro? = Прогуляемся по району?
+fazer falta = быть нужным; не хватать (о ком-то) | Tu *fazes falta* aqui. = Тебя здесь не хватает.
+dar-se bem com = ладить с | *Dou-me bem com* os vizinhos. = Я лажу с соседями.
+ter pressa = торопиться | Desculpe, *tenho pressa*. = Извините, я тороплюсь.
+sem querer = нечаянно | Foi *sem querer*, desculpe! = Я нечаянно, извините!
+desenrascar-se = выкрутиться; справиться | Falo pouco, mas *desenrasco-me*. = Я говорю мало, но справляюсь.
+ora bem = ну что ж | *Ora bem*, por onde começamos? = Итак, с чего начнём?
+
+### As mais ouvidas | Часто слышно | 📻 | u29
+parecer = казаться; выглядеть | *Pareces* cansado. = Ты выглядишь усталым.
+existir = существовать | Este número já não *existe*. = Этого номера больше не существует.
+procurar = искать # вещь, человека | *Procuro* uma casa com varanda. = Я ищу квартиру с балконом.
+preparar = готовить; подготавливать | Estou a *preparar* o jantar. = Я готовлю ужин.
+interessar = интересовать | Isso não me *interessa*. = Меня это не интересует.
+colocar = помещать; размещать | *Coloque* o cartão aqui. = Приложите карту сюда.
+abandonar = бросать (оставлять); покидать | *Abandonaram* o cão na estrada. = Собаку бросили на дороге.
+acabar de = только что (сделать) | *Acabei de* chegar a casa. = Я только что пришёл домой.
+suficiente = достаточный | Temos tempo *suficiente*. = У нас достаточно времени.
+seguinte = следующий (по порядку) | No dia *seguinte* choveu. = На следующий день шёл дождь.
+querido / querida = дорогой (в обращении) | *Querida* Ana, como estás? = Дорогая Ана, как ты?
+vivo / viva = живой | O peixe ainda está *vivo*! = Рыба ещё живая!
+morto / morta = мёртвый | Estou *morto* de sono. = Я умираю как хочу спать.
+a morte = смерть | Ele não fala da *morte* do pai. = Он не говорит о смерти отца.
+o espaço = пространство; свободное место; космос | Não há *espaço* no carro. = В машине нет места.
+a ordem = порядок; приказ | Atendemos por *ordem* de chegada. = Обслуживаем в порядке очереди.
+o pedaço = кусок | Só quero um *pedaço* pequeno. = Я хочу только маленький кусочек.
+um bocadinho = чуточку; немножко | Espera *um bocadinho*. = Подожди чуточку.
+a companhia = общество (чьё-то) | Gosto da tua *companhia*. = Мне нравится твоё общество.
+o diretor / a diretora = директор | A *diretora* da escola é simpática. = Директор школы — приятная женщина.
+o aviso = объявление; предупреждение # на двери | Há um *aviso* na porta do elevador. = На двери лифта объявление.
+nem sequer = даже не # сильнее, чем nem | Ele *nem sequer* telefonou. = Он даже не позвонил.
+ultimamente = в последнее время | *Ultimamente* durmo mal. = В последнее время я плохо сплю.

@@ -1,0 +1,156 @@
+@@ Работа и учёба
+
+### No trabalho | Работа | 💼 | u33
+o trabalho = работа | Saio do *trabalho* às seis. = Я ухожу с работы в шесть.
+o trabalhador / a trabalhadora = работник; рабочий | Os *trabalhadores* querem mais folgas. = Работники хотят больше выходных.
+o patrão / a patroa = хозяин (работодатель); босс | O *patrão* paga sempre a horas. = Хозяин всегда платит вовремя.
+a fábrica = завод; фабрика | A *fábrica* fechou no ano passado. = Завод закрылся в прошлом году.
+o escritório = офис; кабинет | O *escritório* fica no Saldanha. = Офис находится на Салданье.
+o turno = смена | Esta semana faço o *turno* da noite. = На этой неделе у меня ночная смена.
+a folga = выходной | Amanhã estou de *folga*. = Завтра у меня выходной.
+o feriado = праздничный день; нерабочий день | Na sexta é *feriado*. = В пятницу праздничный день.
+as horas extra = сверхурочные | Fiz dez *horas extra* este mês. = В этом месяце я отработал десять сверхурочных часов.
+o aumento = прибавка; увеличение | Pedi um *aumento* ao chefe. = Я попросил у начальника прибавку.
+o subsídio = пособие; доплата | Recebo *subsídio* de refeição. = Я получаю доплату на питание.
+a reforma = пенсия; реформа | Faltam-lhe dois anos para a *reforma*. = Ему два года до пенсии.
+reformado / reformada = пенсионер; на пенсии | Os meus pais já estão *reformados*. = Мои родители уже на пенсии.
+despedir = уволить | A empresa *despediu* vinte pessoas. = Компания уволила двадцать человек.
+despedir-se = уволиться; попрощаться | Ela *despediu-se* e abriu um café. = Она уволилась и открыла кафе.
+o estágio = стажировка | Fiz um *estágio* de seis meses. = Я прошёл стажировку полгода.
+o estagiário / a estagiária = стажёр | O *estagiário* aprende depressa. = Стажёр быстро учится.
+o negócio = бизнес; сделка | O *negócio* corre bem. = Бизнес идёт хорошо.
+o sócio / a sócia = партнёр (по бизнесу); член клуба | Eu e o meu *sócio* temos duas lojas. = У нас с партнёром два магазина.
+o lucro = прибыль | No primeiro ano não houve *lucro*. = В первый год прибыли не было.
+o prejuízo = убыток; ущерб | A chuva causou muito *prejuízo*. = Дождь причинил большой ущерб.
+gerir = управлять (бизнесом) | Ela *gere* um hotel no Algarve. = Она управляет гостиницей в Алгарве.
+a responsabilidade = ответственность | É muita *responsabilidade* para uma pessoa. = Это большая ответственность для одного человека.
+
+### As ideias | Планы и решения | 💡 | u34
+a ideia = идея | Tive uma *ideia*! = У меня есть идея!
+o plano = план | Qual é o *plano* para hoje? = Какой план на сегодня?
+planear = планировать | *Planeámos* tudo com calma. = Мы всё спокойно спланировали.
+a solução = решение (проблемы) | Temos de encontrar uma *solução*. = Мы должны найти решение.
+decidir = решать; принимать решение | Ainda não *decidi*. = Я ещё не решил.
+a decisão = решение (выбор) | Foi uma *decisão* difícil. = Это было трудное решение.
+propor = предлагать (идею) | O que é que *propões*? = Что ты предлагаешь?
+a proposta = предложение # идея, условия | A vossa *proposta* é interessante. = Ваше предложение интересное.
+apresentar = представлять (кого-то, проект) | Deixa-me *apresentar* a minha colega. = Позволь представить мою коллегу.
+a apresentação = презентация | A *apresentação* demorou uma hora. = Презентация длилась час.
+organizar = организовать | Quem *organiza* o jantar de Natal? = Кто организует рождественский ужин?
+o resultado = результат | O *resultado* chega na sexta. = Результат придёт в пятницу.
+o sucesso = успех | O projeto foi um *sucesso*. = Проект был успешным.
+o erro = ошибка | Há um *erro* na fatura. = В счёте ошибка.
+corrigir = исправлять | Podes *corrigir* o meu texto? = Можешь исправить мой текст?
+verificar = проверять | *Verifique* os seus dados, por favor. = Проверьте свои данные, пожалуйста.
+aceitar = принимать (предложение, карту) | *Aceitam* cartão? = Карты принимаете?
+recusar = отказываться; отклонять | Ele *recusou* o convite. = Он отклонил приглашение.
+o risco = риск; царапина | É um *risco*, mas vale a pena. = Это риск, но он того стоит.
+avançar = продвигаться; идти вперёд | O projeto não *avança*. = Проект не продвигается.
+desenvolver = развивать; разрабатывать | *Desenvolvemos* aplicações para telemóvel. = Мы разрабатываем приложения для телефонов.
+o prémio = премия; приз | Ganhou um *prémio* na escola. = Он получил приз в школе.
+a meta = финиш; цель (рубеж) | A nossa *meta* é acabar em junho. = Наша цель — закончить в июне.
+a etapa = этап | Já passámos a primeira *etapa*. = Мы уже прошли первый этап.
+
+### O computador | Компьютер и телефон | 💻 | u35
+o computador = компьютер | O meu *computador* está muito lento. = Мой компьютер очень медленный.
+o portátil = ноутбук | Levo o *portátil* para o café. = Я беру ноутбук в кафе.
+o teclado = клавиатура | O *teclado* não tem a letra ã. = На клавиатуре нет буквы ã.
+a tecla = клавиша | Que *tecla* é esta? = Что это за клавиша?
+a palavra-passe = пароль # для входа | Esqueci-me da *palavra-passe*. = Я забыл пароль.
+a aplicação = приложение | Descarreguei a *aplicação* do banco. = Я скачал приложение банка.
+o site = сайт | O *site* das Finanças não abre. = Сайт налоговой не открывается.
+a rede = сеть | Aqui não há *rede*. = Здесь нет сети.
+descarregar = скачивать; разгружать | Podes *descarregar* o formulário no site. = Бланк можно скачать на сайте.
+carregar = заряжать; нажимать; грузить | Preciso de *carregar* o telemóvel. = Мне нужно зарядить телефон.
+o carregador = зарядное устройство | Emprestas-me o *carregador*? = Одолжишь мне зарядку?
+a bateria = аккумулятор; батарея | Estou sem *bateria*. = У меня сел телефон.
+clicar = кликнуть | *Clique* aqui para continuar. = Нажмите здесь, чтобы продолжить.
+apagar = удалять; гасить | *Apaguei* a mensagem sem querer. = Я случайно удалил сообщение.
+copiar = копировать; списывать | *Copia* o endereço para aqui. = Скопируй адрес сюда.
+imprimir = печатать (на принтере) | Preciso de *imprimir* o bilhete. = Мне нужно распечатать билет.
+a impressora = принтер | A *impressora* não tem papel. = В принтере нет бумаги.
+o e-mail = электронное письмо | Mando-te um *e-mail* amanhã. = Завтра я пришлю тебе письмо.
+o endereço = адрес (почтовый или в сети) | Qual é o seu *endereço* de e-mail? = Какой у вас адрес электронной почты?
+a pasta = папка; портфель | Guardei tudo na mesma *pasta*. = Я сохранил всё в одной папке.
+pesquisar = искать (информацию) | *Pesquisei* na internet e não encontrei nada. = Я поискал в интернете и ничего не нашёл.
+atualizar = обновлять (программу, данные) | Tens de *atualizar* o programa. = Тебе надо обновить программу.
+os auscultadores = наушники | Ouço música com *auscultadores*. = Я слушаю музыку в наушниках.
+a videochamada = видеозвонок | Fazemos uma *videochamada* ao domingo. = По воскресеньям мы созваниваемся по видео.
+
+### Na escola | Школа | 🎒 | u37
+o aluno / a aluna = ученик | A turma tem vinte *alunos*. = В классе двадцать учеников.
+a turma = класс; группа | Na minha *turma* há pessoas de dez países. = В моей группе люди из десяти стран.
+a disciplina = предмет (учебный); дисциплина | Qual é a tua *disciplina* preferida? = Какой твой любимый предмет?
+o livro = книга | Estou a ler um *livro* em português. = Я читаю книгу на португальском.
+o caderno = тетрадь | Escreve no *caderno*. = Пиши в тетради.
+a caneta = ручка (для письма) | Empresta-me uma *caneta*. = Одолжи мне ручку.
+o lápis = карандаш | Escrevam a *lápis*, por favor. = Пишите карандашом, пожалуйста.
+a borracha = ластик; резина | Tens uma *borracha*? = У тебя есть ластик?
+o papel = бумага; роль | Preciso de uma folha de *papel*. = Мне нужен лист бумаги.
+a folha = лист | No outono as *folhas* caem. = Осенью листья падают.
+a página = страница | Abram o livro na *página* dez. = Откройте книгу на странице десять.
+o quadro = доска; картина | O professor escreve no *quadro*. = Преподаватель пишет на доске.
+a matéria = материал (учебный); вещество | Há muita *matéria* para o teste. = К контрольной много материала.
+o teste = контрольная; тест | Amanhã temos *teste* de matemática. = Завтра у нас контрольная по математике.
+ensinar = учить (кого-то) | Ela *ensina* português a estrangeiros. = Она учит иностранцев португальскому.
+a creche = ясли | O bebé vai para a *creche* em setembro. = В сентябре малыш пойдёт в ясли.
+o jardim de infância = детский сад | O *jardim de infância* fica ao lado da escola. = Детский сад рядом со школой.
+o recreio = перемена (в школе); школьный двор | Os miúdos jogam à bola no *recreio*. = Ребята играют в мяч на перемене.
+a licenciatura = бакалавриат; высшее образование | Tenho uma *licenciatura* em Economia. = У меня высшее экономическое образование.
+o mestrado = магистратура | Vou fazer o *mestrado* em Coimbra. = Я буду учиться в магистратуре в Коимбре.
+o intervalo = перерыв | Fazemos um *intervalo* de dez minutos. = Сделаем перерыв десять минут.
+faltar = отсутствовать; недоставать | Ele *faltou* à aula de ontem. = Он пропустил вчерашнее занятие.
+atento / atenta = внимательный | Estejam *atentos*, isto é importante. = Будьте внимательны, это важно.
+a educação = воспитание; образование (система) | A *educação* é um direito de todos. = Образование — право каждого.
+
+### Palavras e textos | Язык и тексты | 📖 | u37
+a palavra = слово | O que significa esta *palavra*? = Что значит это слово?
+a frase = предложение # в тексте | Escreve uma *frase* com este verbo. = Напиши предложение с этим глаголом.
+o texto = текст | Leiam o *texto* em voz alta. = Прочитайте текст вслух.
+a letra = буква; слова песни; почерк | O alfabeto português tem vinte e seis *letras*. = В португальском алфавите двадцать шесть букв.
+o som = звук | Não consigo fazer este *som*. = У меня не получается этот звук.
+a voz = голос | Ela tem uma *voz* muito bonita. = У неё очень красивый голос.
+a pronúncia = произношение | A *pronúncia* é o mais difícil. = Произношение — самое трудное.
+o sotaque = акцент | Adoro o *sotaque* do Norte. = Обожаю северный акцент.
+a gramática = грамматика | Hoje não há *gramática*, só conversa. = Сегодня без грамматики, только разговор.
+o verbo = глагол | Este *verbo* é irregular. = Этот глагол неправильный.
+significar = значить | O que *significa* «desenrascar»? = Что значит «desenrascar»?
+traduzir = переводить (текст) | Podes *traduzir* isto para russo? = Можешь перевести это на русский?
+a tradução = перевод (текста) | A *tradução* tem de ser oficial. = Перевод должен быть официальным.
+o dicionário = словарь | Procura no *dicionário*. = Посмотри в словаре.
+o exemplo = пример | Dá-me um *exemplo*. = Приведи мне пример.
+a pergunta = вопрос (который задают) | Posso fazer uma *pergunta*? = Можно задать вопрос?
+soletrar = произносить по буквам | Pode *soletrar* o seu apelido? = Можете продиктовать фамилию по буквам?
+o título = заголовок; название | Já não me lembro do *título* do livro. = Я уже не помню название книги.
+o capítulo = глава | Li dois *capítulos* ontem à noite. = Вчера вечером я прочитал две главы.
+o autor / a autora = автор | Quem é o *autor* deste poema? = Кто автор этого стихотворения?
+o romance = роман | É um *romance* sobre Lisboa. = Это роман о Лиссабоне.
+o poema = стихотворение | Aprendi um *poema* de Pessoa. = Я выучил стихотворение Пессоа.
+decorar = учить наизусть; украшать | Não *decores*, tenta perceber. = Не заучивай, постарайся понять.
+compreender = понимать # полнее, глубже | *Compreendo* o que sentes. = Я понимаю, что ты чувствуешь.
+fluente = беглый; свободно говорящий | Quero ser *fluente* em português. = Я хочу свободно говорить по-португальски.
+
+### Números e medidas | Числа и меры | 📏 | u06
+o número = число; номер | Qual é o teu *número* de telemóvel? = Какой у тебя номер телефона?
+seis = шесть | O bilhete custa *seis* euros. = Билет стоит шесть евро.
+sete = семь | Acordo às *sete*. = Я просыпаюсь в семь.
+oito = восемь | O autocarro *oito* vai para o centro. = Восьмой автобус идёт в центр.
+nove = девять | A loja abre às *nove*. = Магазин открывается в девять.
+trinta = тридцать | O mês tem *trinta* dias. = В месяце тридцать дней.
+quarenta = сорок | Ela tem *quarenta* anos. = Ей сорок лет.
+cinquenta = пятьдесят | São *cinquenta* cêntimos. = С вас пятьдесят центов.
+duzentos / duzentas = двести | O hotel tem *duzentos* quartos. = В отеле двести номеров.
+quinhentos / quinhentas = пятьсот | A renda é de *quinhentos* euros. = Аренда пятьсот евро.
+mil = тысяча | Há *mil* razões para ficar. = Есть тысяча причин остаться.
+o milhão = миллион | Portugal tem dez *milhões* de habitantes. = В Португалии десять миллионов жителей.
+meio / meia = половина; пол- | Queria *meio* quilo de queijo. = Мне полкило сыра.
+a metade = половина (часть целого) | Comi só *metade* do bolo. = Я съел только половину пирога.
+o dobro = вдвое больше | Agora custa o *dobro*. = Теперь это стоит вдвое дороже.
+a dúzia = дюжина | Queria uma *dúzia* de ovos. = Мне дюжину яиц.
+contar = считать (числа); рассказывать | Sabes *contar* até vinte? = Ты умеешь считать до двадцати?
+a altura = высота; рост (человека); пора | A torre tem cem metros de *altura*. = Высота башни сто метров.
+o comprimento = длина | Qual é o *comprimento* da mesa? = Какая длина у стола?
+a largura = ширина | A porta tem oitenta centímetros de *largura*. = Ширина двери восемьдесят сантиметров.
+o quilómetro = километр | A praia fica a dois *quilómetros*. = До пляжа два километра.
+o litro = литр | Bebo dois *litros* de água por dia. = Я пью два литра воды в день.
+a quantidade = количество | Usa a mesma *quantidade* de leite. = Возьми столько же молока.

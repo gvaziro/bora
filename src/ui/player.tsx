@@ -1,19 +1,20 @@
 import { Fragment } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { fx, preload, stopAudio } from '../lib/audio';
-import { lessonCards, lessonId, makeLesson, makeReview, makeRole, makeSpeaking, makeStageTest, makeStory, shuffle, speedItems, storyId } from '../lib/lesson';
+import { lessonCards, lessonId, makeLesson, makePack, makeReview, makeRole, makeSpeaking, makeStageTest, makeStory, makeTalk, partId, partWords, shuffle, speedItems, storyId } from '../lib/lesson';
 import { makeVerbs } from '../lib/verbs';
 import { explain, marks } from '../lib/explain';
 import { known, rate } from '../lib/srs';
 import { course, stageOf, unitById, unitIndex, units, wordById } from '../lib/course';
 import { normalize } from '../lib/text';
-import { addDay, changeHearts, getProgress, hearts, nextLesson, streak, takeFresh, unitDone, update, useStore } from '../lib/store';
+import { addDay, changeHearts, getProgress, hearts, nextLesson, nextPart, storyRead, streak, takeFresh, unitDone, update, useStore } from '../lib/store';
 import { canRecognize, canRecord } from '../lib/speech';
-import type { Card, Exercise, LessonKind, Stage, Story, Tense, Unit } from '../lib/types';
+import type { Card, Exercise, LessonKind, Pack, Stage, Story, Talk, Tense, Unit } from '../lib/types';
 import { Galo, Heart, Icon, Tile } from './art';
 import { days, Dialog, plural, Say, TipBody, wordsN } from './common';
 import * as X from './exercises';
 import { Role } from './role';
+import { TalkView } from './talk';
 import { TenseForms, VerbTable } from './verbs';
 
 export type Session =
@@ -24,6 +25,8 @@ export type Session =
   | { mode: 'verbs'; tenses: Tense[] }
   | { mode: 'story'; story: Story }
   | { mode: 'role'; unit: Unit; who: string }
+  | { mode: 'pack'; pack: Pack; part: number }
+  | { mode: 'talk'; talk: Talk }
   | { mode: 'test'; stage: Stage };
 
 const TEST_ERRORS = 4;
@@ -34,13 +37,15 @@ function make(s: Session): Exercise[] {
   if (s.mode === 'lesson') list = makeLesson(s.unit, s.kind);
   if (s.mode === 'review') list = makeReview(s.ids, p);
   if (s.mode === 'test') list = makeStageTest(s.stage);
+  if (s.mode === 'pack') list = makePack(s.pack, s.part);
+  if (s.mode === 'talk') return makeTalk(s.talk);
   if (s.mode === 'verbs') return makeVerbs(p, s.tenses);
   if (s.mode === 'story') return makeStory(s.story);
   if (s.mode === 'role') return makeRole(s.unit, s.who);
   if (s.mode === 'speaking') return makeSpeaking(p);
   if (s.mode === 'speed') {
     const pool = Object.keys(p.cards).flatMap((id) => wordById.get(id) ?? []);
-    return [{ key: 'speed', t: 'speed', items: speedItems(pool.length >= 8 ? pool : units[0].words.map((word) => ({ word, unit: units[0] }))) }];
+    return [{ key: 'speed', t: 'speed', items: speedItems(pool.length >= 8 ? pool : units[0].words.map((word) => ({ word, place: units[0] }))) }];
   }
   return p.settings.speak && (canRecognize() || canRecord()) ? list : list.filter((e) => e.t !== 'speak');
 }
@@ -49,7 +54,7 @@ function make(s: Session): Exercise[] {
 function soundsOf(e: Exercise): string[] {
   switch (e.t) {
     case 'choice': case 'build': case 'gap': return [e.say];
-    case 'intro': return [e.word.pt[0]];
+    case 'intro': return [e.word.pt[0], ...(e.word.ex ? [e.word.ex.pt] : [])];
     case 'speak': return [e.pt];
     case 'type': case 'dictation': return [e.answers[0]];
     default: return [];
@@ -68,7 +73,7 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
   const [end, setEnd] = useState<End | null>(null);
   const [rule, setRule] = useState<string | null>(null);
   const scroll = useRef<HTMLDivElement>(null);
-  const stat = useRef({ right: 0, total: 0, misses: {} as Record<string, number>, seen: new Set<string>(), ms: 0, mark: Date.now(), spoken: 0, speed: 0 });
+  const stat = useRef({ right: 0, total: 0, misses: {} as Record<string, number>, seen: new Set<string>(), known: new Set<string>(), ms: 0, mark: Date.now(), spoken: 0, speed: 0 });
   const ex = queue[at];
   const test = session.mode === 'test';
   const useHearts = session.mode === 'lesson' && p.settings.hearts;
@@ -104,14 +109,16 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
     const s = stat.current, now = Date.now(), pr = getProgress();
     const acc = s.total ? s.right / s.total : 1;
     const perfect = s.total > 4 && s.right === s.total;
-    const isLesson = session.mode === 'lesson', isReview = session.mode === 'review';
+    const isPart = session.mode === 'pack', isLesson = session.mode === 'lesson' || isPart, isReview = session.mode === 'review';
 
-    const intro = isLesson ? lessonCards(session.unit, session.kind) : [];
+    const intro = session.mode === 'lesson' ? lessonCards(session.unit, session.kind) : isPart ? partWords(session.pack, session.part).map((w) => w.id) : [];
     const cards: Record<string, Card> = { ...pr.cards };
-    let fresh = 0;
+    let fresh = 0, checks = 0;
     for (const id of new Set([...intro, ...s.seen])) {
       const c = cards[id], miss = s.misses[id] ?? 0;
       if (!c && !intro.includes(id) && session.mode !== 'verbs') continue;
+      // «Уже знаю»: в урок слово не попало, но через несколько дней проверим.
+      if (s.known.has(id)) { if (!c) cards[id] = known(checks++, now); continue; }
       if (!c) fresh++;
       // Верный ответ раньше срока расписание не меняет: иначе зубрёжка раздувает интервалы.
       if (c && !miss && c.due > now) continue;
@@ -122,15 +129,15 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
         : session.mode === 'speed' ? Math.ceil(s.speed / 2)
           : session.mode === 'verbs' ? Math.max(3, s.right)
             : session.mode === 'story' ? 10 + s.right * 2
-              : session.mode === 'role' ? 5 + s.spoken : s.spoken;
+              : session.mode === 'talk' ? 15
+                : session.mode === 'role' ? 5 + s.spoken : s.spoken;
     // История, роль и глаголы тоже занятие: день засчитывается в серию.
-    const other = session.mode === 'story' ? { lessons: 1 } : session.mode === 'verbs' || session.mode === 'role' ? { reviews: s.total || 3 } : {};
+    const other = session.mode === 'story' ? { lessons: 1 } : session.mode === 'verbs' || session.mode === 'role' || session.mode === 'talk' ? { reviews: s.total || 3 } : {};
 
-    if (isLesson) {
-      const id = lessonId(session.unit, session.kind), old = pr.lessons[id];
-      update({ cards, lessons: { ...pr.lessons, [id]: { n: (old?.n ?? 0) + 1, best: Math.max(old?.best ?? 0, Math.round(acc * 100)), t: old?.t ?? now } } });
-    } else if (session.mode === 'story') {
-      const id = storyId(session.story), old = pr.lessons[id];
+    const id = session.mode === 'lesson' ? lessonId(session.unit, session.kind) : session.mode === 'pack' ? partId(session.pack, session.part)
+      : session.mode === 'story' ? storyId(session.story) : session.mode === 'talk' ? session.talk.id : null;
+    if (id) {
+      const old = pr.lessons[id];
       update({ cards, lessons: { ...pr.lessons, [id]: { n: (old?.n ?? 0) + 1, best: Math.max(old?.best ?? 0, Math.round(acc * 100)), t: old?.t ?? now } } });
     } else update({ cards });
     const healed = isReview && hearts().n < 5;
@@ -171,11 +178,15 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
     if (fb) return;
     const s = stat.current;
     // Если отложить телефон, простой не засчитается как занятие.
-    const cap = ex.t === 'read' ? 600000 : ex.t === 'role' ? 300000 : ex.t === 'story' || ex.t === 'tip' ? 180000 : ex.t === 'speed' ? 65000 : 45000;
+    const cap = ex.t === 'read' || ex.t === 'talk' ? 900000 : ex.t === 'role' ? 300000 : ex.t === 'story' || ex.t === 'tip' ? 180000 : ex.t === 'speed' ? 65000 : 45000;
     s.ms += Math.min(cap, Date.now() - s.mark);
     if (r.score !== undefined) s.speed = r.score;
     if (ex.t === 'speak' && !r.silent) s.spoken++;
     s.spoken += r.spoken ?? 0;
+    if (r.known && ex.t === 'intro') {
+      s.known.add(ex.word.id);
+      setQueue(queue.filter((e, i) => i <= at || e.card !== ex.word.id));
+    }
     if (r.silent) return next();
     if (ex.t !== 'speak') {
       if (!ex.again) { s.total++; if (r.ok) s.right++; }
@@ -228,6 +239,7 @@ export function SessionView({ session, onExit, onNext }: { session: Session; onE
       case 'story': return <X.Story ex={ex} {...c} />;
       case 'read': return <X.Read ex={ex} {...c} />;
       case 'role': return <Role ex={ex} {...c} />;
+      case 'talk': return <TalkView ex={ex} {...c} />;
       case 'quiz': return <X.Quiz ex={ex} {...c} />;
       case 'reply': return <X.Reply ex={ex} {...c} />;
       case 'speed': return <X.Speed ex={ex} {...c} />;
@@ -280,9 +292,12 @@ function EndView({ session, end, onExit, onNext }: { session: Session; end: End;
   const unit = session.mode === 'lesson' ? session.unit : null;
   const whole = unit && session.mode === 'lesson' && session.kind === 'final' && unitDone(p, unit);
   const title = whole ? `Тема «${unit.ru}» собрана` : end.passed ? 'Этап засчитан!' : failed ? 'Пока рано'
-    : session.mode === 'story' ? 'Глава прочитана' : session.mode === 'role' ? 'Роль сыграна'
+    : session.mode === 'story' ? (session.story.packs ? 'Рассказ прочитан' : 'Глава прочитана') : session.mode === 'talk' ? 'Три круга позади'
+    : session.mode === 'pack' ? (nextPart(p, session.pack) === undefined ? `Набор «${session.pack.ru}» пройден` : `Часть ${session.part + 1} пройдена`) : session.mode === 'role' ? 'Роль сыграна'
     : session.mode === 'review' ? 'Повторение готово' : session.mode !== 'lesson' ? 'Готово' : acc === 100 ? 'Без ошибок!' : 'Урок пройден';
-  const onward = !failed && nx && session.mode !== 'test';
+  const part = session.mode === 'pack' ? nextPart(p, session.pack) : undefined;
+  const tale = session.mode === 'pack' && part === undefined ? course.stories.find((x) => x.packs?.includes(session.pack.id) && !storyRead(p, x)) : undefined;
+  const onward = !failed && nx && session.mode !== 'test' && session.mode !== 'pack';
   return <div class="session end"><div class="scroll"><div class="body center">
     {whole ? <div class="panel end-panel">{[0, 1, 2, 3, 4, 5].map((i) => <div key={i} class="tile done" style={{ animationDelay: `${i * 90}ms` }}><Tile stage={course.stages.indexOf(stageOf(unit))} n={unitIndex.get(unit.id)!} /></div>)}</div> : <Galo mood={failed ? 'sad' : 'happy'} size={140} />}
     <h1>{title}</h1>
@@ -300,6 +315,8 @@ function EndView({ session, end, onExit, onNext }: { session: Session; end: End;
   </div></div>
     <div class="foot col">
       {onward && <button type="button" class="btn primary wide" data-enter onClick={() => onNext({ mode: 'lesson', ...nx })}>Следующий урок</button>}
-      <button type="button" class={`btn wide ${onward ? 'ghost' : 'primary'}`} onClick={onExit}>На главную</button>
+      {session.mode === 'pack' && part !== undefined && <button type="button" class="btn primary wide" data-enter onClick={() => onNext({ ...session, part })}>Следующая часть</button>}
+      {tale && <button type="button" class="btn primary wide" data-enter onClick={() => onNext({ mode: 'story', story: tale })}>Прочитать рассказ с этими словами</button>}
+      <button type="button" class={`btn wide ${onward || part !== undefined || tale ? 'ghost' : 'primary'}`} onClick={onExit}>{session.mode === 'lesson' || session.mode === 'test' ? 'На главную' : 'Закончить'}</button>
     </div></div>;
 }

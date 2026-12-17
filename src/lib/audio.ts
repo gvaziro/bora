@@ -1,6 +1,6 @@
 import { audioKey } from '../../shared/hash.js';
 import { units } from './course';
-import { allAudioOf, soundAudio, storyAudio } from './lesson';
+import { allAudioOf, packAudio, soundAudio, storyAudio, talkAudio } from './lesson';
 import { verbAudio } from './verbs';
 
 const url = (text: string) => `/a/${audioKey(text)}.mp3`;
@@ -14,7 +14,7 @@ let finish: (() => void) | null = null;
 
 // Записи есть для всего курса, но не для слов, которые ученик добавил сам.
 let all: Set<string> | null = null;
-const recorded = () => (all ??= new Set([...units.flatMap(allAudioOf), ...soundAudio(), ...storyAudio(), ...verbAudio()].map((t) => t.trim())));
+const recorded = () => (all ??= new Set([...units.flatMap(allAudioOf), ...soundAudio(), ...storyAudio(), ...verbAudio(), ...packAudio(), ...talkAudio()].map((t) => t.trim())));
 export const canSay = (text: string) => !!text && (recorded().has(text.trim()) || !!deviceVoice());
 
 const blobs = new Map<string, Promise<string>>();
@@ -130,7 +130,7 @@ export async function downloadAudio(onProgress: (have: number, all: number) => v
   let have = all.length - todo.length;
   onProgress(have, all.length);
   const worker = async () => {
-    for (let u = todo.pop(); u && !signal.aborted; u = todo.pop()) {
+    for (let u = todo.shift(); u && !signal.aborted; u = todo.shift()) {
       const r = await fetch(u, { signal });
       if (!r.ok) throw new Error('Не удалось скачать звук');
       await c.put(u, r);

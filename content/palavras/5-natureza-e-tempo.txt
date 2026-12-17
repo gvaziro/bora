@@ -1,0 +1,158 @@
+@@ Время и природа
+
+### O tempo passa | Время | ⏳ | u17
+o dia = день | Que *dia* é hoje? = Какой сегодня день?
+o mês = месяц | Pago a renda no início do *mês*. = Я плачу за квартиру в начале месяца.
+o século = век | A casa é do *século* passado. = Дом прошлого века.
+o segundo = секунда | Espera um *segundo*. = Подожди секунду.
+o momento = момент | Um *momento*, por favor. = Один момент, пожалуйста.
+a madrugada = время до рассвета; раннее утро | Cheguei às três da *madrugada*. = Я приехал в три часа ночи.
+a meia-noite = полночь | O bar fecha à *meia-noite*. = Бар закрывается в полночь.
+o meio-dia = полдень | Encontramo-nos ao *meio-dia*. = Встретимся в полдень.
+a data = дата | Qual é a *data* de hoje? = Какое сегодня число?
+o início = начало | Gostei do *início* do livro. = Мне понравилось начало книги.
+o fim = конец | Estamos quase no *fim*. = Мы почти в конце.
+o futuro = будущее | Ninguém conhece o *futuro*. = Никто не знает будущего.
+o passado = прошлое | Não penso muito no *passado*. = Я мало думаю о прошлом.
+cedo = рано | Amanhã acordo *cedo*. = Завтра я встаю рано.
+tarde = поздно | Desculpa, cheguei *tarde*. = Извини, я пришёл поздно.
+durante = в течение; во время | Não fales *durante* o filme. = Не разговаривай во время фильма.
+desde = с (какого-то времени) | Moro aqui *desde* janeiro. = Я живу здесь с января.
+até = до (какого-то момента); даже | Trabalho *até* às cinco. = Я работаю до пяти.
+há pouco = недавно; только что | Ele saiu *há pouco*. = Он только что вышел.
+daqui a = через (какое-то время) | Volto *daqui a* dez minutos. = Я вернусь через десять минут.
+em breve = скоро | Vemo-nos *em breve*! = Скоро увидимся!
+logo = попозже; сразу же | Falamos *logo*. = Поговорим потом.
+raramente = редко | *Raramente* como carne. = Я редко ем мясо.
+de vez em quando = время от времени | *De vez em quando* vou ao teatro. = Время от времени я хожу в театр.
+
+### Meses e festas | Месяцы и праздники | 🎄 | u08
+janeiro = январь | Em *janeiro* está frio. = В январе холодно.
+fevereiro = февраль | *Fevereiro* tem vinte e oito dias. = В феврале двадцать восемь дней.
+março = март | O meu curso começa em *março*. = Мой курс начинается в марте.
+abril = апрель | O 25 de *Abril* é feriado. = Двадцать пятое апреля — праздничный день.
+maio = май | Em *maio* já vou à praia. = В мае я уже хожу на пляж.
+junho = июнь | As festas de Lisboa são em *junho*. = Праздники Лиссабона в июне.
+julho = июль | Em *julho* está muito calor. = В июле очень жарко.
+agosto = август | Em *agosto* a cidade fica vazia. = В августе город пустеет.
+setembro = сентябрь | As aulas começam em *setembro*. = Занятия начинаются в сентябре.
+outubro = октябрь | Faço anos em *outubro*. = Мой день рождения в октябре.
+novembro = ноябрь | Em *novembro* chove muito. = В ноябре часто идёт дождь.
+dezembro = декабрь | As lojas estão cheias em *dezembro*. = В декабре магазины полны.
+a primavera = весна | A *primavera* aqui começa cedo. = Весна здесь начинается рано.
+o outono = осень | Gosto das cores do *outono*. = Мне нравятся краски осени.
+o Natal = Рождество | Passamos o *Natal* em família. = Рождество мы проводим в кругу семьи.
+a Páscoa = Пасха | Na *Páscoa* vamos ao Norte. = На Пасху мы едем на север.
+o Carnaval = карнавал | O *Carnaval* é em fevereiro ou em março. = Карнавал бывает в феврале или в марте.
+a passagem de ano = встреча Нового года | Onde estiveste na *passagem de ano*? = Где ты встречал Новый год?
+os Santos Populares = июньские народные гулянья | Nos *Santos Populares* há sardinhas e música. = На июньских гуляньях едят сардины и играет музыка.
+fazer anos = праздновать день рождения | Quando é que *fazes anos*? = Когда у тебя день рождения?
+celebrar = праздновать | Vamos *celebrar* o teu novo emprego! = Давай отпразднуем твою новую работу!
+o convite = приглашение | Obrigado pelo *convite*! = Спасибо за приглашение!
+o convidado / a convidada = гость | Os *convidados* chegam às oito. = Гости придут в восемь.
+a tradição = традиция | É uma *tradição* da minha família. = Это традиция моей семьи.
+
+### O clima | Погода | ⛈️ | u14
+o clima = климат | O *clima* do Algarve é ótimo. = В Алгарве отличный климат.
+o céu = небо | O *céu* está muito azul. = Небо очень синее.
+a nuvem = облако | Não há uma única *nuvem*. = Ни облачка.
+nublado / nublada = облачный; пасмурный | Hoje está *nublado*. = Сегодня пасмурно.
+o nevoeiro = туман | Com este *nevoeiro* não se vê a ponte. = В таком тумане не видно моста.
+a tempestade = буря | A *tempestade* partiu três árvores. = Буря сломала три дерева.
+a trovoada = гроза | O cão tem medo da *trovoada*. = Собака боится грозы.
+a neve = снег | Na Serra da Estrela há *neve*. = В горах Серра-да-Эштрела лежит снег.
+nevar = идти (о снеге) | Em Lisboa quase nunca *neva*. = В Лиссабоне почти никогда не идёт снег.
+a temperatura = температура # воздуха, воды | A *temperatura* vai subir. = Температура повысится.
+o grau = градус | Estão trinta e cinco *graus*. = Сейчас тридцать пять градусов.
+quente = горячий; тёплый | A água está *quente*? = Вода тёплая?
+frio / fria = холодный | O mar aqui é sempre *frio*. = Море здесь всегда холодное.
+gelado / gelada = ледяной | Tenho as mãos *geladas*. = У меня ледяные руки.
+seco / seca = сухой | O verão foi muito *seco*. = Лето было очень сухим.
+húmido / húmida = влажный; сырой (о воздухе, доме) | O quarto é *húmido* no inverno. = Зимой в комнате сыро.
+molhado / molhada = мокрый | Cheguei a casa todo *molhado*. = Я пришёл домой весь мокрый.
+a sombra = тень | Vamos para a *sombra*. = Пойдём в тень.
+o guarda-chuva = зонт | Leva o *guarda-chuva*, vai chover. = Возьми зонт, будет дождь.
+a onda de calor = волна жары | Vem aí uma *onda de calor*. = Надвигается волна жары.
+a previsão = прогноз | A *previsão* é de chuva. = Прогноз обещает дождь.
+o arco-íris = радуга | Olha, um *arco-íris*! = Смотри, радуга!
+o raio = молния; луч | Caiu um *raio* numa árvore. = Молния попала в дерево.
+soprar = дуть | O vento *sopra* do norte. = Ветер дует с севера.
+
+### A natureza | Природа | 🌳 | u25
+a natureza = природа | Preciso de *natureza* e silêncio. = Мне нужны природа и тишина.
+a árvore = дерево | Sentámo-nos debaixo de uma *árvore*. = Мы сели под деревом.
+a flor = цветок | Comprei *flores* para a minha mãe. = Я купил цветы маме.
+a planta = растение; план (квартиры) | Esta *planta* precisa de mais luz. = Этому растению нужно больше света.
+a erva = трава | A *erva* está alta no quintal. = Во дворе высокая трава.
+a relva = газон | É proibido pisar a *relva*. = По газону ходить запрещено.
+o quintal = двор; огород | Temos um limoeiro no *quintal*. = У нас во дворе растёт лимонное дерево.
+a floresta = лес | A *floresta* ardeu no verão passado. = Лес сгорел прошлым летом.
+o rio = река | O *rio* Tejo passa por Lisboa. = Река Тежу протекает через Лиссабон.
+o lago = озеро; пруд | Há patos no *lago*. = В пруду утки.
+a montanha = гора | Preferes praia ou *montanha*? = Что ты больше любишь, пляж или горы?
+a serra = горный хребет; горы | No inverno vamos à *serra* ver a neve. = Зимой мы ездим в горы посмотреть на снег.
+a costa = побережье | A *costa* alentejana é linda. = Побережье Алентежу прекрасно.
+a areia = песок | Tenho *areia* nos sapatos. = У меня песок в ботинках.
+a onda = волна | As *ondas* estão altas hoje. = Сегодня высокие волны.
+a maré = прилив и отлив | A *maré* está a subir. = Начинается прилив.
+a pedra = камень | A casa é de *pedra*. = Дом из камня.
+a terra = земля | A *terra* aqui é muito boa para vinho. = Земля здесь очень хороша для вина.
+o caminho = дорога (путь) | Enganámo-nos no *caminho*. = Мы сбились с дороги.
+a lua = луна | A *lua* está cheia. = Сейчас полнолуние.
+a estrela = звезда | Na aldeia veem-se muitas *estrelas*. = В деревне видно много звёзд.
+plantar = сажать (растения) | *Plantei* tomates na varanda. = Я посадил помидоры на балконе.
+regar = поливать | Não te esqueças de *regar* as plantas. = Не забудь полить цветы.
+o fogo = огонь | Os bombeiros apagaram o *fogo*. = Пожарные потушили огонь.
+
+### Os animais | Животные | 🐾 | u25
+o animal = животное | Aceitam *animais* no apartamento? = В квартиру пускают с животными?
+o cavalo = лошадь | A minha filha quer andar a *cavalo*. = Моя дочь хочет покататься на лошади.
+a vaca = корова | Nos Açores há mais *vacas* do que pessoas. = На Азорских островах коров больше, чем людей.
+a ovelha = овца | O queijo da Serra é de leite de *ovelha*. = Сыр «Серра-да-Эштрела» делают из овечьего молока.
+a cabra = коза | A *cabra* comeu as flores todas. = Коза съела все цветы.
+o porco = свинья | O *porco* está na lama. = Свинья в грязи.
+a galinha = курица # живая | As *galinhas* da avó põem muitos ovos. = Бабушкины куры несут много яиц.
+o galo = петух | O *galo* canta às cinco da manhã. = Петух поёт в пять утра.
+o coelho = кролик | O *coelho* fugiu da gaiola. = Кролик сбежал из клетки.
+o pássaro = птица | Os *pássaros* cantam de manhã. = Утром поют птицы.
+a gaivota = чайка | Uma *gaivota* roubou-me a sandes. = Чайка украла у меня бутерброд.
+o pombo = голубь | Não dê comida aos *pombos*. = Не кормите голубей.
+o burro = осёл | O *burro* não quer andar. = Осёл не хочет идти.
+o lobo = волк | Ainda há *lobos* no norte. = На севере ещё есть волки.
+a raposa = лиса | Vi uma *raposa* na estrada. = Я видел на дороге лису.
+o golfinho = дельфин | Vimos *golfinhos* em Setúbal. = В Сетубале мы видели дельфинов.
+a abelha = пчела | Fui picado por uma *abelha*. = Меня ужалила пчела.
+a mosca = муха | Há uma *mosca* na sopa! = В супе муха!
+o mosquito = комар | Os *mosquitos* não me deixaram dormir. = Комары не дали мне спать.
+a barata = таракан | Vi uma *barata* na cozinha. = Я видел на кухне таракана.
+a formiga = муравей | As *formigas* encontraram o açúcar. = Муравьи нашли сахар.
+a aranha = паук | Ele tem medo de *aranhas*. = Он боится пауков.
+a borboleta = бабочка | Uma *borboleta* branca entrou pela janela. = В окно залетела белая бабочка.
+morder = кусать | O cão não *morde*. = Собака не кусается.
+ladrar = лаять | O cão do vizinho *ladra* toda a noite. = Соседская собака лает всю ночь.
+
+### O ambiente | Экология | ♻️ | u28
+o ambiente = окружающая среда; атмосфера | Temos de proteger o *ambiente*. = Мы должны беречь окружающую среду.
+a poluição = загрязнение | A *poluição* do rio diminuiu. = Загрязнение реки уменьшилось.
+proteger = защищать; беречь | O chapéu *protege* a cabeça do sol. = Шляпа защищает голову от солнца.
+a energia = энергия | Hoje não tenho *energia* para nada. = Сегодня у меня ни на что нет сил.
+a eletricidade = электричество # не «свет» | A *eletricidade* está cada vez mais cara. = Электричество всё дороже.
+o gás = газ | Não te esqueças de desligar o *gás*. = Не забудь выключить газ.
+o petróleo = нефть | O preço do *petróleo* subiu. = Цена на нефть выросла.
+o plástico = пластик | Não uso sacos de *plástico*. = Я не пользуюсь пластиковыми пакетами.
+o vidro = стекло | A mesa é de *vidro*. = Стол стеклянный.
+o metal = металл | Este *metal* é muito leve. = Этот металл очень лёгкий.
+a madeira = дерево (материал) | O chão é de *madeira*. = Пол деревянный.
+o ecoponto = контейнеры для раздельного мусора | O *ecoponto* fica na esquina. = Контейнеры для раздельного мусора на углу.
+a reciclagem = переработка (отходов) | O papel vai para a *reciclagem*. = Бумага идёт в переработку.
+desperdiçar = тратить впустую | Não *desperdices* água. = Не трать воду впустую.
+o incêndio = пожар | No verão há muitos *incêndios*. = Летом много пожаров.
+a seca = засуха | Este ano a *seca* foi terrível. = В этом году была ужасная засуха.
+a inundação = наводнение | A chuva causou *inundações*. = Дождь вызвал наводнения.
+destruir = разрушать; уничтожать | O fogo *destruiu* duas casas. = Огонь уничтожил два дома.
+salvar = спасать | Os bombeiros *salvaram* o gato. = Пожарные спасли кота.
+o planeta = планета | Só temos um *planeta*. = У нас только одна планета.
+o mundo = мир (весь свет) | Quero dar a volta ao *mundo*. = Я хочу объехать весь мир.
+o oceano = океан | Daqui vê-se o *oceano*. = Отсюда виден океан.
+o painel solar = солнечная панель | Pusemos *painéis solares* no telhado. = Мы поставили на крыше солнечные панели.
+o telhado = крыша | O gato subiu ao *telhado*. = Кот залез на крышу.

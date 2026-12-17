@@ -96,8 +96,8 @@ test('разбор по словам отмечает только неверн�
 test('верные упражнения никогда не получают объяснение', () => { for (const u of units) for (const p of u.phrases) for (const a of p.pt) expect(explain(a, a), a).toBeNull(); });
 
 test('истории: слова, вопросы, записи', () => {
-  expect(course.stories.length).toBe(10);
-  const order = course.stories.map((s) => s.after); expect([...order].sort()).toEqual(order);
+  const chapters = course.stories.filter((s) => !s.packs), tales = course.stories.filter((s) => s.packs); expect(chapters.length).toBe(10);
+  for (const list of [chapters, tales]) { const order = list.map((s) => s.after); expect([...order].sort()).toEqual(order); }
   for (const s of course.stories) {
     expect(s.lines.length).toBeGreaterThan(10); expect(s.quiz.length).toBe(3);
     const ex = makeStory(s); expect(ex.length).toBe(4);
@@ -122,4 +122,4 @@ test('свои слова: слияние, удаление, повторени�
 test('глагольные карточки попадают в повторение, чужие не ломают его', () => {
   const p = passed(); expect(makeReview(['v:fazer:perf'], p).length).toBe(1); expect(makeReview(['v:нет:perf', 'v:fazer:zzz', 'm:нет'], p)).toEqual([]);
 });
-test('исходник истории без пропусков', () => { expect(readFileSync('content/historias.txt', 'utf8')).not.toMatch(/»,\s+[а-яё]/); });
+test('исходник историй без пропусков', () => { for (const f of ['historias', 'contos']) expect(readFileSync(`content/${f}.txt`, 'utf8')).not.toMatch(/»,\s+[а-яё]/); });

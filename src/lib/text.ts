@@ -22,6 +22,7 @@ for (const st of course.stages) for (const u of st.units) {
   ];
   for (const t of all) for (const w of normalize(t).split(' ')) lexicon.add(stripAccents(w));
 }
+for (const k of course.packs) for (const x of k.words) for (const t of [...x.pt, x.ex!.pt]) for (const w of normalize(t).split(' ')) lexicon.add(stripAccents(w));
 
 export function distance(a: string, b: string): number {
   if (Math.abs(a.length - b.length) > 2) return 9;

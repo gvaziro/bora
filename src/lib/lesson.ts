@@ -1,6 +1,6 @@
-import { course, unitById, unitIndex, units, wordById } from './course';
+import { course, isPack, packs, type Place, unitById, unitIndex, units, wordById } from './course';
 import { normalize, stripAccents, tokens } from './text';
-import type { Card, Drill, Exercise, LessonKind, Own, Phrase, Progress, Stage, Story, Tense, Unit, Word } from './types';
+import type { Card, Drill, Exercise, LessonKind, Own, Pack, Phrase, Progress, Stage, Story, Talk, Tense, Unit, Word } from './types';
 import { tenseById, verbByInf, verbTask } from './verbs';
 
 export const KINDS: { kind: LessonKind; title: string; about: string }[] = [
@@ -28,10 +28,14 @@ export const ruOf = (w: Word) => w.ru.join(', ');
 const before = (u: Unit) => units.slice(0, unitIndex.get(u.id)!);
 const half = (u: Unit) => Math.ceil(u.words.length / 2);
 
-/** Неверные варианты: сперва из той же темы, потом из соседних, без совпадений по смыслу. */
-function distractors(w: Word, side: 'pt' | 'ru', n: number, from: Unit): string[] {
+function around(from: Place): Word[] {
+  if (isPack(from)) return [...shuffle(from.words), ...shuffle(packs.filter((k) => k !== from && k.group === from.group).flatMap((k) => k.words))];
   const i = unitIndex.get(from.id)!;
-  const near = [...shuffle(from.words), ...shuffle(units.slice(Math.max(0, i - 3), i).flatMap((u) => u.words)), ...shuffle(units.slice(i + 1, i + 3).flatMap((u) => u.words))];
+  return [...shuffle(from.words), ...shuffle(units.slice(Math.max(0, i - 3), i).flatMap((u) => u.words)), ...shuffle(units.slice(i + 1, i + 3).flatMap((u) => u.words))];
+}
+/** Неверные варианты: сперва из той же темы, потом из соседних, без совпадений по смыслу. */
+function distractors(w: Word, side: 'pt' | 'ru', n: number, from: Place): string[] {
+  const near = around(from);
   const mine = new Set(w.ru.map(normalize));
   const ok = near.filter((x) => x.id !== w.id && !x.ru.some((r) => mine.has(normalize(r))) && normalize(x.pt[0]) !== normalize(w.pt[0]));
   // Похожие по форме (артикль, глагол) отвлекают честнее, чем случайные.
@@ -43,7 +47,7 @@ function distractors(w: Word, side: 'pt' | 'ru', n: number, from: Unit): string[
 
 // ——— упражнения со словом ———
 const intro = (w: Word): Exercise => ({ key: key(), t: 'intro', word: w });
-function choice(w: Word, u: Unit, dir: 'pt-ru' | 'ru-pt' | 'audio-ru'): Exercise {
+function choice(w: Word, u: Place, dir: 'pt-ru' | 'ru-pt' | 'audio-ru'): Exercise {
   const side = dir === 'ru-pt' ? 'pt' : 'ru';
   const answer = side === 'pt' ? w.pt[0] : ruOf(w);
   return { key: key(), card: w.id, t: 'choice', dir, prompt: dir === 'ru-pt' ? ruOf(w) : w.pt[0], say: w.pt[0], answer, options: shuffle([answer, ...distractors(w, side, 3, u)]) };
@@ -58,7 +62,7 @@ export const phraseHas = (p: Phrase, w: Word) => {
   return c.length > 0 && c.every((x) => t.includes(x));
 };
 
-function build(p: Phrase, u: Unit, dir: 'ru-pt' | 'audio-pt' | 'pt-ru', card?: string): Exercise {
+function build(p: Phrase, u: { phrases: Phrase[] }, dir: 'ru-pt' | 'audio-pt' | 'pt-ru', card?: string): Exercise {
   const lang = dir === 'pt-ru' ? 'ru' : 'pt';
   const text = (x: Phrase) => (lang === 'ru' ? x.ru : x.pt[0]);
   const right = tokens(text(p), lang);
@@ -124,7 +128,7 @@ function wordsLesson(u: Unit, part: 0 | 1): Exercise[] {
   if (ph[0]) out.push(speak({ pt: ph[0].pt[0], ru: ph[0].ru }));
   return out;
 }
-function match(words: Word[], u: Unit): Exercise {
+function match(words: Word[], u: Place): Exercise {
   const pairs: { pt: string; ru: string }[] = [];
   for (const w of [...shuffle(words), ...shuffle(u.words)]) {
     const p = { pt: w.pt[0], ru: ruOf(w) };
@@ -184,22 +188,72 @@ function dialogueLesson(u: Unit): Exercise[] {
   ];
 }
 
-export function speedItems(pool: { word: Word; unit: Unit }[], n = 40) {
+export function speedItems(pool: { word: Word; place: Place }[], n = 40) {
   const list = shuffle(pool);
   while (list.length && list.length < n) list.push(...shuffle(pool));
-  return list.slice(0, n).map(({ word, unit }) => ({ pt: word.pt[0], ru: ruOf(word), wrong: distractors(word, 'ru', 2, unit), card: word.id }));
+  return list.slice(0, n).map(({ word, place }) => ({ pt: word.pt[0], ru: ruOf(word), wrong: distractors(word, 'ru', 2, place), card: word.id }));
 }
 
 function finalLesson(u: Unit): Exercise[] {
   const ph = shuffle(u.phrases);
   const d = shuffle(u.drills);
-  const pool = [...before(u).slice(-2), u].flatMap((x) => x.words.map((word) => ({ word, unit: x })));
+  const pool = [...before(u).slice(-2), u].flatMap((x) => x.words.map((word) => ({ word, place: x })));
   return [
     ...shuffle(u.words).slice(0, 4).map(typeWord),
     typePhrase(ph[0]), drill(d[0], u, true), dictation(ph[1]), drill(d[1], u, true), speak({ pt: ph[2].pt[0], ru: ph[2].ru }),
     typePhrase(ph[2]), ...olderDrills(u, 2), dictation(ph[3]), typePhrase(ph[4]), speak({ pt: ph[0].pt[0], ru: ph[0].ru }),
     { key: key(), t: 'speed', items: speedItems(pool) },
   ];
+}
+
+// ——— наборы слов ———
+export const PARTS = [0, 1, 2];
+export const partId = (k: Pack, part: number) => `${k.id}:${part + 1}`;
+export const partWords = (k: Pack, part: number) => k.words.slice(Math.round((k.words.length * part) / 3), Math.round((k.words.length * (part + 1)) / 3));
+const example = (w: Word): Phrase => ({ id: w.id, pt: [w.ex!.pt], ru: w.ex!.ru });
+/** Слово в том виде, в каком оно стоит в примере. */
+export const inExample = (w: Word) => { const [from, len] = w.ex!.at, t = w.ex!.pt.slice(from, from + len); return /\p{Lu}/u.test(w.pt[0]) ? t : t.toLowerCase(); };
+/** Форма в примере совпадает с начальной, её честно просить вписать с первых дней. */
+const sameForm = (w: Word) => w.pt.some((x) => ` ${normalize(x)} `.includes(` ${normalize(inExample(w))} `));
+
+function gapIn(w: Word, k: Pack, typed: boolean): Exercise {
+  const { pt, ru, at: [from, len] } = w.ex!, answer = inExample(w);
+  const kind = (x: Word) => (/^(o|os) /.test(x.pt[0]) ? 'o' : /^(a|as) /.test(x.pt[0]) ? 'a' : /r(-se)?$/.test(x.pt[0]) ? 'v' : 'x');
+  const rest = shuffle(k.words.filter((x) => x !== w && normalize(inExample(x)) !== normalize(answer)));
+  const wrong = [...rest.filter((x) => kind(x) === kind(w)), ...rest.filter((x) => kind(x) !== kind(w))].slice(0, 2);
+  return {
+    key: key(), card: w.id, t: 'gap', label: 'Вставь слово', text: `${pt.slice(0, from)}___${pt.slice(from + len)}`, ru, typed, say: pt, answer,
+    options: shuffle([answer, ...wrong.map(inExample)]), mean: Object.fromEntries(wrong.map((x) => [inExample(x), `${x.pt[0]} значит «${ruOf(x)}».`])), ...(typed ? { hint: ruOf(w) } : {}),
+  };
+}
+
+/** Часть набора: восемь слов. Сначала в лицо, потом в предложении, в конце по памяти. */
+export function makePack(k: Pack, part: number): Exercise[] {
+  const now = partWords(k, part), before = k.words.slice(0, k.words.indexOf(now[0]));
+  const out: Exercise[] = sample(before, 3).map(typeWord);
+  for (let i = 0; i < now.length; i += 4) {
+    const chunk = now.slice(i, i + 4);
+    chunk.forEach((w) => out.push({ key: key(), t: 'intro', word: w, skippable: true }));
+    shuffle(chunk).forEach((w, j) => out.push(choice(w, k, j % 2 ? 'audio-ru' : 'pt-ru')));
+    if (i) sample(now.slice(0, i), 2).forEach((w) => out.push(choice(w, k, 'ru-pt')));
+  }
+  const order = shuffle(now), phrases = k.words.map(example);
+  out.push(match(now, k));
+  order.slice(0, 4).forEach((w) => out.push(gapIn(w, k, false)));
+  order.slice(4).forEach((w) => out.push(typeWord(w)));
+  const fit = order.filter((w) => tokens(w.ex!.pt).length >= 3);
+  if (fit[0]) out.push(build(example(fit[0]), { phrases }, 'ru-pt', fit[0].id));
+  order.slice(0, 2).forEach((w) => out.push(sameForm(w) ? gapIn(w, k, true) : typeWord(w)));
+  if (fit[1]) out.push(speak({ pt: fit[1].ex!.pt, ru: fit[1].ex!.ru }));
+  return out;
+}
+
+/** Повторение слова из набора: контекстом всегда служит его собственный пример. */
+function packTask(w: Word, k: Pack, s: number): Exercise {
+  const r = Math.random(), phrases = k.words.map(example), long = tokens(w.ex!.pt).length >= 3;
+  if (s < 4) return r < 0.3 ? choice(w, k, 'ru-pt') : r < 0.55 ? choice(w, k, 'audio-ru') : r < 0.8 ? gapIn(w, k, false) : typeWord(w);
+  if (s < 15) return r < 0.25 && long ? build(example(w), { phrases }, r < 0.12 ? 'audio-pt' : 'ru-pt', w.id) : r < 0.6 ? gapIn(w, k, sameForm(w)) : typeWord(w);
+  return r < 0.2 && long ? dictation(example(w), w.id) : r < 0.55 ? gapIn(w, k, true) : typeWord(w);
 }
 
 export function makeLesson(u: Unit, kind: LessonKind): Exercise[] {
@@ -235,8 +289,9 @@ export function reviewFor(id: string, c: Card | undefined, p: Progress): Exercis
   if (id.startsWith('m:')) return ownTasks(id, c, p);
   const hit = wordById.get(id);
   if (!hit) return []; // слово убрали из курса
-  const { word: w, unit: u } = hit;
+  const { word: w, place: u } = hit;
   const s = c?.s ?? 0;
+  if (isPack(u)) return [packTask(w, u, s)];
   // Контекст берём только из тем, до которых ученик уже дошёл.
   const ctx = units.filter((x) => x === u || p.lessons[`${x.id}:phrases`]).flatMap((x) => x.phrases).filter((q) => phraseHas(q, w));
   const phrase = sample(ctx, 1)[0];
@@ -275,6 +330,8 @@ export const makeStory = (s: Story): Exercise[] => [
 /** Один и тот же диалог три раза, подсказок каждый раз меньше. */
 export const makeRole = (unit: Unit, who: string): Exercise[] => [1, 2, 3].map((round) => ({ key: key(), t: 'role', unit, who, round }));
 
+export const makeTalk = (talk: Talk): Exercise[] => [{ key: key(), t: 'talk', talk }];
+
 /** Экзамен этапа: по три задания из каждой темы, без подсказок. */
 export function makeStageTest(s: Stage): Exercise[] {
   return shuffle(s.units.flatMap((u) => {
@@ -295,5 +352,7 @@ export const allAudioOf = (u: Unit): string[] => uniq([
   ...u.tip.body.flatMap((l) => [...l.matchAll(/\{([^}]+)\}/g)].map((m) => m[1])),
 ]);
 export const storyAudio = () => course.stories.flatMap((s) => s.lines.map((l) => l.pt));
+export const packAudio = () => packs.flatMap((k) => k.words.flatMap((w) => [w.pt[0], w.ex!.pt]));
+export const talkAudio = () => course.talks.flatMap((t) => [...t.points, ...t.useful].map((x) => x.pt));
 export const soundAudio = () => uniq(course.sounds.flatMap((g) => g.pairs.flatMap((p) => [p[0], p[2]])));
 export const plain = (s: string) => stripAccents(normalize(s));

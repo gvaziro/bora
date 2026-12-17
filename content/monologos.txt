@@ -1,0 +1,226 @@
+### Quem sou eu | Кто я | 👋 | u08 | 60,45,30
+Como te chamas e de onde és? = Как тебя зовут и откуда ты?
+Onde moras agora? = Где ты сейчас живёшь?
+Que línguas falas? = На каких языках ты говоришь?
+Com quem vives? = С кем ты живёшь?
+[useful]
+Moro em Portugal há pouco tempo. = Я живу в Португалии недавно.
+Estou a aprender português. = Я учу португальский.
+Falo russo e um pouco de inglês. = Я говорю по-русски и немного по-английски.
+Muito prazer! = Очень приятно!
+
+### A minha família | Моя семья | 👨‍👩‍👧 | u08 | 60,45,30
+Quantas pessoas há na tua família? = Сколько человек в твоей семье?
+Como se chamam e que idade têm? = Как их зовут и сколько им лет?
+Onde vivem? = Где они живут?
+Quem fala mais ao telefone? = Кто больше всех говорит по телефону?
+[useful]
+Somos quatro. = Нас четверо.
+A minha irmã é mais velha do que eu. = Моя сестра старше меня.
+Os meus pais vivem longe. = Мои родители живут далеко.
+Falamos todos os domingos. = Мы созваниваемся каждое воскресенье.
+
+### O meu dia | Мой день | ⏰ | u10 | 60,45,30
+A que horas acordas? = Во сколько ты просыпаешься?
+O que fazes de manhã? = Что ты делаешь утром?
+Onde almoças? = Где ты обедаешь?
+O que fazes à noite? = Что ты делаешь вечером?
+[useful]
+Acordo às sete e meia. = Я просыпаюсь в половине восьмого.
+Primeiro tomo café. = Сначала я пью кофе.
+Depois vou para o trabalho. = Потом я иду на работу.
+À noite fico em casa. = Вечером я остаюсь дома.
+Normalmente durmo bem. = Обычно я хорошо сплю.
+
+### O que gosto de comer | Что я люблю есть | 🍲 | u12 | 60,45,30
+O que comes ao pequeno-almoço? = Что ты ешь на завтрак?
+Qual é o teu prato preferido? = Какое твоё любимое блюдо?
+De que comida portuguesa gostas? = Какая португальская еда тебе нравится?
+O que é que nunca comes? = Чего ты никогда не ешь?
+[useful]
+Gosto muito de peixe grelhado. = Мне очень нравится рыба на гриле.
+Não gosto nada de polvo. = Осьминога я совсем не люблю.
+Sei fazer uma boa sopa. = Я умею готовить хороший суп.
+É doce demais para mim. = Для меня это слишком сладко.
+
+### A minha casa | Моё жильё | 🏠 | u12 | 60,45,30
+Vives num apartamento ou numa casa? = Ты живёшь в квартире или в доме?
+Quantos quartos há? = Сколько там спален?
+O que há na sala? = Что есть в гостиной?
+Do que gostas mais e do que gostas menos? = Что тебе нравится больше всего, а что меньше?
+[useful]
+Vivo num T2, no terceiro andar. = Я живу в квартире с двумя спальнями и гостиной, на четвёртом этаже.
+A cozinha é pequena, mas tem muita luz. = Кухня маленькая, но светлая.
+No inverno faz frio dentro de casa. = Зимой в доме холодно.
+Os vizinhos são simpáticos. = Соседи приятные.
+
+### O meu bairro | Мой район | 🏘️ | u16 | 90,60,45
+Como é o teu bairro? = Какой у тебя район?
+O que há perto de casa? = Что есть рядом с домом?
+Como vais para o centro? = Как ты добираешься до центра?
+O que falta no bairro? = Чего в районе не хватает?
+[useful]
+É um bairro calmo, longe do centro. = Это тихий район, далеко от центра.
+Há um café mesmo ao lado. = Совсем рядом есть кафе.
+Vou a pé até ao metro. = Я иду до метро пешком.
+Falta uma boa padaria. = Не хватает хорошей булочной.
+
+### Uma pessoa de quem gosto | Человек, которого я люблю | 💛 | u16 | 90,60,45
+Quem é e como se conheceram? = Кто это и как вы познакомились?
+Como é essa pessoa? = Какой это человек?
+O que é que fazem juntos? = Что вы делаете вместе?
+Porque gostas dela? = Почему ты любишь этого человека?
+[useful]
+Conhecemo-nos há dez anos. = Мы познакомились десять лет назад.
+É uma pessoa muito calma. = Это очень спокойный человек.
+Tem o cabelo curto e os olhos verdes. = У этого человека короткие волосы и зелёные глаза.
+Rimos das mesmas coisas. = Мы смеёмся над одним и тем же.
+
+### O fim de semana passado | Прошлые выходные | 🗓️ | u18 | 90,60,45
+Onde estiveste no sábado? = Где ты был или была в субботу?
+O que fizeste e com quem? = Что ты делал или делала и с кем?
+O que comeste de bom? = Что вкусного ты ел или ела?
+Do que é que gostaste mais? = Что понравилось больше всего?
+[useful]
+No sábado fui à praia. = В субботу я ходил на пляж.
+Fiquei em casa todo o dia. = Я весь день пробыл дома.
+Encontrámos uns amigos. = Мы встретились с друзьями.
+Foi muito divertido. = Было очень весело.
+Não fiz nada de especial. = Я не делал ничего особенного.
+
+### Uma ida ao médico | Поход к врачу | 🩺 | u20 | 90,60,45
+O que é que te doía? = Что у тебя болело?
+Como marcaste a consulta? = Как ты записался или записалась на приём?
+O que disse o médico? = Что сказал врач?
+Quanto tempo demorou a passar? = Через сколько прошло?
+[useful]
+Doía-me muito a garganta. = У меня сильно болело горло.
+Tinha febre há dois dias. = Температура держалась уже два дня.
+O médico receitou-me um xarope. = Врач выписал мне сироп.
+Passados três dias, já estava melhor. = Через три дня мне уже стало лучше.
+
+### Quando era pequeno ou pequena | Когда я был маленьким | 🧸 | u25 | 120,90,60
+Onde vivias e com quem? = Где и с кем ты жил или жила?
+A que é que brincavas? = Во что ты играл или играла?
+Como era a tua escola? = Какой была твоя школа?
+De que é que tinhas medo? = Чего ты боялся или боялась?
+[useful]
+Todos os verões íamos para o campo. = Каждое лето мы ездили за город.
+Brincávamos na rua até ser noite. = Мы играли на улице до темноты.
+A minha avó contava histórias. = Бабушка рассказывала истории.
+Tinha medo do escuro. = Я боялся темноты.
+Não gostava nada de sopa. = Суп я терпеть не мог.
+
+### Um dia que correu mal | День, когда всё пошло не так | 🙈 | u26 | 120,90,60
+Que dia era e onde estavas? = Какой это был день и где ты был или была?
+O que estavas a fazer quando tudo começou? = Что ты делал или делала, когда всё началось?
+O que aconteceu depois? = Что случилось потом?
+Como acabou? = Чем закончилось?
+[useful]
+Estava a chover, e eu estava com pressa. = Шёл дождь, и я спешил.
+De repente, ouvi um barulho. = Вдруг я услышал шум.
+Perdi as chaves e o telemóvel. = Я потерял ключи и телефон.
+No fim, rimos todos. = В конце концов мы все смеялись.
+Hoje tem graça, mas naquele dia não tinha. = Сейчас это смешно, а в тот день не было.
+
+### Um filme ou um livro | Фильм или книга | 🎬 | u28 | 120,90,60
+Como se chama e de que trata? = Как называется и о чём?
+Quem é a personagem principal? = Кто главный герой?
+Do que gostaste e do que não gostaste? = Что понравилось, а что нет?
+A quem o recomendas? = Кому ты это посоветуешь?
+[useful]
+Conta a história de uma família. = Там рассказывается история одной семьи.
+Na minha opinião, o fim é fraco. = По-моему, конец слабый.
+Vale a pena ver. = Стоит посмотреть.
+Não vou contar o fim. = Конец рассказывать не буду.
+
+### Cidade ou campo? | Город или деревня? | 🌾 | u28 | 120,90,60
+Onde preferes viver e porquê? = Где тебе больше нравится жить и почему?
+O que há de bom na cidade? = Что хорошего в городе?
+O que há de mau? = Что плохого?
+O que diz quem não concorda contigo? = Что говорят те, кто с тобой не согласен?
+[useful]
+Por um lado, há mais trabalho. = С одной стороны, там больше работы.
+Por outro lado, tudo é mais caro. = С другой стороны, всё дороже.
+Acho que depende da idade. = Думаю, это зависит от возраста.
+Não concordo com isso. = Я с этим не согласен.
+
+### Uma avaria em casa | Поломка дома | 🔧 | u30 | 120,90,60
+O que é que se estragou? = Что сломалось?
+Quem chamaste e quando veio? = Кого ты вызвал или вызвала и когда он пришёл?
+Quem pagou? = Кто заплатил?
+O que aprendeste com isso? = Чему тебя это научило?
+[useful]
+A máquina de lavar está avariada. = Стиральная машина сломана.
+O senhorio não atendia o telefone. = Хозяин квартиры не брал трубку.
+O técnico ficou de vir na terça. = Мастер обещал прийти во вторник.
+Afinal era só um fio solto. = Оказалось, это был просто отошедший провод.
+
+### Uma viagem | Путешествие | ✈️ | u32 | 120,90,60
+Para onde foste e com quem? = Куда и с кем ты ездил или ездила?
+Como viajaste? = На чём ты добирался или добиралась?
+O que viste de mais bonito? = Что самое красивое ты видел или видела?
+Para onde irás a seguir? = Куда поедешь дальше?
+[useful]
+Foi a melhor viagem da minha vida. = Это была лучшая поездка в моей жизни.
+Ficámos num hotel perto da praia. = Мы жили в гостинице рядом с пляжем.
+O voo atrasou-se quatro horas. = Рейс задержался на четыре часа.
+Hei de voltar lá um dia. = Когда-нибудь я туда ещё вернусь.
+
+### Porque vim para Portugal | Почему я в Португалии | 🇵🇹 | u33 | 180,120,60
+Onde vivias antes e o que fazias? = Где ты жил или жила раньше и чем занимался или занималась?
+Porque escolheste Portugal? = Почему Португалия?
+O que foi mais difícil no início? = Что было самым трудным вначале?
+O que mudou desde então? = Что изменилось с тех пор?
+O que ainda te surpreende? = Что тебя до сих пор удивляет?
+[useful]
+Queria viver perto do mar. = Мне хотелось жить у моря.
+No início não percebia ninguém. = Сначала я никого не понимал.
+O mais difícil foram os documentos. = Труднее всего было с документами.
+Aos poucos, fui fazendo amigos. = Понемногу у меня появились друзья.
+Já me sinto em casa. = Я уже чувствую себя как дома.
+
+### O meu trabalho | Моя работа | 💼 | u34 | 180,120,60
+O que fazes e há quanto tempo? = Чем ты занимаешься и как давно?
+Como é um dia normal? = Как проходит обычный день?
+O que é que sabes fazer bem? = Что ты хорошо умеешь?
+O que gostarias de mudar? = Что бы ты хотел или хотела изменить?
+[useful]
+Trabalho nesta área há cinco anos. = Я работаю в этой области пять лет.
+Sou responsável por uma equipa pequena. = Я отвечаю за небольшую команду.
+O que mais me agrada é falar com as pessoas. = Больше всего мне нравится общаться с людьми.
+Gostaria de ter mais tempo livre. = Мне бы хотелось больше свободного времени.
+Estou à procura de uma oportunidade nova. = Я ищу новое место работы.
+
+### Como aprendo línguas | Как я учу языки | 🧠 | u37 | 180,120,60
+Que línguas aprendeste e como? = Какие языки ты учил или учила и как?
+O que é mais difícil em português? = Что в португальском самое трудное?
+Que método funciona contigo? = Какой способ тебе подходит?
+Que conselho davas a quem começa hoje? = Что бы ты посоветовал или посоветовала тому, кто начинает сегодня?
+[useful]
+Os portugueses comem as vogais. = Португальцы глотают гласные.
+Aprendo melhor quando falo. = Я лучше учусь, когда говорю.
+Já não tenho vergonha de errar. = Я уже не стесняюсь ошибаться.
+O importante é não parar. = Главное — не останавливаться.
+
+### Se eu mandasse na cidade | Если бы я был мэром | 🏛️ | u39 | 180,120,60
+Qual é o maior problema da cidade? = Какая самая большая проблема города?
+O que mudarias primeiro? = Что бы ты изменил или изменила первым делом?
+Quem ficaria contente e quem ficaria zangado? = Кто был бы доволен, а кто сердит?
+Com que dinheiro farias isso? = На какие деньги?
+[useful]
+Se eu mandasse, havia mais árvores. = Если бы я решал, деревьев было бы больше.
+Seria preciso ouvir as pessoas. = Нужно было бы послушать людей.
+Quero que os transportes funcionem melhor. = Я хочу, чтобы транспорт работал лучше.
+Claro que nem toda a gente concorda. = Конечно, не все согласны.
+
+### Daqui a dez anos | Через десять лет | 🔮 | u40 | 180,120,60
+Onde estarás e com quem? = Где ты будешь и с кем?
+O que é que já terás feito? = Что ты к тому времени уже сделаешь?
+O que não queres que mude? = Что, по-твоему, должно остаться как есть?
+O que tens de fazer já para lá chegar? = Что нужно делать уже сейчас, чтобы к этому прийти?
+[useful]
+Espero que tudo corra bem. = Надеюсь, всё будет хорошо.
+Se tudo correr bem, terei uma casa com jardim. = Если всё пойдёт хорошо, у меня будет дом с садом.
+Quando falar português à vontade, vou mudar de emprego. = Когда буду свободно говорить по-португальски, сменю работу.
+Nunca se sabe. = Никогда не знаешь.

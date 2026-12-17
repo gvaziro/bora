@@ -1,0 +1,207 @@
+@@ Действия
+
+### Para lá e para cá | Движение | 🏃 | u18
+andar = ходить; ездить | Gosto de *andar* a pé. = Я люблю ходить пешком.
+caminhar = шагать; идти пешком | *Caminhámos* pela praia até ao farol. = Мы прошли по пляжу до маяка.
+parar = останавливаться; переставать | O autocarro não *parou*. = Автобус не остановился.
+regressar = возвращаться # книжнее | *Regressamos* a casa no domingo. = Мы возвращаемся домой в воскресенье.
+aproximar-se = приближаться | Não te *aproximes* do cão. = Не подходи к собаке.
+afastar-se = отходить; удаляться | *Afastem-se* da porta, por favor. = Отойдите от двери, пожалуйста.
+saltar = прыгать | O gato *saltou* para a mesa. = Кот прыгнул на стол.
+sentar-se = садиться | *Sente-se*, por favor. = Садитесь, пожалуйста.
+empurrar = толкать | *Empurre* a porta com força. = Толкните дверь посильнее.
+puxar = тянуть | Aqui diz «*puxe*», não «empurre». = Здесь написано «тяните», а не «толкайте».
+atirar = бросать | Ele *atirou* a bola ao cão. = Он бросил мяч собаке.
+voar = летать | Os pássaros *voam* para o sul. = Птицы летят на юг.
+escorregar = поскользнуться | *Escorreguei* na calçada molhada. = Я поскользнулся на мокрой брусчатке.
+tropeçar = споткнуться | *Tropecei* no tapete. = Я споткнулся о ковёр.
+despachar-se = поторопиться | *Despacha-te*, o comboio sai às dez! = Поторопись, поезд в десять!
+seguir em frente = идти прямо; жить дальше | *Siga em frente* e vire à direita. = Идите прямо и поверните направо.
+mexer-se = двигаться; шевелиться | Não te *mexas*, há uma abelha. = Не шевелись, тут пчела.
+levantar = поднимать; снимать (деньги) | *Levanta* os pés, estou a varrer. = Подними ноги, я подметаю.
+trepar = лазить; карабкаться | As crianças *treparam* à árvore. = Дети залезли на дерево.
+escapar = сбежать; ускользнуть | O coelho *escapou* outra vez. = Кролик опять сбежал.
+buscar = забирать; сходить за | Vou *buscar* as crianças à escola. = Я иду забирать детей из школы.
+acompanhar = провожать; сопровождать | Eu *acompanho-te* à paragem. = Я провожу тебя до остановки.
+baixar = опускать; снижать | *Baixa* a cabeça, a porta é baixa. = Наклони голову, дверь низкая.
+
+### As mãos | Действия руками | ✋ | u22
+pegar em = брать в руки | *Peguei no* bebé ao colo. = Я взял малыша на руки.
+agarrar = хватать; держаться | *Agarra-te* bem! = Держись крепче!
+segurar = держать | Podes *segurar* na minha mala? = Можешь подержать мою сумку?
+largar = отпускать; выпускать из рук | Não *largues* a minha mão. = Не отпускай мою руку.
+pôr = класть; ставить; надевать (очки, шляпу) | Onde *puseste* as chaves? = Куда ты положил ключи?
+tirar = снимать (одежду); вынимать | *Tira* os sapatos, por favor. = Сними обувь, пожалуйста.
+meter = засовывать; класть внутрь | *Meti* o bilhete no bolso. = Я сунул билет в карман.
+encher = наполнять | *Enche* a garrafa com água. = Наполни бутылку водой.
+esvaziar = опустошать; освобождать (от вещей) | *Esvaziámos* a garagem no sábado. = В субботу мы освободили гараж от вещей.
+juntar = соединять; добавлять (в блюдо) | *Junte* um pouco de sal. = Добавьте немного соли.
+separar = разделять; сортировать | Nós *separamos* o lixo. = Мы сортируем мусор.
+dobrar = складывать (бельё); сгибать | Ajuda-me a *dobrar* os lençóis. = Помоги мне сложить простыни.
+rasgar = рвать | *Rasguei* as calças na bicicleta. = Я порвал штаны на велосипеде.
+quebrar = ломать; нарушать | Ele *quebrou* a promessa. = Он нарушил обещание.
+bater = бить; стучать | Alguém *bateu* à porta. = Кто-то постучал в дверь.
+apertar = сжимать; застёгивать; жать (об обуви) | Estes sapatos *apertam*. = Эти туфли жмут.
+atar = завязывать | *Ata* os sapatos antes de correr. = Завяжи шнурки, прежде чем бежать.
+cobrir = накрывать; покрывать | A neve *cobriu* a serra. = Снег покрыл горы.
+esconder = прятать | Onde *escondeste* o presente? = Куда ты спрятал подарок?
+construir = строить | Eles *construíram* a casa sozinhos. = Они построили дом сами.
+montar = собирать (мебель) | Demorei três horas a *montar* o armário. = Я собирал шкаф три часа.
+entornar = пролить | *Entornei* o café na mesa. = Я пролил кофе на стол.
+usar = использовать; носить | Posso *usar* o teu computador? = Можно воспользоваться твоим компьютером?
+deitar = класть (плашмя); наливать | *Deita* o leite na tigela. = Налей молоко в миску.
+
+### Dizer de outra forma | Речь | 🗣️ | u26
+gritar = кричать | Não *grites*, o bebé está a dormir. = Не кричи, малыш спит.
+chamar = звать; вызывать | *Chama* o elevador, por favor. = Вызови лифт, пожалуйста.
+avisar = предупреждать | *Avisa-me* quando chegares. = Сообщи мне, когда приедешь.
+prometer = обещать | *Prometo* que não me esqueço. = Обещаю, что не забуду.
+a promessa = обещание | Uma *promessa* é uma promessa. = Обещание есть обещание.
+negar = отрицать | Ele *negou* tudo. = Он всё отрицал.
+admitir = признавать | *Admito* que tens razão. = Признаю, что ты прав.
+queixar-se = жаловаться | Os vizinhos *queixam-se* do barulho. = Соседи жалуются на шум.
+cumprimentar = здороваться | Ela *cumprimenta* toda a gente. = Она со всеми здоровается.
+elogiar = хвалить | O chefe *elogiou* o teu trabalho. = Начальник похвалил твою работу.
+criticar = критиковать | É fácil *criticar*. = Критиковать легко.
+o conselho = совет | Dá-me um *conselho*. = Дай мне совет.
+aconselhar = советовать | O que me *aconselha*? = Что вы мне посоветуете?
+recomendar = рекомендовать | *Recomendo* o bacalhau desta casa. = Рекомендую здешнюю треску.
+insistir = настаивать | Ela *insistiu* em pagar o jantar. = Она настояла на том, чтобы заплатить за ужин.
+interromper = перебивать; прерывать | Desculpa *interromper*, tens um minuto? = Извини, что перебиваю, есть минутка?
+calar-se = замолчать | De repente, todos se *calaram*. = Вдруг все замолчали.
+repetir = повторять | Importa-se de *repetir*? = Не могли бы вы повторить?
+acrescentar = добавить (к сказанному) | Queres *acrescentar* alguma coisa? = Хочешь что-нибудь добавить?
+descrever = описывать | Pode *descrever* o homem? = Можете описать мужчину?
+afirmar = утверждать | Ele *afirma* que não viu nada. = Он утверждает, что ничего не видел.
+anunciar = объявлять | Já *anunciaram* o nosso voo. = Наш рейс уже объявили.
+a conversa = разговор | Tivemos uma *conversa* muito boa. = У нас был очень хороший разговор.
+sussurrar = шептать | Ela *sussurrou-me* o segredo ao ouvido. = Она прошептала мне секрет на ухо.
+
+### A cabeça a trabalhar | Мышление | 🧠 | u28
+entender = понимать # синоним perceber | Não *entendo* esta fatura. = Я не понимаю этот счёт.
+imaginar = представлять себе | *Imagina* que ganhas a lotaria! = Представь, что выиграешь в лотерею!
+supor = предполагать | *Suponho* que sim. = Полагаю, что да.
+adivinhar = угадывать | *Adivinha* quem telefonou! = Угадай, кто звонил!
+reparar em = обратить внимание; заметить | Nem *reparei na* tua camisola nova. = Я даже не заметил твой новый свитер.
+reconhecer = узнавать (в лицо) | Não te *reconheci* com barba. = Я не узнал тебя с бородой.
+confundir = путать | *Confundo* sempre estas duas palavras. = Я всегда путаю эти два слова.
+comparar = сравнивать | *Compara* os preços antes de comprar. = Сравни цены, прежде чем покупать.
+distinguir = различать | Não *distingo* o vinho caro do barato. = Я не отличаю дорогое вино от дешёвого.
+considerar = считать (кем-то); рассматривать | *Considero-a* uma boa amiga. = Я считаю её хорошей подругой.
+refletir = размышлять; отражать | Preciso de tempo para *refletir*. = Мне нужно время подумать.
+concentrar-se = сосредоточиться | Com este barulho não me *concentro*. = При таком шуме я не могу сосредоточиться.
+a memória = память | Tenho má *memória* para nomes. = У меня плохая память на имена.
+a atenção = внимание | Obrigado pela sua *atenção*. = Спасибо за внимание.
+prestar atenção = быть внимательным | *Prestem atenção*, por favor. = Внимание, пожалуйста.
+desconfiar = подозревать; не доверять | *Desconfio* de preços tão baixos. = Я не доверяю таким низким ценам.
+enganar-se = ошибаться | Desculpe, *enganei-me* no número. = Извините, я ошибся номером.
+o engano = недоразумение; ошибка (номером) | Não é aqui, é *engano*. = Вы не туда попали.
+convencer = убеждать | Ela *convenceu-me* a ficar. = Она убедила меня остаться.
+a intenção = намерение | Não foi essa a minha *intenção*. = Я не это имел в виду.
+pretender = намереваться | O que *pretende* fazer depois do curso? = Что вы собираетесь делать после курса?
+descobrir = обнаружить; узнать | *Descobri* um café ótimo. = Я нашёл отличное кафе.
+esclarecer = прояснить | Pode *esclarecer* uma dúvida? = Можете прояснить один вопрос?
+o pensamento = мысль | Perdi-me nos meus *pensamentos*. = Я погрузился в свои мысли.
+
+### Tudo muda | Изменения | 🔄 | u33
+tornar-se = становиться | Lisboa *tornou-se* uma cidade cara. = Лиссабон стал дорогим городом.
+transformar = превращать | *Transformaram* a fábrica num museu. = Завод превратили в музей.
+aumentar = увеличивать; расти (о ценах) | O senhorio quer *aumentar* a renda. = Хозяин хочет поднять аренду.
+diminuir = уменьшаться | O barulho *diminuiu* depois da meia-noite. = После полуночи шум стал тише.
+reduzir = сокращать | Temos de *reduzir* as despesas. = Нам надо сократить расходы.
+continuar = продолжать | *Continua*, estou a ouvir. = Продолжай, я слушаю.
+terminar = заканчивать # книжнее | O contrato *termina* em maio. = Договор заканчивается в мае.
+iniciar = начинать # официально | Vamos *iniciar* a reunião. = Начинаем собрание.
+manter = поддерживать; сохранять (в том же виде) | *Mantenha* a distância, por favor. = Соблюдайте дистанцию, пожалуйста.
+substituir = заменять | Quem te *substitui* nas férias? = Кто заменяет тебя в отпуске?
+desaparecer = исчезать | As minhas chaves *desapareceram*. = Мои ключи исчезли.
+surgir = возникать | *Surgiu* um problema. = Возникла проблема.
+durar = длиться | A viagem *dura* três horas. = Поездка длится три часа.
+atrasar-se = опаздывать | Desculpa, *atrasei-me* vinte minutos. = Извини, я опоздал на двадцать минут.
+evoluir = развиваться | A tecnologia *evolui* depressa. = Технологии быстро развиваются.
+a diferença = разница | Qual é a *diferença* entre os dois? = Какая между ними разница?
+igual = одинаковый; такой же | O teu telemóvel é *igual* ao meu. = Твой телефон такой же, как мой.
+semelhante = сходный; аналогичный | Tivemos um problema *semelhante*. = У нас была похожая проблема.
+o contrário = противоположность; обратное | Eu acho exatamente o *contrário*. = Я думаю ровно наоборот.
+atrasar = задерживать; отставать (о часах) | A chuva *atrasou* as obras. = Дождь задержал ремонт.
+acelerar = ускорять; прибавлять скорость | Não *aceleres*, há crianças na rua. = Не разгоняйся, на улице дети.
+recomeçar = начать снова | Amanhã *recomeçamos* às nove. = Завтра продолжим в девять.
+estragar = портить | A chuva *estragou* o piquenique. = Дождь испортил пикник.
+
+### Os outros | Помощь и отношения | 🤝 | u24
+apoiar = поддерживать (человека) | Os meus amigos *apoiam-me* sempre. = Друзья всегда меня поддерживают.
+o apoio = поддержка | Obrigada pelo teu *apoio*. = Спасибо за поддержку.
+cuidar de = заботиться | Ela *cuida da* mãe. = Она ухаживает за мамой.
+tomar conta de = присматривать | Podes *tomar conta do* gato? = Можешь присмотреть за котом?
+o cuidado = осторожность; забота | Tem *cuidado* com o degrau! = Осторожно, ступенька!
+defender = защищать (мнение, человека) | O irmão mais velho *defendia-o* sempre. = Старший брат всегда его защищал.
+oferecer = дарить; предлагать (угощение, помощь) | *Ofereceram-me* um livro. = Мне подарили книгу.
+o presente = подарок # синоним a prenda | O *presente* é para a professora. = Подарок для учительницы.
+animar = подбадривать | Vou ligar-lhe para a *animar*. = Я позвоню ей, чтобы подбодрить.
+respeitar = уважать; соблюдать | *Respeite* os outros passageiros. = Уважайте других пассажиров.
+o respeito = уважение | Falou com muito *respeito*. = Он говорил с большим уважением.
+dividir = делить | Vamos *dividir* a conta. = Давай разделим счёт.
+participar = участвовать | Quero *participar* na festa do bairro. = Я хочу участвовать в празднике района.
+o voluntário / a voluntária = волонтёр | Sou *voluntária* num canil. = Я волонтёр в собачьем приюте.
+a associação = общество (организация) | A *associação* dá aulas grátis. = Общество проводит бесплатные занятия.
+o favor = услуга; одолжение | Posso pedir-te um *favor*? = Можно попросить тебя об одолжении?
+pedir desculpa = извиняться | Já lhe *pedi desculpa*. = Я уже перед ним извинился.
+cumprir = выполнять; соблюдать (сроки) | Ele *cumpre* sempre os prazos. = Он всегда соблюдает сроки.
+magoar = причинять боль; обижать | Não te queria *magoar*. = Я не хотел тебя обидеть.
+impedir = не давать (сделать); препятствовать | O barulho *impede-me* de dormir. = Шум не даёт мне спать.
+atacar = нападать | O cão nunca *atacou* ninguém. = Собака никогда ни на кого не нападала.
+o grupo = группа (людей) | Somos um *grupo* de oito. = Нас группа из восьми человек.
+o convívio = общение; посиделки | Depois da aula há um *convívio*. = После занятия будут посиделки.
+agradecido / agradecida = благодарный | Fico muito *agradecida* pela ajuda. = Я очень благодарна за помощь.
+
+### Querer é poder | Желания и возможности | 🎯 | u39
+tentar = пытаться | *Tenta* outra vez. = Попробуй ещё раз.
+a tentativa = попытка | Passei à segunda *tentativa*. = Я сдал со второй попытки.
+desistir = сдаваться; отказываться (от затеи) | Não *desistas* agora! = Не сдавайся сейчас!
+obrigar = заставлять | Ninguém te *obriga* a vir. = Никто не заставляет тебя приходить.
+deixar = оставлять; позволять | *Deixa* a chave com o vizinho. = Оставь ключ у соседа.
+proibir = запрещать | O médico *proibiu-me* o sal. = Врач запретил мне соль.
+arriscar = рисковать | Quem não *arrisca* não petisca. = Кто не рискует, тот не пьёт шампанского.
+merecer = заслуживать | *Mereces* umas férias. = Ты заслужил отпуск.
+bastar = быть достаточным | *Basta* uma assinatura. = Достаточно одной подписи.
+sobrar = оставаться (лишним) | *Sobrou* muita comida. = Осталось много еды.
+exigir = требовать | Este trabalho *exige* paciência. = Эта работа требует терпения.
+esforçar-se = стараться | Ela *esforça-se* muito. = Она очень старается.
+o esforço = усилие | Valeu o *esforço*. = Усилия того стоили.
+capaz = способный | És *capaz* de abrir isto? = Ты сможешь это открыть?
+possível = возможный | É *possível* pagar em prestações? = Можно платить в рассрочку?
+impossível = невозможный | É *impossível* dormir com este calor. = При такой жаре невозможно спать.
+necessário / necessária = необходимый | Não é *necessário* marcar. = Записываться необязательно.
+provável = вероятный | É pouco *provável* que chova. = Дождь маловероятен.
+a oportunidade = возможность # удачный случай | Não percas esta *oportunidade*. = Не упусти эту возможность.
+a vontade = желание; воля | Hoje não tenho *vontade* de sair. = Сегодня мне не хочется выходить.
+o desejo = желание (загаданное) | Pede um *desejo*! = Загадай желание!
+a necessidade = необходимость; потребность | Não há *necessidade* de gritar. = Нет необходимости кричать.
+a paciência = терпение | Tenha *paciência*, já falta pouco. = Потерпите, осталось немного.
+alcançar = достигать; дотягиваться | Não *alcanço* a prateleira de cima. = Я не достаю до верхней полки.
+
+### Os cinco sentidos | Ощущения и сон | 👂 | u29
+o sentido = смысл; чувство (одно из пяти) | Isto não faz *sentido*. = В этом нет смысла.
+olhar = смотреть # направить взгляд | *Olha* para mim. = Посмотри на меня.
+cheirar = пахнуть; нюхать | *Cheira* bem aqui! = Здесь вкусно пахнет!
+o cheiro = запах | Adoro o *cheiro* a café. = Обожаю запах кофе.
+o gosto = удовольствие; вкус (к чему-то) | Tenho muito *gosto* em conhecê-lo. = Очень приятно с вами познакомиться.
+sorrir = улыбаться | *Sorri* para a fotografia! = Улыбнись для фото!
+o sorriso = улыбка | Ela tem um *sorriso* lindo. = У неё чудесная улыбка.
+tremer = дрожать | Estou a *tremer* de frio. = Я дрожу от холода.
+suar = потеть | Com este calor, *suo* muito. = В такую жару я сильно потею.
+engolir = глотать | Dói-me a garganta quando *engulo*. = У меня болит горло, когда я глотаю.
+fumar = курить | Deixei de *fumar* há um ano. = Я бросил курить год назад.
+o cigarro = сигарета | Ele só fuma um *cigarro* por dia. = Он выкуривает только одну сигарету в день.
+adormecer = засыпать | *Adormeci* no sofá. = Я заснул на диване.
+sonhar = видеть сны; мечтать | *Sonhei* contigo esta noite. = Ты мне снился этой ночью.
+o pesadelo = кошмар (сон) | Tive um *pesadelo* horrível. = Мне приснился ужасный кошмар.
+o sono = сон # состояние; хочется спать | Estou cheio de *sono*. = Я ужасно хочу спать.
+ressonar = храпеть | O meu marido *ressona*. = Мой муж храпит.
+descalço / descalça = босиком; босой | Não andes *descalço* no chão frio. = Не ходи босиком по холодному полу.
+acordado / acordada = не спящий; проснувшийся | Ainda estás *acordado*? = Ты ещё не спишь?
+surdo / surda = глухой | O meu avô está um pouco *surdo*. = Мой дедушка немного глуховат.
+cego / cega = слепой | O cão dela está *cego*. = Её собака слепая.
+barulhento / barulhenta = шумный | A rua é muito *barulhenta*. = Улица очень шумная.
+silencioso / silenciosa = бесшумный | Este frigorífico é *silencioso*. = Этот холодильник бесшумный.
+confortável = удобный; комфортный | Estes sapatos são muito *confortáveis*. = Эти туфли очень удобные.

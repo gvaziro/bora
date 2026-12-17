@@ -1,4 +1,9 @@
-export type Word = { id: string; pt: string[]; ru: string[]; note?: string };
+/** ex: пример из набора слов. at: где в нём само слово (начало и длина), на этом месте делаем пропуск. */
+export type Word = { id: string; pt: string[]; ru: string[]; note?: string; ex?: { pt: string; ru: string; at: [number, number] } };
+/** Тематический набор слов вне основного пути. after: тема, после которой он по силам. */
+export type Pack = { id: string; group: string; title: string; ru: string; icon: string; after: string; words: Word[] };
+/** Рассказ на время: secs это длина трёх кругов. */
+export type Talk = { id: string; title: string; ru: string; icon: string; after: string; secs: number[]; points: { pt: string; ru: string }[]; useful: { pt: string; ru: string }[] };
 export type Phrase = { id: string; pt: string[]; ru: string };
 export type Drill = { id: string; text: string; options: string[]; ru: string; hint?: string };
 export type Line = { who: string; pt: string; ru: string };
@@ -9,7 +14,8 @@ export type Unit = {
   dialogue: { title: string; lines: Line[] };
   quiz: { q: string; options: string[] }[];
 };
-export type Story = { id: string; title: string; ru: string; after: string; icon: string; lines: { pt: string; ru: string }[]; quiz: { q: string; options: string[] }[]; dict: Record<string, string> };
+/** packs: наборы, слова которых встречаются в рассказе. У глав истории про петуха их нет. */
+export type Story = { id: string; packs?: string[]; title: string; ru: string; after: string; icon: string; lines: { pt: string; ru: string }[]; quiz: { q: string; options: string[] }[]; dict: Record<string, string> };
 export type Stage = { id: string; title: string; level: string; goal: string; units: Unit[] };
 export type SoundSet = { id: string; title: string; hint: string; pairs: [string, string, string, string][] };
 
@@ -39,18 +45,19 @@ export type LessonKind = 'words1' | 'words2' | 'grammar' | 'phrases' | 'dialogue
 
 type Base = { key: string; card?: string; again?: boolean };
 export type Exercise = Base & (
-  | { t: 'intro'; word: Word }
+  | { t: 'intro'; word: Word; skippable?: boolean }
   | { t: 'tip'; unit: Unit }
   | { t: 'choice'; dir: 'pt-ru' | 'ru-pt' | 'audio-ru'; prompt: string; say: string; answer: string; options: string[] }
   | { t: 'match'; pairs: { pt: string; ru: string }[] }
   | { t: 'type'; prompt: string; answers: string[]; strict?: boolean }
   | { t: 'dictation'; answers: string[]; ru: string }
   | { t: 'build'; dir: 'ru-pt' | 'audio-pt' | 'pt-ru'; prompt: string; say: string; answers: string[]; tiles: string[] }
-  | { t: 'gap'; text: string; ru: string; hint?: string; options: string[]; answer: string; typed: boolean; label: string; say: string; verb?: { inf: string; tense: Tense; person: number } }
+  | { t: 'gap'; text: string; ru: string; hint?: string; options: string[]; answer: string; typed: boolean; label: string; say: string; mean?: Record<string, string>; verb?: { inf: string; tense: Tense; person: number } }
   | { t: 'speak'; pt: string; ru: string }
   | { t: 'story'; unit: Unit }
   | { t: 'read'; story: Story }
   | { t: 'role'; unit: Unit; who: string; round: number }
+  | { t: 'talk'; talk: Talk }
   | { t: 'quiz'; q: string; answer: string; options: string[]; unit?: Unit; story?: Story }
   | { t: 'reply'; before: Line[]; line: Line; options: string[] }
   | { t: 'speed'; items: { pt: string; ru: string; wrong: string[]; card: string }[] }

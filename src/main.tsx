@@ -5,6 +5,7 @@ import { unlockAudio } from './lib/audio';
 import { applyTheme, dueCount, init, useStore } from './lib/store';
 import { Galo, Icon } from './ui/art';
 import { Toasts } from './ui/common';
+import type { Pack } from './lib/types';
 import { Home, Me, Practice, Reference, Welcome } from './ui/screens';
 import { SessionView, type Session } from './ui/player';
 
@@ -18,9 +19,10 @@ function App() {
   const { p } = useStore();
   const [tab, setTab] = useState(new URLSearchParams(location.search).get('tab') ?? 'home');
   const [session, setSession] = useState<{ s: Session; n: number } | null>(null);
+  const [pack, setPack] = useState<Pack | null>(null); // открытый набор: после урока возвращаемся к нему же
   const start = (s: Session) => { history.pushState({ session: true }, ''); setSession({ s, n: Date.now() }); };
   const exit = () => { setSession(null); if (history.state?.session) history.back(); };
-  const go = (t: string) => { setTab(t); scrollTo(0, 0); };
+  const go = (t: string) => { setPack(null); setTab(t); scrollTo(0, 0); };
   useEffect(() => {
     // Кнопка «назад» на телефоне закрывает урок, а не приложение.
     const back = () => setSession(null);
@@ -32,7 +34,7 @@ function App() {
   if (session) return <><SessionView key={session.n} session={session.s} onExit={exit} onNext={(s) => setSession({ s, n: Date.now() })} /><Toasts /></>;
   if (!p.settings.onboarded) return <><Welcome start={start} /><Toasts /></>;
   return <div class="app">
-    <main>{tab === 'practice' ? <Practice start={start} /> : tab === 'ref' ? <Reference /> : tab === 'me' ? <Me /> : <Home start={start} go={go} />}</main>
+    <main>{tab === 'practice' ? <Practice start={start} pack={pack} setPack={setPack} /> : tab === 'ref' ? <Reference /> : tab === 'me' ? <Me /> : <Home start={start} go={go} openPack={(k) => { go('practice'); setPack(k); }} />}</main>
     <nav class="nav" aria-label="Разделы"><span class="logo"><Galo size={42} /> Bora</span>
       {TABS.map(([id, title, icon]) => <button type="button" key={id} aria-current={tab === id ? 'page' : undefined} onClick={() => go(id)}><Icon name={icon} size={24} />{title}{id === 'practice' && due > 0 && <span class="dot" aria-label={`Ждут повторения: ${due}`}>{due > 99 ? '99+' : due}</span>}</button>)}</nav>
     <Toasts />

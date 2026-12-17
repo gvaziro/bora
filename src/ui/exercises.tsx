@@ -6,14 +6,14 @@ import { canRecognize, canRecord, listen, record } from '../lib/speech';
 import { ruOf, shuffle } from '../lib/lesson';
 import { wordById } from '../lib/course';
 import { getProgress } from '../lib/store';
-import type { Exercise, Line } from '../lib/types';
+import type { Exercise, Line, Word } from '../lib/types';
 import { tenseById } from '../lib/verbs';
 import { Icon } from './art';
 import { Say, TipBody } from './common';
 import { StoryText } from './stories';
 import { verbTitle } from './verbs';
 
-export type Result = { ok: boolean; title?: string; answer?: string; ru?: string; say?: string; note?: string; silent?: boolean; score?: number; given?: string; why?: string; spoken?: number };
+export type Result = { ok: boolean; title?: string; answer?: string; ru?: string; say?: string; note?: string; silent?: boolean; score?: number; given?: string; why?: string; spoken?: number; known?: boolean };
 export type ExProps<T extends Exercise['t']> = { ex: Extract<Exercise, { t: T }>; locked: boolean; submit: (r: Result) => void };
 
 const NOTES = {
@@ -26,6 +26,12 @@ const Check = ({ onClick, disabled, text = 'Проверить' }: { onClick: ()
 );
 /** Второй голос помогает привыкнуть к разным людям, а не к одному диктору. */
 const alt = () => getProgress().settings.altVoice && Math.random() < 0.35;
+
+/** Пример с выделенным словом. */
+export const Example = ({ word }: { word: Word }) => {
+  const { pt, at: [from, len] } = word.ex!;
+  return <>{pt.slice(0, from)}<b>{pt.slice(from, from + len)}</b>{pt.slice(from + len)}</>;
+};
 
 export function Intro({ ex, submit }: ExProps<'intro'>) {
   const w = ex.word;
@@ -41,9 +47,11 @@ export function Intro({ ex, submit }: ExProps<'intro'>) {
         {w.note && <p class="note">{w.note}</p>}
         <Say text={w.pt[0]} slow />
       </div>
+      {w.ex && <div class="row quote"><Say text={w.ex.pt} label="Послушать пример" /><div><p lang="pt-PT"><Example word={w} /></p><p class="muted small">{w.ex.ru}</p></div></div>}
       <p class="muted">Повтори вслух два раза</p>
     </div>
-    <Check text="Дальше" onClick={() => submit({ ok: true, silent: true })} />
+    <div class="foot col"><button type="button" class="btn primary wide" data-enter onClick={() => submit({ ok: true, silent: true })}>Дальше</button>
+      {ex.skippable && <button type="button" class="btn ghost wide" onClick={() => submit({ ok: true, silent: true, known: true })}>Уже знаю</button>}</div>
   </>;
 }
 
@@ -205,7 +213,9 @@ export function Build({ ex, locked, submit }: ExProps<'build'>) {
 
 export function Gap({ ex, locked, submit }: ExProps<'gap'>) {
   const [v, setV] = useState('');
-  const full = ex.text.replace('___', ex.answer);
+  // В начале предложения слово пишется с большой буквы.
+  const fill = (x: string) => (ex.text.startsWith('___') ? x.slice(0, 1).toUpperCase() + x.slice(1) : x);
+  const full = ex.text.replace('___', fill(ex.answer));
   const ru = ex.ru || (ex.verb && verbTitle(ex.verb.inf));
   const tense = ex.verb && tenseById.get(ex.verb.tense)!;
   const [a, b] = ex.text.split('___');
@@ -214,7 +224,7 @@ export function Gap({ ex, locked, submit }: ExProps<'gap'>) {
     setV(val);
     const r = check(val, [ex.answer], true);
     void play(ex.say);
-    submit({ ok: r.ok, answer: full, ru, note: r.note && NOTES[r.note], say: ex.say, given: ex.text.replace('___', val.trim()) });
+    submit({ ok: r.ok, answer: full, ru, note: r.note && NOTES[r.note], say: ex.say, given: ex.text.replace('___', fill(val.trim())), why: r.ok ? undefined : ex.mean?.[val] });
   };
   const shown = v && (!ex.typed || locked) ? v : ' ';
   return <>
