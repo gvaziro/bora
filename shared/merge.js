@@ -19,7 +19,18 @@ export function emptyState() {
   };
 }
 
-const later = (a, b, key) => (!a ? b : !b ? a : (b[key] || 0) > (a[key] || 0) ? b : a);
+const stable = (x) => Array.isArray(x)
+  ? `[${x.map(stable).join(',')}]`
+  : x && typeof x === 'object'
+    ? `{${Object.keys(x).sort().map((k) => `${JSON.stringify(k)}:${stable(x[k])}`).join(',')}}`
+    : JSON.stringify(x);
+
+const later = (a, b, key) => {
+  if (!a) return b;
+  if (!b) return a;
+  const delta = (b[key] || 0) - (a[key] || 0);
+  return delta > 0 || (delta === 0 && stable(b) > stable(a)) ? b : a;
+};
 
 function mergeMap(a = {}, b = {}, pick) {
   const out = { ...a };

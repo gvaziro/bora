@@ -20,6 +20,12 @@ test('слияние не теряет данные и не зависит от 
   expect(m.lessons['u01:words1']).toEqual({ n: 2, best: 95, t: 3 });
   expect(m.hearts.n).toBe(4);
 });
+test('одинаковое время изменения не делает слияние зависимым от порядка', () => {
+  const base = emptyState() as Progress;
+  const a = st({ settings: { ...base.settings, t: 7, color: 'rosa', wear: { head: 'laco', eyes: 'sol' } } });
+  const b = st({ settings: { ...base.settings, t: 7, color: 'azul', wear: { eyes: 'sol', head: 'laco' } } });
+  expect(mergeState(a, b)).toEqual(mergeState(b, a));
+});
 test('сброс побеждает старые данные', () => { const r = st({ epoch: 1 }); expect(mergeState(a, r)).toBe(r); expect(mergeState(r, a)).toBe(r); });
 test('проверка формы', () => {
   expect(validState(a)).toBe(true);
