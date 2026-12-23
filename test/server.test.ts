@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, expect, test } from 'vitest';
 import { spawn, type ChildProcess } from 'node:child_process';
+import { request, type IncomingHttpHeaders } from 'node:http';
 import { mkdtempSync, rmSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -15,6 +16,10 @@ beforeAll(async () => {
 afterAll(async () => { const gone = new Promise((r) => proc.on('exit', r)); proc.kill(); await gone; rmSync(dir, { recursive: true, force: true }); });
 
 const post = (p: string, b: unknown, cookie = '', h = {}) => fetch(`${base}/api/${p}`, { method: 'POST', headers: { 'content-type': 'application/json', cookie, ...h }, body: JSON.stringify(b) });
+const getHeaders = (p: string, headers: Record<string, string> = {}) => new Promise<IncomingHttpHeaders>((resolve, reject) => {
+  const req = request(`${base}${p}`, { headers }, (res) => { res.resume(); res.on('end', () => resolve(res.headers)); });
+  req.on('error', reject); req.end();
+});
 const jar = (r: Response) => r.headers.get('set-cookie')!.split(';')[0];
 
 test('регистрация, вход и слияние с двух устройств', async () => {
@@ -52,4 +57,8 @@ test('файлы вне сборки недоступны', async () => {
   for (const p of ['/..%2fsecret.txt', '/%2e%2e/secret.txt', '/..%5csecret.txt', '/../data/config.json']) { const r = await fetch(base + p); expect(await r.text(), p).not.toContain('secret'); expect(r.status, p).toBe(404); }
   expect(await (await fetch(`${base}/practice`)).text()).toContain('bora');
   expect((await fetch(`${base}/a/none.mp3`)).status).toBe(404);
+});
+test('не отправляет запрещённое клиентом сжатие', async () => {
+  const h = await getHeaders('/', { 'accept-encoding': 'br;q=0, gzip;q=1' });
+  expect(h['content-encoding']).toBe('gzip');
 });

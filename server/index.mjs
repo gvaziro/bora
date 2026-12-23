@@ -132,7 +132,17 @@ function file(req, res, path) {
   res.setHeader('cache-control', path.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : path.startsWith('/a/') ? 'public, max-age=2592000' : 'no-cache');
   if (req.headers['if-none-match'] === tag) { res.statusCode = 304; return res.end(); }
   const acc = String(req.headers['accept-encoding'] ?? '');
-  const enc = /\.(html|js|css|json|svg|webmanifest)$/.test(f) && (/\bbr\b/.test(acc) ? 'br' : /\bgzip\b/.test(acc) ? 'gzip' : '');
+  const encodings = new Map(acc.toLowerCase().split(',').map((part) => {
+    const [encoding, ...params] = part.trim().split(';').map((x) => x.trim());
+    const q = params.find((x) => x.startsWith('q='));
+    return [encoding, q ? Number(q.slice(2)) : 1];
+  }));
+  const quality = (encoding) => {
+    const q = encodings.get(encoding) ?? encodings.get('*') ?? 0;
+    return q >= 0 && q <= 1 ? q : 0;
+  };
+  const br = quality('br'), gzip = quality('gzip');
+  const enc = /\.(html|js|css|json|svg|webmanifest)$/.test(f) && (br > 0 || gzip > 0) ? (br >= gzip && br > 0 ? 'br' : 'gzip') : '';
   if (enc) {
     const k = enc + f + tag;
     if (!packed.has(k)) { const raw = readFileSync(f); packed.set(k, enc === 'br' ? brotliCompressSync(raw, { params: { [constants.BROTLI_PARAM_QUALITY]: 9 } }) : gzipSync(raw)); }
