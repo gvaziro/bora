@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import { strength } from '../lib/srs';
 import { addOwn, findOwn, OWN_LIMIT, ownWords, removeOwn, useStore } from '../lib/store';
 import { Icon } from './art';
-import { Say, Strength, toast, wordsN } from './common';
+import { copyText, Say, Strength, toast, wordsN } from './common';
 import type { Session } from './player';
 
 export function OwnWords({ start, onExit }: { start: (s: Session) => void; onExit: () => void }) {
@@ -30,6 +30,7 @@ export function OwnWords({ start, onExit }: { start: (s: Session) => void; onExi
     {list.length > 0 ? <>
       <div class="row between"><h2>{wordsN(list.length)}</h2><button type="button" class="btn small" onClick={() => start({ mode: 'review', ids: train })}>Повторить</button></div>
       <ul class="words">{list.map((o) => <li key={o.id}><Say text={o.pt} /><span class="w"><b lang="pt-PT">{o.pt}</b><span>{o.ru}</span>{o.ctx && <span lang="pt-PT" class="ctx">{o.ctx}</span>}</span><Strength n={strength(p.cards[o.id])} />
+        <button type="button" class="icon-btn" aria-label={`Скопировать слово ${o.pt}`} onClick={() => void copyText(o.pt)}><Icon name="copy" size={18} /></button>
         <button type="button" class="icon-btn" aria-label={`Удалить слово ${o.pt}`} onClick={() => { removeOwn(o.id); toast(`«${o.pt}» удалено`); }}><Icon name="close" size={18} /></button></li>)}</ul>
     </> : <p class="muted">Пока пусто. Слова можно добавлять и прямо из историй: коснись незнакомого слова в тексте.</p>}
   </div>;

@@ -124,6 +124,7 @@ const PATHS: Record<string, JSX.Element> = {
   slow: <><path d="M3 17h14a4 4 0 0 0 4-4v-1a2 2 0 0 0-4 0v1" /><path d="M5 17a6 6 0 0 1 12 0M7 17v2M14 17v2" /></>,
   mic: <><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></>,
   close: <path d="M6 6l12 12M18 6 6 18" />,
+  copy: <><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" /></>,
   check: <path d="M5 13l4 4L19 7" />,
   lock: <><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></>,
   words1: <><rect x="4" y="5" width="12" height="9" rx="2" /><path d="M8 18h10a2 2 0 0 0 2-2V9" /></>,

@@ -6,7 +6,7 @@ import { ruOf } from '../lib/lesson';
 import { lexicon, tokens } from '../lib/sentence';
 import { addOwn, findOwn, learnWord, useStore } from '../lib/store';
 import { sayVerb, tenseById } from '../lib/verbs';
-import { Dialog, Rich, Say, TipBody, toast } from './common';
+import { copyText, Dialog, Rich, Say, TipBody, toast } from './common';
 import { onWord, Pt, type Tap } from './pt';
 import { TenseForms } from './verbs';
 
@@ -57,12 +57,6 @@ export function WordSheet() {
     if (!word) return;
     if (word.id) { learnWord(word.id); toast(`«${word.pt}» теперь в повторении`); } else if (addOwn(word.pt, word.ru, tap.text.includes('___') ? undefined : tap.text)) toast(`«${word.pt}» теперь в «Моих словах»`);
   };
-  const copy = async () => {
-    const text = word?.pt ?? title;
-    if (!navigator.clipboard?.writeText) { toast('Буфер обмена недоступен'); return; }
-    try { await navigator.clipboard.writeText(text); toast(`Скопировано: ${text}`); }
-    catch { toast('Не удалось скопировать слово'); }
-  };
   return <Dialog key={n} label={`Слово ${title}`} onClose={() => set((s) => (s.n === n ? { tap: null, n } : s))}><div class="word-sheet" key={`${tap.text}${tap.i}`}>
     <div class="row head">{sound && <Say text={sound} label="Послушать слово" />}<div>
       <h2 lang="pt-PT">{title}</h2>
@@ -78,7 +72,7 @@ export function WordSheet() {
     </div></details>}
     {l.also.length > 0 && <p class="small muted">В других фразах бывает: {l.also.map((x, i) => <span key={x}>{i > 0 && '; '}<span lang="pt-PT">{x.split(': ')[0]}</span>, {x.split(': ').slice(1).join(': ')}</span>)}.</p>}
     <div class="col">
-      <button type="button" class="btn ghost wide" onClick={copy}>Скопировать: {word?.pt ?? title}</button>
+      <button type="button" class="btn ghost wide" onClick={() => void copyText(word?.pt ?? title)}>Скопировать: {word?.pt ?? title}</button>
       {word && (saved ? <p class="muted small">{word.id ? <>Уже в повторении: <b lang="pt-PT">{word.pt}</b></> : <>Уже в «Моих словах»: <b lang="pt-PT">{word.pt}</b></>}</p>
         : <button type="button" class="btn wide" onClick={save}>{word.id ? 'Повторять' : 'В мои слова'}: {word.pt}</button>)}
       <form method="dialog"><button class="btn primary wide">Понятно</button></form>

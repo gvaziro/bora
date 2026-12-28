@@ -49,6 +49,11 @@ export function TipBody({ body }: { body: string[] }) {
 
 let show: ((m: string) => void) | null = null;
 export const toast = (m: string) => show?.(m);
+export async function copyText(text: string) {
+  if (!navigator.clipboard?.writeText) { toast('Буфер обмена недоступен'); return; }
+  try { await navigator.clipboard.writeText(text); toast(`Скопировано: ${text}`); }
+  catch { toast('Не удалось скопировать слово'); }
+}
 export function Toasts() {
   const [m, setM] = useState('');
   useEffect(() => { let t = 0; show = (x) => { setM(x); clearTimeout(t); t = window.setTimeout(() => setM(''), 3500); }; return () => { show = null; }; }, []);

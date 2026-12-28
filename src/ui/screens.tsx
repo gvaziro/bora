@@ -226,10 +226,13 @@ export function Reference() {
   const [q, setQ] = useState('');
   const find = plain(q);
   const hit = (...t: string[]) => !find || t.some((x) => plain(x).includes(find));
+  const hasRules = units.some((u) => hit(u.tip.title, u.title, u.ru, ...u.tip.body));
+  const hasWords = units.some((u) => u.words.some((x) => hit(...x.pt, ...x.ru))) || packs.some((k) => k.words.some((x) => hit(...x.pt, ...x.ru)));
   return <div class="page"><h1>Справочник</h1>
-    <div class="seg" role="tablist">{([['grammar', 'Правила'], ['verbs', 'Глаголы'], ['words', 'Слова'], ['method', 'Методика']] as const).map(([id, t]) => <button type="button" key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}>{t}</button>)}</div>
-    {tab !== 'method' && <input type="search" class="search" placeholder={tab === 'words' ? 'Искать по-русски или по-португальски' : tab === 'verbs' ? 'Глагол, перевод или любая форма' : 'Искать правило'} aria-label="Поиск" value={q} onInput={(e) => setQ((e.target as HTMLInputElement).value)} />}
-    {tab === 'grammar' && <div class="tips">{units.filter((u) => hit(u.tip.title, u.title, u.ru, ...u.tip.body)).map((u) => <details key={u.id}><summary><b>{u.tip.title}</b><small>{stageOf(u).level}, {u.ru}</small></summary><TipBody body={u.tip.body} /></details>)}</div>}
+    <div class="seg" role="tablist">{([['grammar', 'Правила'], ['verbs', 'Глаголы'], ['words', 'Слова'], ['method', 'Методика']] as const).map(([id, t]) => <button type="button" key={id} role="tab" aria-selected={tab === id} onClick={() => { setTab(id); setQ(''); }}>{t}</button>)}</div>
+    {tab !== 'method' && <div class="search-wrap"><input type="search" class="search" placeholder={tab === 'words' ? 'Искать по-русски или по-португальски' : tab === 'verbs' ? 'Глагол, перевод или любая форма' : 'Искать правило'} aria-label="Поиск" value={q} onInput={(e) => setQ((e.target as HTMLInputElement).value)} />{q && <button type="button" class="icon-btn" aria-label="Очистить поиск" onClick={() => setQ('')}><Icon name="close" size={18} /></button>}</div>}
+    {tab === 'grammar' && (find && !hasRules ? <p class="muted">Правила не найдены.</p> : <div class="tips">{units.filter((u) => hit(u.tip.title, u.title, u.ru, ...u.tip.body)).map((u) => <details key={u.id}><summary><b>{u.tip.title}</b><small>{stageOf(u).level}, {u.ru}</small></summary><TipBody body={u.tip.body} /></details>)}</div>)}
+    {tab === 'words' && find && !hasWords && <p class="muted">Слова не найдены.</p>}
     {tab === 'words' && units.map((u) => {
       const w = u.words.filter((x) => hit(...x.pt, ...x.ru));
       return w.length > 0 && <section key={u.id}><h3><span lang="pt-PT">{u.title}</span> <small class="muted">{u.ru}</small></h3>

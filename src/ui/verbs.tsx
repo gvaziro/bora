@@ -52,6 +52,7 @@ export function VerbTrainer({ start, onExit }: { start: (s: Session) => void; on
         return <button type="button" key={t.id} class={`tense ${sel ? 'sel' : ''}`} aria-pressed={sel} onClick={() => setPick(sel ? pick.filter((x) => x !== t.id) : [...pick, t.id])}>
           <span class="box">{sel && <Icon name="check" size={16} />}</span><span class="t"><b lang="pt-PT">{t.pt}</b><small>{t.ru}{open.includes(t) ? '' : `. Объясняется в теме «${unitById.get(t.unit)!.ru}»`}</small></span><small>{done} из {verbs.length}</small></button>;
       })}</div>
+      {!on.length && <p class="muted" role="status">Выбери хотя бы одно время, чтобы начать тренировку.</p>}
       {on.length === 1 && <p class="muted">Одно время проще, но несколько вперемешку запоминаются лучше.</p>}
       <button type="button" class="btn primary wide" disabled={!on.length} onClick={() => start({ mode: 'verbs', tenses: on.map((t) => t.id) })}>Начать</button>
   </div>;
