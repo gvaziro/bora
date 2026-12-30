@@ -36,8 +36,9 @@ export function StoryText({ story }: { story: Story }) {
     <div class="row wrap">
       <button type="button" class="btn small" onClick={() => (now >= 0 ? stop() : void from(0))}><Icon name={now >= 0 ? 'stop' : 'play'} /> {now >= 0 ? 'Стоп' : 'Слушать'}</button>
       <button type="button" class={`btn small ${slow ? '' : 'ghost'}`} aria-pressed={slow} onClick={() => setSlow(!slow)}>Медленнее</button>
-      <button type="button" class="btn small ghost" onClick={() => setText(!text)}>{text ? 'Скрыть текст' : 'Показать текст'}</button>
+      <button type="button" class="btn small ghost" aria-pressed={text} onClick={() => setText(!text)}>{text ? 'Скрыть текст' : 'Показать текст'}</button>
       {text && <button type="button" class={`btn small ${ru ? '' : 'ghost'}`} aria-pressed={ru} onClick={() => setRu(!ru)}>Перевод</button>}
+      {now >= 0 && <span class="muted small">Предложение {now + 1} из {story.lines.length}</span>}
     </div>
     <ol class="reader" ref={list}>{story.lines.map((l, i) => <li key={i} class={now === i ? 'now' : ''}>
       <button type="button" class="from" aria-label={`Слушать с предложения ${i + 1}`} onClick={() => void from(i)}><Icon name="play" size={14} /></button>

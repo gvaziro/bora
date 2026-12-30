@@ -194,7 +194,8 @@ export function Practice({ start, sub, go, back }: { start: Start; sub: string; 
 
 const ROUNDS = 10;
 function SoundGame({ set, onExit }: { set: SoundSet; onExit: () => void }) {
-  const rounds = useMemo(() => Array.from({ length: ROUNDS }, (_, i) => { const p = set.pairs[i % set.pairs.length]; return { p, right: Math.random() < 0.5 ? 0 : 2 }; }), [set]);
+  const [run, setRun] = useState(0);
+  const rounds = useMemo(() => Array.from({ length: ROUNDS }, (_, i) => { const p = set.pairs[i % set.pairs.length]; return { p, right: Math.random() < 0.5 ? 0 : 2 }; }), [set, run]);
   const order = useMemo(() => shuffle(rounds), [rounds]);
   const [i, setI] = useState(0);
   const [pick, setPick] = useState<number | null>(null);
@@ -209,12 +210,14 @@ function SoundGame({ set, onExit }: { set: SoundSet; onExit: () => void }) {
     (ok ? fx.right : fx.wrong)();
     if (!ok) setTimeout(() => void play(r.p[r.right]), 400);
   };
-  if (!r) return <div class="page center"><Galo mood={score >= 8 ? 'happy' : 'ok'} /><h1>{score} из {ROUNDS}</h1><p>{score >= 8 ? 'Ухо уже различает эти звуки.' : 'Нормально для начала. Вернись к этой паре завтра.'}</p><button type="button" class="btn primary" onClick={onExit}>Готово</button></div>;
+  if (!r) return <div class="page center"><Galo mood={score >= 8 ? 'happy' : 'ok'} /><h1>{score} из {ROUNDS}</h1><p>{score >= 8 ? 'Ухо уже различает эти звуки.' : 'Нормально для начала. Вернись к этой паре завтра.'}</p>
+    <div class="row wrap"><button type="button" class="btn primary" onClick={() => { setI(0); setPick(null); setScore(0); setRun((x) => x + 1); }}>Ещё раз</button><button type="button" class="btn ghost" onClick={onExit}>Готово</button></div></div>;
   return <div class="page"><button type="button" class="back" onClick={onExit}><Icon name="back" /> Назад</button>
     <h1>{set.title}</h1><p class="muted">{set.hint}</p>
-    <div class="bar"><i style={{ width: `${(i / ROUNDS) * 100}%` }} /></div>
+    <p class="muted small">Раунд {i + 1} из {ROUNDS}</p>
+    <div class="bar" role="progressbar" aria-label="Прогресс тренировки звуков" aria-valuenow={i} aria-valuemin={0} aria-valuemax={ROUNDS}><i style={{ width: `${(i / ROUNDS) * 100}%` }} /></div>
     <div class="prompt"><div class="row"><Say text={r.p[r.right]} big /><Say text={r.p[r.right]} slow /></div></div>
-    <div class="options two">{[0, 2].map((n) => <button type="button" key={n} class={`option ${pick !== null && n === r.right ? 'right' : ''} ${pick === n && n !== r.right ? 'wrong' : ''}`} onClick={() => (pick === null ? choose(n) : void play(r.p[n]))}><span><b lang="pt-PT">{r.p[n]}</b><br /><small>{r.p[n + 1]}</small></span></button>)}</div>
+    <div class="options two">{[0, 2].map((n) => <button type="button" key={n} class={`option ${pick !== null && n === r.right ? 'right' : ''} ${pick === n && n !== r.right ? 'wrong' : ''}`} aria-pressed={pick === n} onClick={() => (pick === null ? choose(n) : void play(r.p[n]))}><span><b lang="pt-PT">{r.p[n]}</b><br /><small>{r.p[n + 1]}</small></span></button>)}</div>
     {pick !== null && <><p class="muted">Нажми на слова и сравни их на слух.</p><button type="button" class="btn primary wide" onClick={() => { setPick(null); setI(i + 1); }}>Дальше</button></>}
   </div>;
 }
